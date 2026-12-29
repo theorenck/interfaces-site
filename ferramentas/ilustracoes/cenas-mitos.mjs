@@ -1,5 +1,5 @@
 // Cenas da matéria dos mitos. node cenas-mitos.mjs <pasta>
-import { P, vol, sil, contra, luz, rad, svg, recorte, cai, sombra, mult, tela, poltrona, vaso, sala, no, pontos, busto, fio } from './luz.mjs';
+import { P, sil, contra, rad, svg, recorte, cai, sombra, defsSombra, opcoes, mult, tela, poltrona, vaso, sala, no, pontos, busto, fio } from './luz.mjs';
 const { pessoa, CABECA, SENT, EMPE, LUANA, EU, CINCO, gr, tra, pt, tr, ci, re, el } = P;
 
 /* abertura: Luana na cama, reclinada, no escuro, só com a luz do celular */
@@ -26,39 +26,43 @@ const { pessoa, CABECA, SENT, EMPE, LUANA, EU, CINCO, gr, tra, pt, tr, ci, re, e
 }
 /* mito 1: a mesa em ordem e a sombra que segura a pedra */
 {
-  const pedra = gr('translate(-3 -196) rotate(-13) scale(.6 .54)', pt('M-250 60L-204 -62L-92 -124L70 -110L166 -28L184 66L104 112L-110 124L-216 106Z', '#2F4447') + pt('M-204 -62L-92 -124L-40 -20L-150 26Z', '#4C676A') + pt('M-40 -20L70 -110L166 -28L40 30Z', '#456063') + pt('M-250 60L-204 -62L-150 26L-110 124L-216 106Z', '#3A5356'));
+  // a mesma pedra da capa do ciclo emocional, na altura das mãos dela
+  const pedra = gr('translate(-7 -198) rotate(-10) scale(.66 .54)', pt('M-176 62L-196 -34L-120 -118L22 -136L138 -78L168 14L96 104L-60 122Z', '#243336') + pt('M-120 -118L22 -136L-14 -52L-104 -30Z', '#4A6166') + pt('M22 -136L138 -78L60 -26L-14 -52Z', '#3A5055') + pt('M-196 -34L-120 -118L-104 -30L-150 50Z', '#354A4F'));
   const pose = { cor: LUANA, ...SENT, pf: [50, -58, 50, -6], pt: [40, -58, 36, -6], inc: 3, cab: 4, bf: [12, 36, 56, 32], bt: [16, 34, 60, 30] };
-  const forca = { cor: { ...LUANA, pele: '#E9BE9C', pele2: '#A97C62', roupa: '#A8776A', manga: '#BC897A', calca: '#8E6A58', calca2: '#7A5848' }, ...EMPE, q: -94, pt: [4, -50, -24, -6], pf: [32, -54, 16, -6], inc: 20, cab: 14, bt: [-33, -20, -32, -58], bf: [31, -23, 28, -64], costas: pedra };
-  const vulto = gr('translate(1292 962) skewX(-3) scale(-2.62 2.78)', cai(pessoa(forca), -30));
-  svg('sombra', 1600, 1120, vol('ve', 1, -.35, '#3A1230', .5, '#FFF3D0', .9) + sombra('sp', '#57222C', '#B86A5A', 2.4) + sil('ch', '#3A1A22', 6) + rad('esc', 420, 620, 1350, [0, '#FFF9EC'], [.3, '#FFE2BC'], [.62, '#E39A78'], [1, '#8A4350']) + rad('br', 356, 640, 520, [0, '#FFF3C9', .75], [.35, '#FFD98F', .3], [1, '#F7C848', 0]),
+  // quem faz a sombra: a mesma pessoa da mesa, com as cores dela, de pé e com a pedra nas mãos
+  const carrega = cai(pessoa({ ...EMPE, cor: LUANA, q: -94, pt: [4, -50, -24, -6], pf: [32, -54, 16, -6], inc: 20, cab: 14, bt: [-33, -20, -32, -58], bf: [31, -23, 28, -64], costas: pedra }), -30);
+  const luzBaixa = { x: 1292, y: 962, vira: -1, aumenta: 2.62, estica: opcoes.estica ?? 1.08, inclina: opcoes.inclina ?? 5, borra: opcoes.desfoque ?? 6, opaca: .9, alto: 860, escuro: '#4E1E2A', claro: '#A65C52' };
+  svg('sombra', 1600, 1120, defsSombra(luzBaixa) + sil('ch', '#3A1A22', 6) + rad('esc', 420, 620, 1350, [0, '#FFF9EC'], [.3, '#FFE2BC'], [.62, '#E39A78'], [1, '#8A4350']) + rad('br', 356, 640, 520, [0, '#FFF3C9', .75], [.35, '#FFD98F', .3], [1, '#F7C848', 0]),
     sala(1600, 1120, 964, '#F8D9B4', '#C97F5E', '#FBE7DC')
-    + `<g filter="url(#sp)" opacity=".92">${vulto}</g>`
+    + sombra(carrega, luzBaixa)
     + `<g filter="url(#ch)" opacity=".45"><ellipse cx="560" cy="1040" rx="360" ry="20"/></g>`
-    + gr('translate(640 1036) scale(-2.75 2.75)', luz(re(-26, -50, 52, 9, 4, '#8A5A3C') + re(-30, -128, 9, 84, 4.5, '#8A5A3C') + re(-22, -44, 6, 44, 3, '#7A4A30') + re(16, -44, 6, 44, 3, '#7A4A30') + pessoa(pose), 've'))
-    + luz(re(110, 776, 470, 24, 12, '#B98A5E') + re(150, 800, 20, 236, 6, '#8A5A3C') + re(520, 800, 20, 236, 6, '#8A5A3C')
+    + gr('translate(640 1036) scale(-2.75 2.75)', (re(-26, -50, 52, 9, 4, '#8A5A3C') + re(-30, -128, 9, 84, 4.5, '#8A5A3C') + re(-22, -44, 6, 44, 3, '#7A4A30') + re(16, -44, 6, 44, 3, '#7A4A30') + pessoa(pose)))
+    + (re(110, 776, 470, 24, 12, '#B98A5E') + re(150, 800, 20, 236, 6, '#8A5A3C') + re(520, 800, 20, 236, 6, '#8A5A3C')
       + re(164, 752, 104, 13, 3, '#FC7E5B') + re(170, 764, 98, 13, 3, '#F7F6EC') + re(172, 740, 88, 13, 3, '#7F9F8A')
-      + tr('M214 738V548L268 486', '#243336', 11) + pt('M246 452L322 510L286 556L206 500Z', '#243336') + re(330, 764, 112, 11, 4, '#243336') + pt('M334 768L302 660H314L346 766Z', '#3E565A'), 'veG')
+      + tr('M214 738V548L268 486', '#243336', 11) + pt('M246 452L322 510L286 556L206 500Z', '#243336') + re(330, 764, 112, 11, 4, '#243336') + pt('M334 768L302 660H314L346 766Z', '#3E565A'))
     + `<ellipse cx="304" cy="536" rx="30" ry="13" transform="rotate(-50 304 536)" fill="#FFF6DE"/>`
     + mult(1600, 1120, 'esc') + tela(1600, 1120, 'br'), .5);
-  recorte('mulher-no-computador', 1600, 1120, gr('translate(640 1036) scale(-2.75 2.75)', luz(pessoa(pose), 've')));
-  recorte('sombra-com-pedra', 1600, 1120, `<g filter="url(#sp)">${vulto}</g>`);
+  recorte('mulher-no-computador', 1600, 1120, gr('translate(640 1036) scale(-2.75 2.75)', (pessoa(pose))));
+  recorte('sombra-com-pedra', 1600, 1120, sombra(carrega, luzBaixa));
+  // as cinco etapas, lado a lado
+  svg('sombra-passos', 1728, 500, defsSombra(luzBaixa), [1, 2, 3, 4, 5].map((n) => `<svg x="${(n - 1) * 350.5}" y="0" width="326" height="500" viewBox="${n === 1 ? 885 : 872} -8 690 1058">${re(0, -200, 2000, 1400, 0, '#F3B98C') + re(0, 964, 2000, 300, 0, '#C97F5E') + re(0, 954, 2000, 12, 0, '#FBE7DC') + sombra(carrega, luzBaixa, n)}</svg>`).join(''), 0);
 }
 /* cabeças: a linha embaraçada e os pontos em ordem */
 {
   const D = { ...EU, cabelo: '#4A2A20' }, d = no(446, 236, 76, 32);
-  svg('tdah', 800, 800, vol('v', -1, -.5, '#2A0F22', .5, '#FFE3B0', .75, .55) + sil('sp', '#7A2A1C', 12) + rad('esc', 200, 200, 950, [0, '#FFFFFF'], [.45, '#F3C9B4'], [1, '#9A4A48']),
-    re(0, 0, 800, 800, 0, '#FC7E5B') + `<g filter="url(#sp)" opacity=".5" transform="translate(54 34)">${busto(D, 415, 405, 6.7, -1, 'v')}</g>` + busto(D, 415, 405, 6.7, -1, 'v') + mult(800, 800, 'esc') + fio(d, '#FFE9A8', 5.5) + fio('M372 250C290 270 240 150 160 172S50 90 -20 118', '#FFE9A8', 5.5));
-  svg('tea', 800, 800, vol('v', 1, -.5, '#1A1230', .5, '#FFF3D0', .7, .55) + vol('w', -1, -.5, '#1A1230', .5, '#FFF3D0', .7, .55) + sil('sp', '#2F4A3E', 12) + rad('esc', 620, 180, 950, [0, '#FFFFFF'], [.45, '#C9DACB'], [1, '#4E6B70']),
-    re(0, 0, 800, 800, 0, '#ABBEA8') + `<g filter="url(#sp)" opacity=".5" transform="translate(-54 34)">${busto(CINCO, 385, 405, 6.7, 1, 'w')}</g>` + busto(CINCO, 385, 405, 6.7, 1, 'w') + mult(800, 800, 'esc') + `<circle cx="440" cy="196" r="28" fill="#F7C848" opacity=".7" filter="url(#b10)"/>` + pontos(400, 216, 92, 20, '#F7F6EC', [440, 196]) + '<circle cx="440" cy="196" r="9.5" fill="#F7C848"/>');
-  recorte('busto-tdah', 800, 800, busto(D, 415, 405, 6.7, -1, 'w') + fio(d, '#FFE9A8', 5.5));
-  recorte('busto-tea', 800, 800, busto(CINCO, 385, 405, 6.7, 1, 'w') + pontos(400, 216, 92, 20, '#F7F6EC', [440, 196]) + '<circle cx="440" cy="196" r="9.5" fill="#F7C848"/>');
+  svg('tdah', 800, 800, sil('sp', '#7A2A1C', 12) + rad('esc', 200, 200, 950, [0, '#FFFFFF'], [.45, '#F3C9B4'], [1, '#9A4A48']),
+    re(0, 0, 800, 800, 0, '#FC7E5B') + `<g filter="url(#sp)" opacity=".5" transform="translate(54 34)">${busto(D, 415, 405, 6.7, -1)}</g>` + busto(D, 415, 405, 6.7, -1) + mult(800, 800, 'esc') + fio(d, '#FFE9A8', 5.5) + fio('M372 250C290 270 240 150 160 172S50 90 -20 118', '#FFE9A8', 5.5));
+  svg('tea', 800, 800, sil('sp', '#2F4A3E', 12) + rad('esc', 620, 180, 950, [0, '#FFFFFF'], [.45, '#C9DACB'], [1, '#4E6B70']),
+    re(0, 0, 800, 800, 0, '#ABBEA8') + `<g filter="url(#sp)" opacity=".5" transform="translate(-54 34)">${busto(CINCO, 385, 405, 6.7, 1)}</g>` + busto(CINCO, 385, 405, 6.7, 1) + mult(800, 800, 'esc') + `<circle cx="440" cy="196" r="28" fill="#F7C848" opacity=".7" filter="url(#b10)"/>` + pontos(400, 216, 92, 20, '#F7F6EC', [440, 196]) + '<circle cx="440" cy="196" r="9.5" fill="#F7C848"/>');
+  recorte('busto-tdah', 800, 800, busto(D, 415, 405, 6.7, -1) + fio(d, '#FFE9A8', 5.5));
+  recorte('busto-tea', 800, 800, busto(CINCO, 385, 405, 6.7, 1) + pontos(400, 216, 92, 20, '#F7F6EC', [440, 196]) + '<circle cx="440" cy="196" r="9.5" fill="#F7C848"/>');
 }
 /* as duas coisas na mesma pessoa, com o mesmo peso */
 {
-  const d = no(972, 252, 92, 34);
-  svg('juntas', 1600, 900, vol('v', -1, -.5, '#120C28', .55, '#FFD9C0', .7, .55) + sil('sp', '#241C40', 14) + rad('esc', 760, 160, 1250, [0, '#FFFFFF'], [.4, '#C6B5DA'], [1, '#3A3560']),
-    re(0, 0, 1600, 900, 0, '#8F78A8') + `<g filter="url(#sp)" opacity=".5" transform="translate(66 40)">${busto(LUANA, 1060, 470, 7.1, -1, 'v')}</g>` + busto(LUANA, 1060, 470, 7.1, -1, 'v') + mult(1600, 900, 'esc') + pontos(1172, 284, 94, 21, '#B5D3AE', [1193, 263]) + '<circle cx="1193" cy="263" r="26" fill="#A9DDA0" opacity=".7" filter="url(#b10)"/><circle cx="1193" cy="263" r="10.5" fill="#D6F2CB"/>' + fio('M892 262C800 292 752 150 650 178S500 96 400 120S180 60 -20 104', '#FF8A66', 5.5) + fio(d, '#FF8A66', 5.5));
-  recorte('busto-tdah-e-tea', 1600, 900, busto(LUANA, 1060, 470, 7.1, -1, 'v') + pontos(1172, 284, 94, 21, '#B5D3AE', [1193, 263]) + '<circle cx="1193" cy="263" r="10.5" fill="#D6F2CB"/>' + fio(d, '#FF8A66', 5.5));
+  const d = no(972, 252, 92, 34, 64);
+  svg('juntas', 1600, 900, sil('sp', '#241C40', 14) + rad('esc', 760, 160, 1250, [0, '#FFFFFF'], [.4, '#C6B5DA'], [1, '#3A3560']),
+    re(0, 0, 1600, 900, 0, '#8F78A8') + `<g filter="url(#sp)" opacity=".5" transform="translate(66 40)">${busto(LUANA, 1060, 470, 7.1, -1)}</g>` + busto(LUANA, 1060, 470, 7.1, -1) + mult(1600, 900, 'esc') + pontos(1172, 284, 94, 21, '#B5D3AE', [1193, 263]) + '<circle cx="1193" cy="263" r="26" fill="#A9DDA0" opacity=".7" filter="url(#b10)"/><circle cx="1193" cy="263" r="10.5" fill="#D6F2CB"/>' + fio('M892 262C800 292 752 150 650 178S500 96 400 120S180 60 -20 104', '#FF8A66', 5.5) + fio(d, '#FF8A66', 5.5));
+  recorte('busto-tdah-e-tea', 1600, 900, busto(LUANA, 1060, 470, 7.1, -1) + pontos(1172, 284, 94, 21, '#B5D3AE', [1193, 263]) + '<circle cx="1193" cy="263" r="10.5" fill="#D6F2CB"/>' + fio(d, '#FF8A66', 5.5));
 }
 /* em resumo: parada diante da porta; do outro lado, uma poltrona vaga no fim da tarde. A luz sai do vão, do tamanho do vão */
 {
@@ -75,5 +79,5 @@ const { pessoa, CABECA, SENT, EMPE, LUANA, EU, CINCO, gr, tra, pt, tr, ci, re, e
     + pt(`M${x2} ${y1}L1312 140V778L${x2} ${y2}Z`, 'url(#fo)') + pt(`M${x2} ${y1}L${x2 + 7} ${y1 - 2.3}V${y2 + 2.6}L${x2} ${y2}Z`, '#FFE3B0') + pt('M1206 322C1206 288 1226 262 1248 258C1270 256 1282 280 1282 318V382L1242 375C1220 371 1206 352 1206 322Z', '#E9D9C2') + ci(1290, 470, 9, '#F7C848')
     + `<g filter="url(#sp)" opacity=".7" transform="translate(${X} ${Y - 4}) skewX(-58) scale(1 -.4)">${gr(`scale(${E})`, pessoa(pose))}</g>`
     + gr(`translate(${X} ${Y}) scale(${E})`, `<g filter="url(#cv)">${pessoa(pose)}</g>`));
-  recorte('mulher-em-pe', 1600, 900, gr(`translate(${X} ${Y}) scale(${E})`, luz(pessoa(pose), 'v')));
+  recorte('mulher-em-pe', 1600, 900, gr(`translate(${X} ${Y}) scale(${E})`, (pessoa(pose))));
 }
