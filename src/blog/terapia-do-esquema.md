@@ -4,12 +4,9 @@ titulo: "Terapia do Esquema: identifique loops automáticos que te colocam em ci
 descricao: O que são os esquemas da Terapia do Esquema e como autossacrifício, padrões inflexíveis e fracasso alimentam a exaustão.
 data: "2025-05-16"
 mod: "2025-09-09"
-capa: a87ec1_f98fb48f7b8f42918a3679813dd71cdb~mv2.jpg
 tema: Terapia do esquema
 chamada: "Loops automáticos que te colocam em ciclos de exaustão"
 ---
-[[a87ec1_dc53ec7f87aa458592f9cfafb8057601~mv2.png | Padrões automáticos de comportamento. Livro Raciocínio clínico em terapia do esquema sobre a mesa]]
-
 **Você está sempre se esforçando… mas preso(a) no mesmo lugar. Já sentiu que está sempre dando o máximo — e ainda assim não é o suficiente?**
 
 Essa sensação de estagnação, mesmo em meio ao excesso de tarefas, pode estar ligada a crenças disfuncionais e esquemas de funcionamento que foram construídos ao longo da vida — muitas vezes sem que a gente perceba.

@@ -4,12 +4,9 @@ titulo: Burnout, esgotamento da Pandemia ou só o final do ano mesmo?
 descricao: O que é a Síndrome de Burnout segundo a CID-11, quais são os sintomas e como diferenciar do cansaço de fim de ano.
 data: "2021-12-21"
 autor: Márcia Hentschke Machado
-capa: 385494_23816227c08b46f7826ef6b8e2d7d14c~mv2.png
 tema: Burnout
 chamada: "Burnout ou só o final do ano mesmo?"
 ---
-[[385494_23816227c08b46f7826ef6b8e2d7d14c~mv2.png | Desenho em um quadro-negro de uma pessoa cansada, com a bateria em 1%]]
-
 Os últimos dias do ano começam a se aproximar e com eles chegam as constatações sobre o cansaço que se acumulou durante os meses anteriores. Costuma-se dizer que a energia parece estar se esgotando. Na medida que o ano vai chegando ao fim, parece que nossas forças também estão se esvaindo.
 
 Será que é só cansaço ou existem outros fatores que merecem nossa atenção para que essa sensação de esgotamento e fadiga estejam tão presentes nessa época? Você já ouviu falar sobre Síndrome do Burnout?
@@ -33,5 +30,3 @@ Com essas informações, vamos refletir: desde o início de 2020 o mundo passou 
 Sim, é responsabilidade de cada um cuidar da própria saúde mental, reconhecendo seus limites e os respeitando. Porém, a responsabilidade também é das instituições, pois zelar pela saúde mental tem natureza coletiva, uma vez que os processos de trabalho influenciam diretamente na qualidade de vida profissional. Neste sentido, fica o convite para refletir sobre o quanto a saúde, o bem-estar e a qualidade de vida estão sendo promovidas pelas organizações, quando a demanda que recai sobre os profissionais os obriga a romper os próprios limites para atender expectativas, muitas vezes irreais, de entrega de resultados e profissionalismo.
 
 Se por um lado é importante que tenhamos, individualmente, atenção ao quanto queremos, podemos e devemos produzir para que o trabalho não se torne uma fonte de frustração e esgotamento que nos afaste de nossas atividades, também é importante que os locais de trabalho estejam atentos a forma como fazem a gestão do trabalho de seus colaboradores. Resultados são importantes, mas eles não existem sem as pessoas que os produzem.
-
-Texto por: Márcia Hentschke Machado

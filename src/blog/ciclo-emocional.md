@@ -3,11 +3,10 @@ slug: entenda-o-ciclo-emocional-que-trava-sua-produtividade-o-peso-invisível-qu
 titulo: "Entenda o ciclo emocional que trava sua produtividade: o peso invisível que você carrega para o trabalho todos os dias"
 descricao: Crenças negativas sobre si afetam prazos, foco e rendimento. Entenda o ciclo de atraso, autoexigência e autocrítica e como sair dele.
 data: "2025-05-22"
-capa: a87ec1_ee39b2b78da347a6a739d76a61e454af~mv2.jpg
 tema: Trabalho
 chamada: "Entenda o ciclo emocional que trava sua produtividade"
 ---
-[[a87ec1_0ae0be5f22da4d6f84fa1c9a2fe894a5~mv2.png | Sem querer, às vezes puxamos o nosso próprio tapete. Uma mulher de costas diante de uma porta fechada]]
+[[tapete]]
 
 **Mesmo que a escolha mude, parece que o oposto é sempre demais... Você sabe o que acontece quando crenças negativas sobre si se tornam um padrão?**
 

@@ -4,12 +4,9 @@ titulo: "O paradoxo gerenciável do TDAH: viver o mundo com 100 abas abertas com
 descricao: O que acontece no cérebro com TDAH e que estratégias ajudam a organizar a rotina, do hiperfoco às pausas programadas.
 data: "2025-05-19"
 mod: "2025-09-09"
-capa: a87ec1_4836c1ac4c574fe5ba8c06e7623bf8b6~mv2.jpg
 tema: TDAH
 chamada: "Viver o mundo com 100 abas abertas"
 ---
-[[a87ec1_8cdc1b087aee4eafaffcfb633859b35f~mv2.png | TDAH é gerenciável: acolhimento, planejamento e leveza. Um homem lê um livro sobre TDAH]]
-
 Viver com TDAH significa, muitas vezes, que você vai pensar e agir mais rápido do que devia, sentir com mais intensidade e enxergar o mundo por ângulos únicos. Mas essas características podem ser adaptativas — quando você entende como sua mente funciona e cria estratégias que respeitam seu ritmo.
 
 📌 Segundo estudos em neuropsicologia, o TDAH envolve diferenças nos circuitos dopaminérgicos do cérebro, que impactam funções executivas como planejamento, organização, regulação do foco e controle do impulso.

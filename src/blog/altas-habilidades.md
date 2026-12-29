@@ -4,12 +4,9 @@ titulo: Mil ideias na cabeça ao mesmo tempo? Se você tem altas habilidades, ta
 descricao: Altas habilidades não é tirar 10 em tudo. Entenda por que uma mente rápida pode parecer desorganizada e o que ajuda.
 data: "2025-05-13"
 mod: "2025-09-09"
-capa: a87ec1_f3af034e211b44749104abe242b6ccfa~mv2.jpg
 tema: Altas habilidades
 chamada: "Mil ideias na cabeça ao mesmo tempo?"
 ---
-[[a87ec1_771516d4c1fc4351bdde044c0d7d7fad~mv2.png | Mil ideias na cabeça ao mesmo tempo? Um homem escreve em notas adesivas coladas em um vidro]]
-
 **Você já se sentiu fora do ritmo, mesmo entendendo tudo mais rápido que os outros? Já teve tantas ideias que parou no meio porque nenhuma parecia suficiente?**
 
 Isso acontece com muitas pessoas que têm um funcionamento mental diferenciado — com mais intensidade, criatividade e velocidade de processamento do que a média.
