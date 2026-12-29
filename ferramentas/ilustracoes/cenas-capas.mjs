@@ -55,10 +55,10 @@ const chao = (x, y, r, lado, comp, cor = '#13242A') => `<ellipse cx="${x + lado 
 }
 /* a hora passa na parede */
 {
-  const X = 420, Y = 540, E = 1.75, cel = gr(tra(62, -60, 1, -14), re(-4, -18, 8, 36, 3, '#1E1F22') + re(-5, -15, 2.4, 30, 1, '#FFF6DE'));
-  const pose = { cor: EU, ...SENT, inc: -9, cab: 24, bf: [16, 34, 50, 14], bt: [18, 32, 47, 18], frente: cel };
+  const X = 420, Y = 540, E = 1.75, cel = gr(tra(58, -88, 1, 38), re(-4, -20, 8, 40, 3, '#1E1F22') + re(-5.4, -17, 3, 34, 1.2, '#FFF9EA'));
+  const pose = { cor: EU, ...SENT, inc: -13, cab: 38, bf: [22, 33, 46, 1], bt: [18, 34, 43, -3], frente: cel };
   const relogio = `<circle r="172" fill="none" stroke="#000" stroke-width="22"/>` + [...Array(12)].map((_, i) => `<rect x="-5" y="-150" width="10" height="${i % 3 ? 16 : 30}" rx="4" transform="rotate(${i * 30})"/>`).join('') + tr('M0 0V-112', '#000', 13) + tr('M0 0L70 48', '#000', 17) + ci(0, 0, 14, '#000');
-  svg('procrastinar', W, H, vol('v', -1, -.3, '#10181C', .55, '#FFE3B0', .8) + sil('sp', '#122024', 4) + rad('esc', 210, 250, 900, [0, '#FFF3D8'], [.28, '#E8B98C'], [.6, '#7F7F84'], [1, '#2C3E48']) + rad('br', 176, 224, 300, [0, '#FFE9A8', .8], [.4, '#F7C848', .25], [1, '#F7C848', 0]),
+  svg('procrastinar', W, H, vol('v', -1, -.3, '#10181C', .55, '#FFE3B0', .8) + sil('sp', '#122024', 4) + rad('esc', 210, 250, 900, [0, '#FFF3D8'], [.28, '#E8B98C'], [.6, '#7F7F84'], [1, '#2C3E48']) + rad('br', 176, 224, 300, [0, '#FFE9A8', .8], [.4, '#F7C848', .25], [1, '#F7C848', 0]) + rad('luzcel', 500, 288, 90, [0, '#FFF4DC', .6], [1, '#FFF4DC', 0]),
     sala(W, H, 500, '#5B7A7C', '#45595D', '#7F9F8A')
     + `<g filter="url(#sp)" opacity=".62" transform="translate(700 226) skewY(-4) scale(1.12 1)">${relogio}</g>`
     + luz(re(170, 250, 12, 276, 5, '#243336') + re(128, 520, 96, 13, 6, '#243336') + pt('M126 160H226L254 262H98Z', '#F7C848'), 'vG')
@@ -66,7 +66,7 @@ const chao = (x, y, r, lado, comp, cor = '#13242A') => `<ellipse cx="${x + lado 
     + luz(re(268, 318, 380, 170, 34, '#6C8B77') + re(300, 516, 16, 26, 4, '#8A5A3C') + re(600, 516, 16, 26, 4, '#8A5A3C') + re(282, 424, 352, 98, 20, '#7F9F8A'), 'vG')
     + luz(gr('rotate(12 580 380)', re(536, 336, 86, 86, 18, '#F7C848')), 'vG')
     + gr(`translate(${X} ${Y}) scale(${E})`, luz(pessoa(pose), 'v')) + luz(re(248, 392, 52, 132, 24, '#6C8B77') + re(618, 392, 52, 132, 24, '#6C8B77'), 'vG')
-    + mult(W, H, 'esc') + tela(W, H, 'br'));
+    + mult(W, H, 'esc') + tela(W, H, 'br') + tela(W, H, 'luzcel'));
   recorte('homem-sentado-celular', W, H, gr(`translate(${X} ${Y}) scale(${E})`, luz(pessoa(pose), 'v')));
 }
 /* silêncio no meio do barulho */
