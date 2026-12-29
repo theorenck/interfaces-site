@@ -5,6 +5,8 @@ descricao: Como o autismo pode aparecer em adultos, do processamento sensorial a
 data: "2025-04-25"
 mod: "2025-09-09"
 capa: a87ec1_9265472d985c4e9d9588dbbd0a3672f6~mv2.jpg
+tema: Autismo em adultos
+chamada: "Pluralidades e desafios do autismo em adultos"
 ---
 [[a87ec1_89771e5ba385410da03a707046fabe14~mv2.png | Está tudo bem se a sua mente pensa diferente, age diferente e enxerga o mundo de outra forma]]
 

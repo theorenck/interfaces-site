@@ -5,6 +5,8 @@ descricao: O que são os esquemas da Terapia do Esquema e como autossacrifício,
 data: "2025-05-16"
 mod: "2025-09-09"
 capa: a87ec1_f98fb48f7b8f42918a3679813dd71cdb~mv2.jpg
+tema: Terapia do esquema
+chamada: "Loops automáticos que te colocam em ciclos de exaustão"
 ---
 [[a87ec1_dc53ec7f87aa458592f9cfafb8057601~mv2.png | Padrões automáticos de comportamento. Livro Raciocínio clínico em terapia do esquema sobre a mesa]]
 

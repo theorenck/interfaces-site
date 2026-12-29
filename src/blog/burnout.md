@@ -5,6 +5,8 @@ descricao: O que é a Síndrome de Burnout segundo a CID-11, quais são os sinto
 data: "2021-12-21"
 autor: Márcia Hentschke Machado
 capa: 385494_23816227c08b46f7826ef6b8e2d7d14c~mv2.png
+tema: Burnout
+chamada: "Burnout ou só o final do ano mesmo?"
 ---
 [[385494_23816227c08b46f7826ef6b8e2d7d14c~mv2.png | Desenho em um quadro-negro de uma pessoa cansada, com a bateria em 1%]]
 

@@ -2,12 +2,49 @@
 import { getCollection } from 'astro:content';
 import Texto from '../layouts/Texto.astro';
 import { SITE } from '../lib/site.mjs';
-const posts = (await getCollection('blog')).sort((a, b) => b.data.data.localeCompare(a.data.data));
-const dia = (d) => new Date(d + 'T12:00Z').toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
+import { CAPAS } from '../lib/capas-blog.mjs';
+const posts = (await getCollection('blog')).sort((a, b) => b.data.data.localeCompare(a.data.data)).map((p) => ({
+  ...p.data, url: '/post/' + encodeURI(p.data.slug), nome: p.data.chamada || p.data.titulo, capa: CAPAS[p.id] || { cor: '#C1D3BC', svg: '' },
+  minutos: Math.max(1, Math.round(p.body.split(/\s+/).length / 200)) }));
 const descricao = 'Artigos da Interfaces sobre TDAH, autismo em adultos, altas habilidades, procrastinação, burnout e terapia do esquema.';
 const dados = { '@context': 'https://schema.org', '@type': 'Blog', '@id': SITE + '/blog#blog', url: SITE + '/blog', name: 'Blog da Interfaces', inLanguage: 'pt-BR', publisher: { '@id': SITE + '/#clinica' } };
+const css = `
+.blog{max-width:1240px;margin:0 auto;padding:clamp(36px,4.5cqw,64px) clamp(22px,5cqw,64px) clamp(80px,9cqw,128px)}
+.blog h1{margin:0;font-weight:400;font-size:clamp(38px,5cqw,72px);line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+.blog .intro{margin:20px 0 0;max-width:600px;font-size:clamp(19px,1.5cqw,21px);line-height:1.55}
+.grade{list-style:none;margin:clamp(36px,4.5cqw,60px) 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(40px,4.6cqw,64px) clamp(20px,2.4cqw,32px)}
+.grade li{grid-column:span 3;position:relative}.grade li:nth-child(n+4):nth-child(-n+6){grid-column:span 2}
+.grade .arte{display:block;overflow:hidden;border-radius:14px;aspect-ratio:16/10}.grade .arte svg{display:block;width:100%;height:100%;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.grade .tema{margin:20px 0 0;font-size:16px;line-height:1.4}.grade .tema b{font-weight:600}
+.grade h2{margin:6px 0 0;font-weight:500;font-size:clamp(23px,2.1cqw,29px);line-height:1.25;text-wrap:balance}
+.grade a{text-decoration:none}.grade a::after{content:"";position:absolute;inset:0;border-radius:14px}.grade a:focus-visible{outline:none}.grade a:focus-visible::after{outline:3px solid #243336;outline-offset:6px}
+.grade .sobre{margin:10px 0 0;max-width:520px;font-size:18px;line-height:1.5}
+.grade li:first-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center;gap:clamp(28px,4.4cqw,64px)}
+.grade li:first-child .tema{margin:0}.grade li:first-child h2{margin-top:10px;font-weight:400;font-size:clamp(30px,3.6cqw,50px);line-height:1.14;letter-spacing:-.01em}.grade li:first-child .sobre{margin-top:16px;font-size:20px}
+.grade li:hover h2{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}
+.fim{background:#FBE7DC}.fim>div{max-width:1240px;margin:0 auto;padding:clamp(64px,7cqw,96px) clamp(22px,5cqw,64px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:32px 64px}
+.fim h2{margin:0;font-weight:300;font-size:clamp(33px,3.8cqw,54px);line-height:1.16;letter-spacing:-.01em;text-wrap:balance}.fim p{margin:16px 0 0;max-width:520px;font-size:20px;line-height:1.55}
+.fim a{display:inline-flex;align-items:center;min-height:56px;padding:0 30px;border-radius:28px;background:#F2653F;color:#fff;font-weight:600;font-size:18px;text-decoration:none;transition:background-color .2s ease}.fim a:hover{background:#243336;color:#F7F6EC}
+.grade svg g{transform-box:fill-box;transform-origin:center}
+.anda{offset-path:path("M240 160c-34-62-140-78-140 0s106 62 140 0 140-78 140 0-106 62-140 0z");offset-distance:12%;transform-box:view-box!important;transform-origin:0 0!important}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+.grade li:hover .arte svg{transform:scale(1.035)}
+.grade .mexe-e,.grade .mexe-d,.grade .pesa,.grade .pula{transition:translate .5s cubic-bezier(.2,.8,.2,1)}
+.grade li:hover .mexe-e{translate:14px 0}.grade li:hover .mexe-d{translate:-14px 0}.grade li:hover .pesa{translate:0 9px}.grade li:hover .pula{translate:0 -14px}
+.grade li:hover .treme{animation:treme .28s linear 4}.grade li:hover .pisca{animation:pisca .7s ease 3}.grade li:hover .anda{animation:anda 4s linear infinite}
+@keyframes treme{25%{rotate:-3deg}75%{rotate:3deg}}@keyframes pisca{50%{opacity:.15}}@keyframes anda{from{offset-distance:12%}to{offset-distance:112%}}}
+@container (max-width:860px){.grade{grid-template-columns:minmax(0,1fr);gap:44px}.grade li,.grade li:nth-child(n+4):nth-child(-n+6){grid-column:1/-1}.grade li:first-child{grid-template-columns:minmax(0,1fr);gap:20px}.grade li:first-child .sobre{font-size:18px}}
+@container (min-width:600px) and (max-width:860px){.grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 24px}.grade li,.grade li:nth-child(n+4):nth-child(-n+6){grid-column:span 1}.grade li:last-child{grid-column:span 1}}`;
 ---
-<Texto titulo="Artigos sobre TDAH, autismo e saúde mental | Interfaces" descricao={descricao} rota="/blog" dados={dados}>
-<h1>Artigos</h1>
-<ul class="lista">{posts.map((p) => <li><a href={'/post/' + encodeURI(p.data.slug)}>{p.data.titulo}</a><p>{dia(p.data.data)}</p></li>)}</ul>
+<Texto titulo="Artigos sobre TDAH, autismo e saúde mental | Interfaces" descricao={descricao} rota="/blog" dados={dados} largo css={css}>
+<div class="blog">
+<h1>Será que é só comigo?</h1>
+<p class="intro">Provavelmente não. Aqui a gente escreve sobre TDAH, autismo em adultos, procrastinação, cansaço e o que mais costuma aparecer nas conversas.</p>
+<ul class="grade">{posts.map((p) => <li>
+<span class="arte" style={'background:' + p.capa.cor}><svg viewBox="0 0 480 320" preserveAspectRatio="xMidYMid meet" aria-hidden="true" set:html={p.capa.svg} /></span>
+<div><p class="tema"><b>{p.tema}</b>, {p.minutos} min de leitura</p><h2><a href={p.url}>{p.nome}</a></h2><p class="sobre">{p.descricao}</p></div>
+</li>)}</ul>
+</div>
+<section class="fim"><div><div><h2>Se reconheceu em algum texto?</h2><p>Conta para a gente o que está acontecendo e a gente ajuda a ver por onde começar.</p></div>
+<a href="https://wa.me/5551992119358?text=Ol%C3%A1%21%20Vim%20pelo%20blog%20e%20queria%20conversar.">Mandar um oi</a></div></section>
 </Texto>

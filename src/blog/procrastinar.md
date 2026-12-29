@@ -5,6 +5,7 @@ descricao: A procrastinação frequente não é falta de força de vontade. Ente
 data: "2025-05-09"
 mod: "2025-09-09"
 capa: a87ec1_5a61e3e1edc145ad94d084b1d9e4804f~mv2.jpg
+tema: Procrastinação
 ---
 Já ouviu que bastava “ter mais foco”? A verdade é que não se trata de “falta de força de vontade”.
 

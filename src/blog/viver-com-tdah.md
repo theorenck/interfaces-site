@@ -5,6 +5,8 @@ descricao: O que acontece no cérebro com TDAH e que estratégias ajudam a organ
 data: "2025-05-19"
 mod: "2025-09-09"
 capa: a87ec1_4836c1ac4c574fe5ba8c06e7623bf8b6~mv2.jpg
+tema: TDAH
+chamada: "Viver o mundo com 100 abas abertas"
 ---
 [[a87ec1_8cdc1b087aee4eafaffcfb633859b35f~mv2.png | TDAH é gerenciável: acolhimento, planejamento e leveza. Um homem lê um livro sobre TDAH]]
 
