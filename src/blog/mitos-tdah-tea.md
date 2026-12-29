@@ -1,6 +1,6 @@
 ---
 slug: mitos-comuns-entre-tdah-e-tea
-titulo: Mitos comuns entre TDAH e TEA
+titulo: Mitos comuns sobre TDAH e TEA
 descricao: TDAH e autismo são a mesma coisa? Podem coexistir? Viraram moda? Veja o que a neuropsicologia e a psicologia mostram sobre cinco mitos.
 data: "2026-01-26"
 tema: TDAH e autismo
