@@ -1,0 +1,13 @@
+---
+import { getCollection } from 'astro:content';
+import Texto from '../layouts/Texto.astro';
+import { SITE } from '../lib/site.mjs';
+const posts = (await getCollection('blog')).sort((a, b) => b.data.data.localeCompare(a.data.data));
+const dia = (d) => new Date(d + 'T12:00Z').toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
+const descricao = 'Artigos da Interfaces sobre TDAH, autismo em adultos, altas habilidades, procrastinação, burnout e terapia do esquema.';
+const dados = { '@context': 'https://schema.org', '@type': 'Blog', '@id': SITE + '/blog#blog', url: SITE + '/blog', name: 'Blog da Interfaces', inLanguage: 'pt-BR', publisher: { '@id': SITE + '/#clinica' } };
+---
+<Texto titulo="Artigos sobre TDAH, autismo e saúde mental | Interfaces" descricao={descricao} rota="/blog" dados={dados}>
+<h1>Artigos</h1>
+<ul class="lista">{posts.map((p) => <li><a href={'/post/' + encodeURI(p.data.slug)}>{p.data.titulo}</a><p>{dia(p.data.data)}</p></li>)}</ul>
+</Texto>

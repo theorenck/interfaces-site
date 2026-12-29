@@ -1,0 +1,11 @@
+---
+import Base from './Base.astro';
+import { PAGINAS, dados } from '../lib/site.mjs';
+const { cena, chave, pessoas } = Astro.props;
+const p = PAGINAS[chave];
+---
+<Base titulo={p.titulo} descricao={p.descricao} rota={p.rota} css={cena.css} dados={dados(chave, cena.html, pessoas)}>
+<div id="dc-root"><div id="cena" set:html={cena.html}></div></div>
+<slot />
+<Fragment set:html={cena.moldes} />
+</Base>

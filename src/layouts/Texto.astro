@@ -1,0 +1,21 @@
+---
+// Páginas de leitura: blog, privacidade e erro 404.
+import Base from './Base.astro';
+import moldura from 'virtual:moldura';
+const { titulo, descricao, rota, dados, tipo, imagem, fora } = Astro.props;
+const css = moldura.css + `
+.ler{max-width:760px;margin:0 auto;padding:clamp(40px,5cqw,72px) clamp(22px,5cqw,40px) clamp(72px,8cqw,112px);font-size:19px;line-height:1.65}
+.ler h1{margin:0;font-weight:400;font-size:clamp(33px,4cqw,50px);line-height:1.16;letter-spacing:-.015em;text-wrap:balance}
+.ler .quando{margin:18px 0 0;font-size:16px}
+.ler h2{margin:48px 0 0;font-weight:500;font-size:clamp(24px,2.4cqw,30px);line-height:1.28;text-wrap:balance}
+.ler p,.ler ul{margin:22px 0 0}.ler li{margin:8px 0 0}.ler strong{font-weight:600}
+.ler img{display:block;width:100%;height:auto;margin:32px 0 0;border-radius:14px}
+.ler .lista{list-style:none;padding:0;margin:40px 0 0}.ler .lista li{margin:0;border-top:1.5px solid #243336;padding:22px 0 26px}
+.ler .lista a{font-size:clamp(21px,2cqw,25px);font-weight:500;line-height:1.3;text-decoration:none}.ler .lista a:hover{text-decoration:underline;text-underline-offset:4px}.ler .lista p{margin:8px 0 0;font-size:17px}
+.ler .cta{display:inline-flex;align-items:center;min-height:54px;margin-top:40px;padding:0 28px;border-radius:27px;background:#F7C848;color:#243336;font-weight:600;text-decoration:none}.ler .cta:hover{background:#243336;color:#F7F6EC}`;
+---
+<Base titulo={titulo} descricao={descricao} rota={rota} css={css} dados={dados} tipo={tipo} imagem={imagem} fora={fora}>
+<div id="dc-root"><div id="cena"><Fragment set:html={moldura.topo.replace(/<div id="topo"/, '<div id="topo"')} /><main class="ler"><slot /></main><Fragment set:html={moldura.pe} /></div></div>
+<Fragment set:html={moldura.moldes} />
+</Base>
+<script>import 'virtual:moldura-script';</script>

@@ -1,0 +1,18 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Strict-Transport-Security: max-age=31536000
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+/fontes/*
+  Cache-Control: public, max-age=31536000, immutable
+/img/*
+  Cache-Control: public, max-age=2592000
+/blog/*
+  Cache-Control: public, max-age=2592000
+https://interfaces-site.:conta.workers.dev/*
+  X-Robots-Tag: noindex
+https://:versao.:conta.workers.dev/*
+  X-Robots-Tag: noindex

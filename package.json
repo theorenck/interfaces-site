@@ -1,0 +1,32 @@
+{
+  "name": "interfaces-site",
+  "version": "1.0.0",
+  "description": "Site da Interfaces Clínica de Psicologia",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "servir": "wrangler dev",
+    "imagens": "node ferramentas/imagens.mjs",
+    "enderecos": "node ferramentas/testa-enderecos.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/theorenck/interfaces-site.git"
+  },
+  "bugs": {
+    "url": "https://github.com/theorenck/interfaces-site/issues"
+  },
+  "homepage": "https://github.com/theorenck/interfaces-site#readme",
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/exo-2": "^6.0.1",
+    "astro": "^7.5.4",
+    "parse5": "^8.1.1",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  },
+  "private": true,
+  "type": "module"
+}

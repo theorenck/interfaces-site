@@ -1,0 +1,28 @@
+---
+import { existsSync } from 'node:fs';
+import { getCollection, render } from 'astro:content';
+import Texto from '../../layouts/Texto.astro';
+import { SITE, CLINICA } from '../../lib/site.mjs';
+export async function getStaticPaths() {
+  return (await getCollection('blog')).map((post) => ({ params: { slug: post.data.slug }, props: { post } }));
+}
+const { post } = Astro.props, d = post.data, rota = '/post/' + encodeURI(d.slug);
+const dia = (x) => new Date(x + 'T12:00Z').toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
+const arq = (n) => '/blog/' + n.replace(/~.*/, '');
+const capa = existsSync('public' + arq(d.capa) + '-capa.jpg') ? arq(d.capa) + '-capa.jpg' : '/img/compartilhar.jpg';
+const html = post.rendered.html.replace(/<p>\[\[([^\]]+)\]\]<\/p>/g, (_, n) => existsSync('public' + arq(n) + '.webp') ? `<img src="${arq(n)}.webp" alt="" loading="lazy" decoding="async">` : '');
+const curto = d.titulo.length > 60 ? d.titulo.split(/[:?] ?/)[0] + (d.titulo.includes('?') && d.titulo.indexOf('?') < 60 ? '?' : '') : d.titulo;
+const autor = d.autor ? { '@type': 'Person', name: d.autor } : { '@id': CLINICA['@id'] };
+const dados = { '@context': 'https://schema.org', '@graph': [CLINICA,
+  { '@type': 'BlogPosting', '@id': SITE + rota + '#artigo', mainEntityOfPage: SITE + rota, headline: d.titulo, description: d.descricao, datePublished: d.data, dateModified: d.mod || d.data, inLanguage: 'pt-BR', image: SITE + capa, author: autor, publisher: { '@id': CLINICA['@id'] } },
+  { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Início', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: 'Artigos', item: SITE + '/blog' }, { '@type': 'ListItem', position: 3, name: d.titulo, item: SITE + rota }] }] };
+---
+<Texto titulo={curto + ' | Interfaces'} descricao={d.descricao} rota={rota} dados={dados} tipo="article" imagem={capa}>
+<article>
+<h1>{d.titulo}</h1>
+<p class="quando"><time datetime={d.data}>{dia(d.data)}</time></p>
+<Fragment set:html={html} />
+</article>
+<a class="cta" href="https://wa.me/5551992119358?text=Ol%C3%A1%21%20Vim%20pelo%20blog%20e%20queria%20conversar.">Quero conversar</a>
+<p><a href="/blog">Ver todos os artigos</a></p>
+</Texto>

@@ -1,0 +1,11 @@
+---
+import Cena from '../layouts/Cena.astro';
+import cena from '../cenas/equipe.html?cena';
+import { EQUIPE, pessoas } from '../lib/equipe.mjs';
+---
+<Cena cena={cena} chave="equipe" pessoas={pessoas}>
+<noscript>
+{EQUIPE.map((q) => <section style="max-width:760px;margin:0 auto;padding:24px"><h2>{q.nome}</h2><p>{q.papel}, {q.regLinha}</p><p>{q.texto}</p><p>{q.atende}</p>{q.temAbordagem && <p>{q.abordagem}</p>}<ul>{q.formacao.map((f) => <li>{f}</li>)}</ul></section>)}
+</noscript>
+</Cena>
+<script>import '../cenas/equipe.html?cena-script';</script>
