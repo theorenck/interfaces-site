@@ -6,7 +6,7 @@ data: "2025-05-13"
 mod: "2025-09-09"
 capa: a87ec1_f3af034e211b44749104abe242b6ccfa~mv2.jpg
 ---
-[[a87ec1_771516d4c1fc4351bdde044c0d7d7fad~mv2.png]]
+[[a87ec1_771516d4c1fc4351bdde044c0d7d7fad~mv2.png | Mil ideias na cabeça ao mesmo tempo? Um homem escreve em notas adesivas coladas em um vidro]]
 
 **Você já se sentiu fora do ritmo, mesmo entendendo tudo mais rápido que os outros? Já teve tantas ideias que parou no meio porque nenhuma parecia suficiente?**
 

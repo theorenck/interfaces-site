@@ -10,7 +10,7 @@ const { post } = Astro.props, d = post.data, rota = '/post/' + encodeURI(d.slug)
 const dia = (x) => new Date(x + 'T12:00Z').toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
 const arq = (n) => '/blog/' + n.replace(/~.*/, '');
 const capa = existsSync('public' + arq(d.capa) + '-capa.jpg') ? arq(d.capa) + '-capa.jpg' : '/img/compartilhar.jpg';
-const html = post.rendered.html.replace(/<p>\[\[([^\]]+)\]\]<\/p>/g, (_, n) => existsSync('public' + arq(n) + '.webp') ? `<img src="${arq(n)}.webp" alt="" loading="lazy" decoding="async">` : '');
+const html = post.rendered.html.replace(/<p>\[\[([^\]|]+) \| ([^\]]+)\]\]<\/p>/g, (_, n, alt) => existsSync('public' + arq(n) + '.webp') ? `<img src="${arq(n)}.webp" alt="${alt}" loading="lazy" decoding="async">` : '');
 const curto = d.titulo.length > 60 ? d.titulo.split(/[:?] ?/)[0] + (d.titulo.includes('?') && d.titulo.indexOf('?') < 60 ? '?' : '') : d.titulo;
 const autor = d.autor ? { '@type': 'Person', name: d.autor } : { '@id': CLINICA['@id'] };
 const dados = { '@context': 'https://schema.org', '@graph': [CLINICA,

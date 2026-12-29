@@ -5,7 +5,7 @@ descricao: TDAH e autismo são a mesma coisa? Podem coexistir? Viraram moda? Vej
 data: "2026-01-26"
 capa: a87ec1_db04c71b31514276953d0eeb12b45471~mv2.jpg
 ---
-[[a87ec1_b441708d6768434b9a34e3e40328cc9f~mv2.png]]
+[[a87ec1_b441708d6768434b9a34e3e40328cc9f~mv2.png | Mitos sobre TDAH e autismo que você acreditou a vida inteira. Psicóloga da Interfaces segura um modelo de cérebro]]
 
 Você já se pegou assistindo a um vídeo no TikTok e pensando: **“Será que eu tenho TDAH?”.** Ou então viu um post sobre autismo “leve” e pensou: **“Será que isso explica minhas dificuldades sociais?”**
 

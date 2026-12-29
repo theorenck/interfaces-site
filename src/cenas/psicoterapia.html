@@ -497,6 +497,8 @@ if (!c.el.clientWidth) continue; const presa = /som/.test(c.tipo) ? this.prende(
 s = c.tipo === 'folha' ? lim((1.36 - y) / 0.4) : (/som/.test(c.tipo) ? presa : /porta/.test(c.tipo) ? lim((1.04 - y) / 0.42) : /escriva/.test(c.tipo) ? lim((1.5 - y) / 1.1) : /intriga/.test(c.tipo) ? ((r) => lim(((r < 0.7 ? 0.02 : -0.2 - Math.max(0, r - 0.85) * 0.35) + 0.62 - (y - r)) / 0.62))(c.el.getBoundingClientRect().height / alt) : c.tipo === 'coach1' ? lim((1.14 - y) / 0.5) : /coach/.test(c.tipo) ? lim((1.42 - y) / 0.58) : lim((1.47 - y) / 0.5));
 h = 9 + (1.6 - y) * 4;
 }
+/* a cena da abertura começa sozinha quando a página abre */
+if (alt && !this.semMov.matches && c.el.closest('.abertura')) { this.nasceu = this.nasceu || performance.now(); const q = lim((performance.now() - this.nasceu - 300) / 4200); if (q < s) { s = q; this.rolaCena(); } }
 c.s = c.s === undefined || !alt ? s : c.s + (s - c.s) * 0.16; if (Math.abs(s - c.s) < 0.002) c.s = s; else this.rolaCena(); s = c.s;
 const v = c.tipo === 'mesa' ? n3(h) : n3(s);
 if (v === c.v) continue;

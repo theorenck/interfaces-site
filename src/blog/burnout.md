@@ -6,7 +6,7 @@ data: "2021-12-21"
 autor: Márcia Hentschke Machado
 capa: 385494_23816227c08b46f7826ef6b8e2d7d14c~mv2.png
 ---
-[[385494_23816227c08b46f7826ef6b8e2d7d14c~mv2.png]]
+[[385494_23816227c08b46f7826ef6b8e2d7d14c~mv2.png | Desenho em um quadro-negro de uma pessoa cansada, com a bateria em 1%]]
 
 Os últimos dias do ano começam a se aproximar e com eles chegam as constatações sobre o cansaço que se acumulou durante os meses anteriores. Costuma-se dizer que a energia parece estar se esgotando. Na medida que o ano vai chegando ao fim, parece que nossas forças também estão se esvaindo.
 

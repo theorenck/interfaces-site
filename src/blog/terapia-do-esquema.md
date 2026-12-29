@@ -6,7 +6,7 @@ data: "2025-05-16"
 mod: "2025-09-09"
 capa: a87ec1_f98fb48f7b8f42918a3679813dd71cdb~mv2.jpg
 ---
-[[a87ec1_dc53ec7f87aa458592f9cfafb8057601~mv2.png]]
+[[a87ec1_dc53ec7f87aa458592f9cfafb8057601~mv2.png | Padrões automáticos de comportamento. Livro Raciocínio clínico em terapia do esquema sobre a mesa]]
 
 **Você está sempre se esforçando… mas preso(a) no mesmo lugar. Já sentiu que está sempre dando o máximo — e ainda assim não é o suficiente?**
 

@@ -6,7 +6,7 @@ data: "2025-05-19"
 mod: "2025-09-09"
 capa: a87ec1_4836c1ac4c574fe5ba8c06e7623bf8b6~mv2.jpg
 ---
-[[a87ec1_8cdc1b087aee4eafaffcfb633859b35f~mv2.png]]
+[[a87ec1_8cdc1b087aee4eafaffcfb633859b35f~mv2.png | TDAH é gerenciável: acolhimento, planejamento e leveza. Um homem lê um livro sobre TDAH]]
 
 Viver com TDAH significa, muitas vezes, que você vai pensar e agir mais rápido do que devia, sentir com mais intensidade e enxergar o mundo por ângulos únicos. Mas essas características podem ser adaptativas — quando você entende como sua mente funciona e cria estratégias que respeitam seu ritmo.
 
