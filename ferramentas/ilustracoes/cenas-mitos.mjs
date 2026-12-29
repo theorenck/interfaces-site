@@ -1,38 +1,38 @@
 // Cenas da matéria dos mitos. node cenas-mitos.mjs <pasta>
-import { P, vol, sil, contra, luz, rad, svg, recorte, mult, tela, poltrona, vaso, sala, no, pontos, busto, fio } from './luz.mjs';
+import { P, vol, sil, contra, luz, rad, svg, recorte, cai, sombra, mult, tela, poltrona, vaso, sala, no, pontos, busto, fio } from './luz.mjs';
 const { pessoa, CABECA, SENT, EMPE, LUANA, EU, CINCO, gr, tra, pt, tr, ci, re, el } = P;
 
 /* abertura: Luana na cama, reclinada, no escuro, só com a luz do celular */
 {
-  const X = 1150, Y = 640, E = 3.3, fx = X - 14 * E, fy = Y - 91 * E;
-  const cel = gr(tra(61, -71, 1, 45), re(-4, -20, 8, 40, 3, '#1E1F22') + re(-5.4, -17, 3, 34, 1.2, '#FFF9EA'));
-  const pose = { cor: { ...LUANA, calca: 'none', calca2: 'none' }, q: 0, inc: -32, cab: 44, bt: [16, 34, 45, 8], bf: [20, 34, 48, 12], frente: cel };
+  const X = 1204, Y = 652, E = 3.3, fx = X - 52 * E, fy = Y - 84 * E;
+  const cel = gr(tra(60, -72, 1, 27), re(-4, -20, 8, 40, 3, '#1E1F22') + re(-5.4, -17, 3, 34, 1.2, '#FFF9EA'));
+  const pose = { cor: { ...LUANA, calca: 'none', calca2: 'none' }, q: 0, inc: -9, cab: 24, bt: [14, 35, 43, 10], bf: [18, 34, 47, 14], frente: cel };
   const bal = (x, y, s, o, inv) => `<g transform="translate(${x} ${y}) scale(${s})" opacity="${o}">${pt(inv ? 'M22 0H138A22 22 0 0 1 160 22V54A22 22 0 0 1 138 76H6A6 6 0 0 1 0 70V22A22 22 0 0 1 22 0Z' : 'M22 0H138A22 22 0 0 1 160 22V70A6 6 0 0 1 154 76H22A22 22 0 0 1 0 54V22A22 22 0 0 1 22 0Z', '#F7F6EC')}${re(24, 22, 106, 9, 4.5, '#CDD0C0')}${re(24, 43, 68, 9, 4.5, '#CDD0C0')}</g>`;
   const janela = re(196, 70, 268, 292, 10, '#8A7F78') + re(210, 84, 240, 264, 4, '#31456B') + ci(262, 150, 2.6, '#F7F6EC') + ci(300, 226, 2, '#F7F6EC') + ci(418, 236, 2.4, '#F7F6EC') + re(326, 84, 8, 264, 0, '#8A7F78') + re(182, 356, 296, 16, 8, '#A3958B');
   svg('noite', 1600, 900, sil('sp', '#0B1318', 9) + rad('esc', fx, fy, 1000, [0, '#FFF4E2'], [.16, '#E8CDBE'], [.36, '#8E85A0'], [.62, '#465270'], [1, '#1D2838']) + rad('br', fx, fy, 380, [0, '#FFE4B8', .6], [.35, '#F2B08A', .2], [1, '#F2926B', 0]),
     sala(1600, 900, 790, '#5B7A7C', '#4A5F63', '#7F9F8A') + janela
-    + `<g opacity=".6" transform="translate(205 24)"><g filter="url(#sp)">${gr(`translate(${X} ${Y}) scale(${-E * 1.06} ${E * 1.06})`, pessoa(pose))}</g></g>`
-    + re(1476, 372, 60, 452, 26, '#8A5A3C') + re(640, 750, 880, 62, 12, '#8A5A3C') + re(668, 806, 22, 40, 6, '#6B4C33') + re(1470, 806, 22, 40, 6, '#6B4C33')
+    + `<g opacity=".6" transform="translate(205 24)"><g filter="url(#sp)">${gr(`translate(${X} ${Y}) scale(${-E * 1.06} ${E * 1.06})`, cai(pessoa(pose), -13))}</g></g>`
+    + re(1476, 320, 60, 504, 26, '#8A5A3C') + re(640, 750, 880, 62, 12, '#8A5A3C') + re(668, 806, 22, 40, 6, '#6B4C33') + re(1470, 806, 22, 40, 6, '#6B4C33')
     + re(700, 672, 794, 92, 30, '#F7F6EC')
-    + gr('rotate(24 1390 560)', re(1330, 402, 116, 290, 50, '#ABBEA8')) + gr('rotate(30 1330 600)', re(1276, 440, 104, 250, 46, '#F7F6EC'))
-    + gr(`translate(${X} ${Y}) scale(${-E} ${E})`, pessoa(pose))
+    + gr('rotate(7 1410 540)', re(1356, 384, 112, 308, 50, '#ABBEA8')) + gr('rotate(12 1330 560)', re(1284, 420, 106, 270, 48, '#F7F6EC'))
+    + gr(`translate(${X} ${Y}) scale(${-E} ${E})`, cai(pessoa(pose), -13))
     + pt('M1262 764C1272 700 1258 634 1222 606C1160 572 1076 508 1004 500C944 498 902 566 860 626C826 664 720 664 662 676C634 684 626 720 628 764C630 800 640 806 668 806H1226C1252 806 1260 790 1262 764Z', '#76608F')
     + pt('M1262 764C1272 700 1258 634 1222 606C1206 597 1190 588 1174 578C1196 640 1196 720 1186 806H1226C1252 806 1260 790 1262 764Z', '#9C86B4')
     + tr('M1004 500C1010 590 962 690 900 750', '#634E7C', 5) + tr('M1062 526C1080 610 1062 700 1030 762', '#634E7C', 5) + tr('M822 652C800 690 776 720 744 742', '#634E7C', 5)
     + mult(1600, 900, 'esc') + tela(1600, 900, 'br')
     + pt('M398 128A26 26 0 1 1 370 164A22 22 0 0 0 398 128Z', '#E9E6D2')
-    + bal(812, 236, 1.05, .95) + bal(690, 138, .8, .5, 1) + bal(880, 82, .56, .28));
-  recorte('mulher-reclinada-celular', 1600, 900, gr(`translate(${X} ${Y}) scale(${-E} ${E})`, pessoa(pose)));
+    + bal(800, 214, 1.05, .95) + bal(676, 118, .8, .5, 1) + bal(872, 62, .56, .28));
+  recorte('mulher-reclinada-celular', 1600, 900, gr(`translate(${X} ${Y}) scale(${-E} ${E})`, cai(pessoa(pose), -13)));
 }
 /* mito 1: a mesa em ordem e a sombra que segura a pedra */
 {
-  const pedra = 'M-250 60L-204 -62L-92 -124L70 -110L166 -28L184 66L104 112L-110 124L-216 106Z';
+  const pedra = gr('translate(-3 -196) rotate(-13) scale(.6 .54)', pt('M-250 60L-204 -62L-92 -124L70 -110L166 -28L184 66L104 112L-110 124L-216 106Z', '#2F4447') + pt('M-204 -62L-92 -124L-40 -20L-150 26Z', '#4C676A') + pt('M-40 -20L70 -110L166 -28L40 30Z', '#456063') + pt('M-250 60L-204 -62L-150 26L-110 124L-216 106Z', '#3A5356'));
   const pose = { cor: LUANA, ...SENT, pf: [50, -58, 50, -6], pt: [40, -58, 36, -6], inc: 3, cab: 4, bf: [12, 36, 56, 32], bt: [16, 34, 60, 30] };
-  const forca = { cor: LUANA, ...EMPE, q: -92, pt: [2, -48, -24, -6], pf: [32, -50, 20, -6], inc: 38, cab: 4, bt: [-45, 17, -86, -22], bf: [64, -51, 18, -116] };
-  svg('sombra', 1600, 1120, vol('ve', 1, -.35, '#3A1230', .5, '#FFF3D0', .9) + sil('sp', '#6A2F35', 3.4) + sil('ch', '#3A1A22', 6) + rad('esc', 420, 620, 1350, [0, '#FFF9EC'], [.3, '#FFE2BC'], [.62, '#E39A78'], [1, '#8A4350']) + rad('br', 356, 640, 520, [0, '#FFF3C9', .75], [.35, '#FFD98F', .3], [1, '#F7C848', 0]),
+  const forca = { cor: { ...LUANA, pele: '#E9BE9C', pele2: '#A97C62', roupa: '#A8776A', manga: '#BC897A', calca: '#8E6A58', calca2: '#7A5848' }, ...EMPE, q: -94, pt: [4, -50, -24, -6], pf: [32, -54, 16, -6], inc: 20, cab: 14, bt: [-33, -20, -32, -58], bf: [31, -23, 28, -64], costas: pedra };
+  const vulto = gr('translate(1292 962) skewX(-3) scale(-2.62 2.78)', cai(pessoa(forca), -30));
+  svg('sombra', 1600, 1120, vol('ve', 1, -.35, '#3A1230', .5, '#FFF3D0', .9) + sombra('sp', '#57222C', '#B86A5A', 2.4) + sil('ch', '#3A1A22', 6) + rad('esc', 420, 620, 1350, [0, '#FFF9EC'], [.3, '#FFE2BC'], [.62, '#E39A78'], [1, '#8A4350']) + rad('br', 356, 640, 520, [0, '#FFF3C9', .75], [.35, '#FFD98F', .3], [1, '#F7C848', 0]),
     sala(1600, 1120, 964, '#F8D9B4', '#C97F5E', '#FBE7DC')
-    + `<g filter="url(#sp)" opacity=".9">${gr('translate(1330 962) scale(-3.1 3.1)', pessoa(forca))}${gr('translate(1172 134) rotate(-4) scale(1.42 1.16)', pt(pedra, '#000'))}</g>`
-    + gr('translate(1172 134) rotate(-4) scale(1.42 1.16)', `<g filter="url(#b4)" opacity=".28">${pt('M-204 -62L-92 -124L-40 -20L-150 26Z', '#C9724F')}${pt('M-40 -20L70 -110L166 -28L40 30Z', '#C9724F')}</g>`)
+    + `<g filter="url(#sp)" opacity=".92">${vulto}</g>`
     + `<g filter="url(#ch)" opacity=".45"><ellipse cx="560" cy="1040" rx="360" ry="20"/></g>`
     + gr('translate(640 1036) scale(-2.75 2.75)', luz(re(-26, -50, 52, 9, 4, '#8A5A3C') + re(-30, -128, 9, 84, 4.5, '#8A5A3C') + re(-22, -44, 6, 44, 3, '#7A4A30') + re(16, -44, 6, 44, 3, '#7A4A30') + pessoa(pose), 've'))
     + luz(re(110, 776, 470, 24, 12, '#B98A5E') + re(150, 800, 20, 236, 6, '#8A5A3C') + re(520, 800, 20, 236, 6, '#8A5A3C')
@@ -41,7 +41,7 @@ const { pessoa, CABECA, SENT, EMPE, LUANA, EU, CINCO, gr, tra, pt, tr, ci, re, e
     + `<ellipse cx="304" cy="536" rx="30" ry="13" transform="rotate(-50 304 536)" fill="#FFF6DE"/>`
     + mult(1600, 1120, 'esc') + tela(1600, 1120, 'br'), .5);
   recorte('mulher-no-computador', 1600, 1120, gr('translate(640 1036) scale(-2.75 2.75)', luz(pessoa(pose), 've')));
-  recorte('sombra-com-pedra', 1600, 1120, `<g filter="url(#sp)">${gr('translate(1330 962) scale(-3.1 3.1)', pessoa(forca))}${gr('translate(1172 134) rotate(-4) scale(1.42 1.16)', pt(pedra, '#000'))}</g>`);
+  recorte('sombra-com-pedra', 1600, 1120, `<g filter="url(#sp)">${vulto}</g>`);
 }
 /* cabeças: a linha embaraçada e os pontos em ordem */
 {
@@ -57,8 +57,8 @@ const { pessoa, CABECA, SENT, EMPE, LUANA, EU, CINCO, gr, tra, pt, tr, ci, re, e
 {
   const d = no(972, 252, 92, 34);
   svg('juntas', 1600, 900, vol('v', -1, -.5, '#120C28', .55, '#FFD9C0', .7, .55) + sil('sp', '#241C40', 14) + rad('esc', 760, 160, 1250, [0, '#FFFFFF'], [.4, '#C6B5DA'], [1, '#3A3560']),
-    re(0, 0, 1600, 900, 0, '#8F78A8') + `<g filter="url(#sp)" opacity=".5" transform="translate(66 40)">${busto(LUANA, 1060, 470, 7.1, -1, 'v')}</g>` + busto(LUANA, 1060, 470, 7.1, -1, 'v') + mult(1600, 900, 'esc') + pontos(1172, 284, 94, 21, '#DDE9D6', [1193, 263]) + '<circle cx="1193" cy="263" r="24" fill="#F7C848" opacity=".6" filter="url(#b10)"/><circle cx="1193" cy="263" r="10.5" fill="#F7C848"/>' + fio('M892 262C800 292 752 150 650 178S500 96 400 120S180 60 -20 104', '#FF9A7A', 5.5) + fio(d, '#FF9A7A', 5.5));
-  recorte('busto-tdah-e-tea', 1600, 900, busto(LUANA, 1060, 470, 7.1, -1, 'v') + pontos(1172, 284, 94, 21, '#DDE9D6', [1193, 263]) + '<circle cx="1193" cy="263" r="10.5" fill="#F7C848"/>' + fio(d, '#FF9A7A', 5.5));
+    re(0, 0, 1600, 900, 0, '#8F78A8') + `<g filter="url(#sp)" opacity=".5" transform="translate(66 40)">${busto(LUANA, 1060, 470, 7.1, -1, 'v')}</g>` + busto(LUANA, 1060, 470, 7.1, -1, 'v') + mult(1600, 900, 'esc') + pontos(1172, 284, 94, 21, '#B5D3AE', [1193, 263]) + '<circle cx="1193" cy="263" r="26" fill="#A9DDA0" opacity=".7" filter="url(#b10)"/><circle cx="1193" cy="263" r="10.5" fill="#D6F2CB"/>' + fio('M892 262C800 292 752 150 650 178S500 96 400 120S180 60 -20 104', '#FF8A66', 5.5) + fio(d, '#FF8A66', 5.5));
+  recorte('busto-tdah-e-tea', 1600, 900, busto(LUANA, 1060, 470, 7.1, -1, 'v') + pontos(1172, 284, 94, 21, '#B5D3AE', [1193, 263]) + '<circle cx="1193" cy="263" r="10.5" fill="#D6F2CB"/>' + fio(d, '#FF8A66', 5.5));
 }
 /* em resumo: parada diante da porta; do outro lado, uma poltrona vaga no fim da tarde. A luz sai do vão, do tamanho do vão */
 {
