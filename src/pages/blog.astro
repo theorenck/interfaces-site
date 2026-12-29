@@ -11,17 +11,17 @@ const descricao = 'Artigos da Interfaces sobre TDAH, autismo em adultos, altas h
 const dados = { '@context': 'https://schema.org', '@type': 'Blog', '@id': SITE + '/blog#blog', url: SITE + '/blog', name: 'Blog da Interfaces', inLanguage: 'pt-BR', publisher: { '@id': SITE + '/#clinica' } };
 const css = `
 .blog{max-width:1240px;margin:0 auto;padding:clamp(36px,4.5cqw,64px) clamp(22px,5cqw,64px) clamp(80px,9cqw,128px)}
-.blog h1{margin:0;font:400 clamp(44px,6.2cqw,92px)/1.02 Newsreader,Georgia,serif;letter-spacing:-.025em;text-wrap:balance}
+.blog h1{margin:0;font-weight:400;font-size:clamp(40px,5.4cqw,78px);line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
 .blog .intro{margin:20px 0 0;max-width:600px;font-size:clamp(19px,1.5cqw,21px);line-height:1.55}
 .grade{list-style:none;margin:clamp(36px,4.5cqw,60px) 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(40px,4.6cqw,64px) clamp(20px,2.4cqw,32px)}
 .grade li{grid-column:span 3;position:relative}.grade li:nth-child(n+4):nth-child(-n+6){grid-column:span 2}
 .grade .arte{display:block;overflow:hidden;border-radius:14px;aspect-ratio:16/10}.grade .arte svg{display:block;width:100%;height:100%;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .grade .tema{margin:20px 0 0;font-size:16px;line-height:1.4}.grade .tema b{font-weight:600}
-.grade h2{margin:6px 0 0;font:500 clamp(26px,2.3cqw,32px)/1.18 Newsreader,Georgia,serif;letter-spacing:-.01em;text-wrap:balance}
+.grade h2{margin:6px 0 0;font-weight:500;font-size:clamp(23px,1.95cqw,28px);line-height:1.27;text-wrap:balance}
 .grade a{text-decoration:none}.grade a::after{content:"";position:absolute;inset:0;border-radius:14px}.grade a:focus-visible{outline:none}.grade a:focus-visible::after{outline:3px solid #243336;outline-offset:6px}
 .grade .sobre{margin:10px 0 0;max-width:520px;font-size:18px;line-height:1.5}
 .grade li:first-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center;gap:clamp(28px,4.4cqw,64px)}
-.grade li:first-child .tema{margin:0}.grade li:first-child h2{margin-top:10px;font-weight:400;font-size:clamp(34px,4.1cqw,58px);line-height:1.06;letter-spacing:-.02em}.grade li:first-child .sobre{margin-top:16px;font-size:20px}
+.grade li:first-child .tema{margin:0}.grade li:first-child h2{margin-top:10px;font-weight:300;font-size:clamp(33px,3.75cqw,54px);line-height:1.14;letter-spacing:-.01em}.grade li:first-child .sobre{margin-top:16px;font-size:20px}
 .grade li:hover h2{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}
 .grade svg g{transform-box:fill-box;transform-origin:center}
 .anda{offset-path:path("M240 160c-34-62-140-78-140 0s106 62 140 0 140-78 140 0-106 62-140 0z");offset-distance:12%;transform-box:view-box!important;transform-origin:0 0!important}
