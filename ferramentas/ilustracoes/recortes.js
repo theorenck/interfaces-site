@@ -1,0 +1,5 @@
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const b=await chromium.launch();
+const J=fs.readdirSync('.').filter(f=>/^r-.*svg$/.test(f)).map(f=>async()=>{const [,w,h]=fs.readFileSync(f,'utf8').match(/width="(\d+)" height="(\d+)"/);const p=await b.newPage({viewport:{width:+w,height:+h},deviceScaleFactor:w>1600?1:2});await p.goto('file:///tmp/w/il/'+f);await p.screenshot({path:f.replace('svg','png'),omitBackground:true});await p.close()});
+// cenas inteiras em 2x para o Canva
+for(const [f,w,h] of [['noite',1600,900],['sombra',1600,1120],['tdah',800,800],['tea',800,800],['juntas',1600,900],['porta',1600,900],...['ciclo-emocional','viver-com-tdah','terapia-do-esquema','altas-habilidades','procrastinar','tea-adultos','burnout'].map(f=>[f,960,600])])J.push(async()=>{const p=await b.newPage({viewport:{width:w,height:h},deviceScaleFactor:w>1000?1.5:2});await p.goto('file:///tmp/w/il/'+f+'.svg');await p.screenshot({path:'k-'+f+'.png'});await p.close()});
+await Promise.all([0,1,2,3].map(async()=>{let j;while(j=J.shift())await j()}));await b.close()})()
