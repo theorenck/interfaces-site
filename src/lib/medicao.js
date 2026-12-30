@@ -53,7 +53,7 @@ document.addEventListener('click', (e) => {
 function pergunta() {
   if (document.getElementById('aceite')) return;
   const d = document.createElement('section'); d.id = 'aceite'; d.setAttribute('aria-label', 'Cookies');
-  d.innerHTML = '<p>A gente usa cookies para saber quais páginas e anúncios ajudam quem chega aqui. Tudo bem por você? <a href="/privacidade">Ver como funciona</a></p><div><button type="button" data-v="nao">Recusar</button><button type="button" data-v="sim">Aceitar</button></div>';
+  d.innerHTML = '<p>A gente usa cookies para saber quais páginas ajudam quem chega aqui. Tudo bem por você? <a href="/privacidade">Ver como funciona</a></p><div><button type="button" data-v="nao">Recusar</button><button type="button" data-v="sim">Aceitar</button></div>';
   d.addEventListener('click', (e) => {
     const v = e.target.dataset && e.target.dataset.v; if (!v) return;
     guarda(v); d.remove();
