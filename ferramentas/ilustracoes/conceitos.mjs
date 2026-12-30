@@ -460,8 +460,8 @@ const bez = (p, k) => [0, 1].map((i) => { const u = 1 - k; return u * u * u * p[
     return t('M' + pl(B.map(([x, y]) => [x, y + 9])), '#B9A27C', 15) + s + t(claro, '#FF9A78', 2.6, 'opacity=".75"') + t(escuro, '#B93A2E', 2.6, 'opacity=".55"') + l(.13, 6) + l(.87, 5) + t(beira, '#D9482F', 4); };
   const franja = (B, i, dx) => t(Array.from({ length: 10 }, (_, k) => { const [x, y] = em(B, i, .03 + k * .105); return `M${F(x)} ${F(y)}q${dx * .6} ${F(-3 + r() * 6)} ${dx} ${F(4 + r() * 8)}`; }).join(''), '#F7C848', 6.5);
   const treme = ['M556 604q-40 34 -50 84', 'M590 640q-22 22 -28 48', 'M700 790q36 -12 58 -46', 'M730 814q48 -16 76 -60', 'M1290 716q36 -30 82 -24', 'M1316 678q30 -14 58 -8', 'M1420 470q22 34 18 76', 'M1454 460q28 42 22 96', 'M44 672q40 -24 88 -8', 'M286 656q40 -28 92 -10', 'M306 624q26 -12 54 -4'].join('');
-  for (const [nome, fundo, sombra] of [['c7-caricatura', '#F8F2E0', '#E4D8B8'], ['c7-caricatura-amarelo', '#F9D36B', '#E9B544']])
-    svg(nome, 1600, 900, sil('nada', '', 1), tudo(fundo) + d('M-20 838H610C700 838 800 846 838 854C800 862 700 868 610 868H-20Z', sombra) + d('M1620 838H930C900 838 880 852 912 862C930 868 960 868 1000 868H1620Z', sombra)
+  const fundo = '#F8F2E0', sombra = '#E4D8B8';
+  svg('c7-caricatura', 1600, 900, sil('nada', '', 1), tudo(fundo) + d('M-20 838H610C700 838 800 846 838 854C800 862 700 868 610 868H-20Z', sombra) + d('M1620 838H930C900 838 880 852 912 862C930 868 960 868 1000 868H1620Z', sombra)
       + tapete(lin1) + franja(lin2, 0, -30) + tapete(lin2) + franja(lin1, lin1.length - 1, 30) + g(`translate(${X} ${Y}) scale(${-E} ${E})`, exagera(pessoa(pose))) + t(treme, ink, 5), .35);
 }
 /* fim da caricatura */
