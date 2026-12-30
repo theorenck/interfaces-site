@@ -1,5 +1,6 @@
 // Cenas da matéria dos mitos. node cenas-mitos.mjs <pasta>
-import { P, sil, contra, rad, svg, recorte, cai, alcanca, projeta, sombra, defsSombra, opcoes, mult, tela, poltrona, vaso, monstera, sala, no, pontos, busto, fio } from './luz.mjs';
+import { P, sil, contra, rad, svg, recorte, cai, molda, alcanca, projeta, sombra, defsSombra, opcoes, mult, tela, poltrona, vaso, monstera, sala, no, pontos, busto, fio } from './luz.mjs';
+import versoes from './versoes.mjs';
 const { pessoa, CABECA, SENT, EMPE, LUANA, EU, CINCO, gr, tra, pt, tr, ci, re, el } = P;
 
 /* abertura: Luana na cama, reclinada, no escuro, só com a luz do celular */
@@ -53,17 +54,18 @@ const { pessoa, CABECA, SENT, EMPE, LUANA, EU, CINCO, gr, tra, pt, tr, ci, re, e
   // ESTUDO: o drama vem do joelho cedendo e do tronco vergado. Mesma pessoa, mesmas regras; mudam a pose e a pedra. F e T = onde cada mão encosta
   const rocha = pt('M-176 62L-196 -34L-120 -118L22 -136L138 -78L168 14L96 104L-60 122Z', '#243336') + pt('M-120 -118L22 -136L-14 -52L-104 -30Z', '#5F787C') + pt('M22 -136L138 -78L60 -26L-14 -52Z', '#4A6166') + pt('M-196 -34L-120 -118L-104 -30L-150 50Z', '#4A6166');
   const larga = pt('M-250 60L-204 -62L-92 -124L70 -110L166 -28L184 66L104 112L-110 124L-216 106Z', '#243336') + pt('M-204 -62L-92 -124L-40 -20L-150 26Z', '#5F787C') + pt('M-40 -20L70 -110L166 -28L40 30Z', '#5F787C');
-  const cede = { q: -78, inc: 46, cab: 4, pt: [10, -48, -30, -6], pf: [58, -56, 40, -6], F: [68, -66], T: [-38, -168], lado: -1, osso: 42, cai: -50 }, chao = { q: -62, inc: 38, cab: 14, pt: [-6, -15, -52, -29, 70], pf: [50, -56, 46, -6], F: [60, -68], T: [-46, -168], lado: -1, osso: 48, cai: -46 };
-  const estudo = [
-    [cede, rocha, 'translate(4 -208) rotate(-12) scale(-.5 .44)', 3.2, 1290],
-    [{ ...cede, q: -74, inc: 56, cab: -6, pt: [14, -44, -28, -6], pf: [62, -54, 42, -6], F: [72, -62], T: [-42, -150], osso: 40, cai: -58 }, rocha, 'translate(6 -197) rotate(-14) scale(-.54 .464)', 3.3, 1300],
-    [chao, rocha, 'translate(16 -209) rotate(-8) scale(-.52 .447)', 3.25, 1290],
-    [cede, larga, 'translate(10 -201) rotate(-10) scale(-.47 .385)', 3.3, 1300],
-    [{ ...chao, inc: 34, cab: 20, F: [122, -186], T: [-44, -180], lado: 1, osso: 56, cai: -42 }, larga, 'translate(36 -226) rotate(-2) scale(-.55 .45)', 3.15, 1310],
-    [{ ...cede, inc: 40, cab: 22, pt: [8, -46, -28, -6], pf: [52, -52, 28, -6], F: [130, -184], T: [-34, -186], lado: 1, osso: 58, cai: -48 }, larga, 'translate(46 -228) rotate(-1) scale(-.55 .45)', 3.1, 1330],
-  ].map(([p, w, onde, aumenta, x], i) => { const quem = cai(pessoa({ ...EMPE, ...p, cor: LUANA, bf: alcanca(10, p, p.F, p.osso, p.lado), bt: alcanca(-8, p, p.T, p.osso, -1) }), p.cai), m = { mao: 1.1 };
-    return `<svg x="${(i % 3) * 592}" y="${i < 3 ? 0 : 536}" width="560" height="392" viewBox="0 0 1600 1120">${cena(quem, { bracoF: m, bracoT: m }, gr(onde, w), { ...luzBaixa, aumenta, x })}<rect width="1600" height="1120" filter="url(#grao)" opacity=".5" style="mix-blend-mode:soft-light"/></svg>`; });
-  svg('sombra-estudo', 1744, 928, luzes, estudo.join(''), 0);
+  const tela3 = (i, y, c) => `<svg x="${i * 592}" y="${y}" width="560" height="392" viewBox="0 0 1600 1120">${c}</svg>`;
+  const original = { q: -92, pt: [2, -48, -24, -6], pf: [32, -50, 20, -6], inc: 38, cab: 4, bt: [-45, 17, -86, -22], bf: [64, -51, 18, -116] };
+  // silhueta primeiro: tem luz passando entre cada braço, a cabeça e a pedra, e entre as duas pernas
+  const poses = [
+    [{ q: -82, pt: [2, -46, -36, -6], pf: [54, -52, 38, -6], inc: 42, cab: 6, F: [152, -226], T: [-34, -234], osso: 76, lado: 1, cai: 0 }, larga, 'translate(54 -278) scale(-.52 .42)', 2.78, 1340],
+    [{ q: -78, pt: [4, -48, -34, -6], pf: [62, -54, 46, -6], inc: 48, cab: -14, F: [70, -62], T: [-62, -166], osso: 45, lado: -1, cai: -30 }, rocha, 'translate(-26 -202) rotate(-22) scale(-.5 .44)', 3.05, 1235],
+    [{ q: -62, pt: [-6, -15, -52, -29, 70], pf: [50, -56, 46, -6], inc: 38, cab: 6, F: [142, -210], T: [-37, -218], osso: 76, lado: 1, cai: 0 }, larga, 'translate(46 -262) scale(-.5 .42)', 2.95, 1330],
+  ].map(([p, w, onde, aumenta, x]) => [cai(pessoa({ ...EMPE, ...p, cor: LUANA, bf: alcanca(10, p, p.F, p.osso, p.lado), bt: alcanca(-8, p, p.T, p.osso, -1) }), p.cai), gr(onde, w), aumenta, x]), mao = { bracoF: { mao: 1.1 }, bracoT: { mao: 1.1 } };
+  const graoE = '<rect width="1600" height="1120" filter="url(#grao)" opacity=".5" style="mix-blend-mode:soft-light"/>', deOnde = { ...luzBaixa, aumenta: 3.1, x: 1330 };
+  svg('sombra-estudo', 1744, 1312, luzes + '<filter id="preto" x="-20%" y="-20%" width="140%" height="140%"><feFlood flood-color="#243336"/><feComposite in2="SourceAlpha" operator="in"/></filter>',
+    tela3(0, 0, versoes.fora) + tela3(1, 0, versoes.primeira) + tela3(2, 0, cena(pessoa({ ...EMPE, ...original, cor: LUANA }), {}, gr('translate(51 -267) rotate(4) scale(-.458 .374)', larga), deOnde) + graoE)
+    + poses.map(([q, w, aumenta, x], i) => tela3(i, 536, cena(q, mao, w, { ...luzBaixa, aumenta, x }) + graoE) + gr(`translate(${i * 592 + 280 + (i === 1 ? -10 : 30)} 1300) scale(-.68 .68)`, `<g filter="url(#preto)">${w}${molda(q, mao)}</g>`)).join(''), 0);
   // as cinco etapas, lado a lado
   svg('sombra-passos', 1728, 500, defsSombra(luzBaixa), [1, 2, 3, 4, 5].map((n) => `<svg x="${(n - 1) * 350.5}" y="0" width="326" height="500" viewBox="836 -60 730 1120">${re(0, -200, 2000, 1400, 0, '#F3B98C') + re(0, 964, 2000, 400, 0, '#C97F5E') + re(0, 954, 2000, 12, 0, '#FBE7DC') + sombra(curvada, partes, pedra, luzBaixa, n)}</svg>`).join(''), 0);
 }
