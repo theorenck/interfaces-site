@@ -1,5 +1,6 @@
 // Conceitos em desenho livre: primeiro a ideia, sem as regras do personagem. A releitura no nosso estilo vem depois. node conceitos.mjs <pasta>
 import { P, alcanca, rad, svg, sil, no } from './luz.mjs';
+const { pessoa, EMPE, SENT, BENTO } = P;
 const lin = (id, x1, y1, x2, y2, ...p) => `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}">${p.map(([o, c, a = 1]) => `<stop offset="${o}" stop-color="${c}" stop-opacity="${a}"/>`).join('')}</linearGradient>`;
 const d = (p, f, x = '') => `<path d="${p}" fill="${f}" ${x}/>`, t = (p, c, w, x = '') => `<path d="${p}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`;
 const c = (x, y, r, f, z = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${z}/>`, g = (tr, s, x = '') => `<g transform="${tr}" ${x}>${s}</g>`, tudo = (f) => `<rect width="1600" height="900" fill="${f}"/>`;
@@ -387,7 +388,7 @@ const bez = (p, k) => [0, 1].map((i) => { const u = 1 - k; return u * u * u * p[
 
 /* tapete, rodada livre: três jeitos de alguém tirar o próprio chão */
 {
-  const { pessoa, EMPE, SENT, BENTO } = P, hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)), mix = (a, b, k) => '#' + hex(a).map((v, i) => Math.round(v + (hex(b)[i] - v) * Math.max(0, Math.min(1, k))).toString(16).padStart(2, '0')).join('');
+  const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)), mix = (a, b, k) => '#' + hex(a).map((v, i) => Math.round(v + (hex(b)[i] - v) * Math.max(0, Math.min(1, k))).toString(16).padStart(2, '0')).join('');
   const curva = (...cs) => { const r = []; cs.forEach(([p, n]) => { for (let i = r.length ? 1 : 0; i <= n; i++) r.push(bez(p, i / n)); }); return r; };
   // tecido: a borda da frente (pontos) arrastada por fundo(i); luzDe(i) de 0 a 1; as listras correm no comprimento e os losangos marcam a trama
   const tecido = (B, fundo, luzDe, escuro = '#5A1F33', passo = 0) => {
