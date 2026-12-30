@@ -112,30 +112,7 @@ const cena = (nome, QUEM) => {
 cena('s-ciclo-emocional', BENTO); cena('s-ciclo-emocional-gui', EU);
 }
 
-/* TDAH, releitura: o emaranhado passa pelas agulhas e sai tricô */
-{
-  const X = 1168, Y = 804, E = 2.75, M = [66, -112], p = { q: SENT.q, inc: 3 }, mx = X - M[0] * E, my = Y + M[1] * E, luz = [560, 270, 520], CO = ['#FF8A66', '#F7C848', '#FBE7DC'];
-  const pose = { cor: PAR, ...SENT, ...p, pf: [50, -58, 50, -6], pt: [40, -58, 36, -6], cab: 14, bf: alcanca(10, p, M, 39, 1), bt: alcanca(-8, p, [M[0] + 5, M[1] + 2], 39, 1) };
-  const poltronaG = re(-62, -14, 9, 16, 3, '#5E3A28') + re(30, -14, 9, 16, 3, '#5E3A28') + re(-68, -160, 42, 150, 20, '#2C4A52') + re(-60, -54, 100, 44, 14, '#39606A');
-  // cada fio é um traço só: sai da agulha, entra no emaranhado e se embaraça
-  const nos = [[455, 262, 150, 50, 12, [640, 292, -86, 10]], [478, 236, 150, 44, 47, [640, 244, -86, -6]], [430, 292, 138, 40, 91, [612, 338, -86, 4]]].map(([a, b, r, k, s, l], i) => { const d = no(a, b, r, k, s, l), [x, y, dx, dy] = l; return `M${mx - 6} ${my - 2 + i * 4}C${mx - 90} ${my - 30 + i * 12} ${x + 130} ${y - dy * 1.5 + 6} ${x} ${y}` + d.slice(d.indexOf('Q')); });
-  const linha = (d, c) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`;
-  // a manta: uma faixa de largura constante, com o ponto do tricô atravessado
-  const curva = [[[mx, my + 8], [mx - 4, my + 110], [mx - 96, my + 112], [mx - 100, my + 196]], [[mx - 100, my + 196], [mx - 104, my + 292], [mx - 20, my + 348], [mx + 130, my + 352]], [[mx + 130, my + 352], [mx + 320, my + 356], [mx + 460, my + 340], [1680, my + 356]]], LM = 92;
-  const pB = (q, k) => [0, 1].map((i) => { const u = 1 - k; return u * u * u * q[0][i] + 3 * u * u * k * q[1][i] + 3 * u * k * k * q[2][i] + k * k * k * q[3][i]; }), ma = curva.map((q, i) => (i ? '' : `M${q[0]}`) + `C${q[1]} ${q[2]} ${q[3]}`).join('');
-  const faixa = (c, x = '') => `<path d="${ma}" fill="none" stroke="${c}" stroke-width="${LM}" ${x}/>`, eixo = curva.flatMap((q) => Array.from({ length: 60 }, (_, i) => pB(q, i / 60)));
-  let pontosT = '', falta = 6; for (let i = 1; i < eixo.length; i++) { const [a, b] = [eixo[i - 1], eixo[i]], l = Math.hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; falta -= l; if (falta > 0) continue; falta = 12; for (let o = -36; o <= 36; o += 14.4) { const q = (s, n) => (b[0] + u[0] * s - u[1] * (o + n)).toFixed(1) + ' ' + (b[1] + u[1] * s + u[0] * (o + n)).toFixed(1); pontosT += tr(`M${q(-5, -5)}L${q(3, 0)}L${q(-5, 5)}`, '#8E3A26', 2.6); } }
-  const agulha = (a, b) => tr(`M${mx + a[0]} ${my + a[1]}L${mx + b[0]} ${my + b[1]}`, '#DCC9A2', 9) + ci(mx + a[0], my + a[1], 10, '#AD855A');
-  svg('s-viver-com-tdah', W, H, sil('sp', '#0B1B20', 9) + rad('esc', luz[0], luz[1], 1450, [0, '#FFFFFF'], [.35, '#F1EBDC'], [.7, '#A9B4B0'], [1, '#4A666E']) + rad('br', luz[0], luz[1], 520, [0, '#FFE9B8', .55], [.45, '#FFD98F', .16], [1, '#F7C848', 0]),
-    sala(W, H, 668, '#4F8480', '#34605F', '#86B0A8')
-    + projeta('po', gr(`scale(${-E} ${E})`, poltronaG + pessoa(pose)), luz, { x: X, y: Y, parede: 668, longe: 110, op: .42, cor: '#10282E', borra: 6 })
-    + `<g filter="url(#sp)" opacity=".34" transform="translate(-12 34)">${nos.map((d) => linha(d, '#000')).join('')}</g>` + `<g filter="url(#sp)" opacity=".45"><ellipse cx="${X + 20}" cy="${Y + 2}" rx="190" ry="12"/></g>`
-    + gr(`translate(${X} ${Y}) scale(${-E} ${E})`, poltronaG + pessoa(pose))
-    + `<g filter="url(#sp)" opacity=".4" transform="translate(8 16)">${faixa('#000')}</g>` + faixa(CO[0]) + faixa(CO[1], 'stroke-dasharray="44 132"') + faixa(CO[2], 'stroke-dasharray="44 132" stroke-dashoffset="-88"') + `<g opacity=".32">${pontosT}</g>`
-    + mult(W, H, 'esc') + tela(W, H, 'br') + nos.map((d, i) => linha(d, CO[i])).join('') + agulha([62, -72], [-46, 34]) + agulha([-62, -66], [46, 34]) + ci(mx, my, 10 * E, '#DFC1A0'));
-}
-
-/* TDAH, variação: manta lisa, duas mãos, cada uma com a sua agulha */
+/* TDAH, releitura: o emaranhado passa pelas agulhas e sai tricô. Duas mãos, cada uma com a sua agulha */
 {
   const X = 1168, Y = 804, E = 2.75, p = { q: SENT.q, inc: 0 }, luz = [560, 270, 520], CO = ['#FF8A66', '#F7C848', '#FBE7DC'];
   // tudo em medida de cena; loc leva um ponto para dentro do corpo, porque a agulha é desenhada junto com o braço que a segura
@@ -156,7 +133,7 @@ cena('s-ciclo-emocional', BENTO); cena('s-ciclo-emocional-gui', EU);
   const T = `translate(${X} ${Y}) scale(${-E} ${E})`, corpo = inteira.slice(0, onde[0]) + (onde.length > 1 ? agulha(...A2) : '') + inteira.slice(onde[0]);
   // o braço da frente sai de novo por cima da manta; a agulha dele passa sobre a manga, e a mão fecha por cima
   const bracoF = inteira.slice(corte).match(/^<circle[^>]*><\/circle><path[^>]*><\/path>/)[0];
-  svg('s-viver-com-tdah-b', W, H, sil('sp', '#0B1B20', 9) + rad('esc', luz[0], luz[1], 1450, [0, '#FFFFFF'], [.35, '#F1EBDC'], [.7, '#A9B4B0'], [1, '#4A666E']) + rad('br', luz[0], luz[1], 520, [0, '#FFE9B8', .55], [.45, '#FFD98F', .16], [1, '#F7C848', 0]),
+  svg('s-viver-com-tdah', W, H, sil('sp', '#0B1B20', 9) + rad('esc', luz[0], luz[1], 1450, [0, '#FFFFFF'], [.35, '#F1EBDC'], [.7, '#A9B4B0'], [1, '#4A666E']) + rad('br', luz[0], luz[1], 520, [0, '#FFE9B8', .55], [.45, '#FFD98F', .16], [1, '#F7C848', 0]),
     sala(W, H, 668, '#4F8480', '#34605F', '#86B0A8')
     + projeta('po', gr(`scale(${-E} ${E})`, poltronaG + inteira), luz, { x: X, y: Y, parede: 668, longe: 110, op: .42, cor: '#10282E', borra: 6 })
     + `<g filter="url(#sp)" opacity=".34" transform="translate(-12 34)">${nos.map((d) => linha(d, '#000')).join('')}</g>` + `<g filter="url(#sp)" opacity=".45"><ellipse cx="${X + 20}" cy="${Y + 2}" rx="190" ry="12"/></g>`
