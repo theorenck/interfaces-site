@@ -245,32 +245,32 @@ cena('s-burnout-marina', CINCO, 26, 38); cena('s-burnout-ju', JU, 26, 38);
     + gr(`translate(${X} ${Y})`, g(tapete + `<g filter="url(#ct)" opacity=".4">${re(42, -3, 44, 9, 4.5, '#7A2B1E')}</g>` + borda + quem)));
 }
 /* fim da volta */
-/* a sombra puxa o tapete: o Bento toma um café, distraído, e a sombra dele puxa o tapete em que ele está. Mesmo processo de SOMBRA.md */
+/* a sombra puxa o tapete: o Bento toma um café, distraído, e a sombra dele arranca o tapete em que ele está. Mesmo processo de SOMBRA.md */
 {
-  const luz = [402, 560, 250], X = 800, Y = 796, E = 2.3, LONGE = 225, KS = (luz[2] + LONGE) / luz[2], RODAPE = 716;
-  const calmo = { cor: BENTO, ...EMPE, q: -88, inc: 2, cab: 6, bf: [4, 36, 38, 22] }, g = { q: -78, inc: -34 };
-  // o gesto da sombra: o corpo todo jogado para trás e os dois braços esticados no tapete
-  const MAO = [26, -132], gesto = { ...calmo, ...g, cab: 22, pt: [32, -50, 50, -8, 0], pf: [44, -62, 72, -20, 0], bf: alcanca(10, g, MAO, 39, 1), bt: alcanca(-8, g, [MAO[0] + 2, MAO[1] - 15], 39, 1) };
-  const naParede = ([x, y]) => [luz[0] + (X - x * E - luz[0]) * KS, luz[1] + (Y + y * E - luz[1]) * KS], punho = naParede([MAO[0] + 5, MAO[1] - 1]), f = (v) => v.toFixed(1);
-  // o tapete é de verdade: corre no chão debaixo dele, sobe esticado e se junta na mão da sombra
+  const luz = [344, 762, 250], X = 664, Y = 806, E = 1.95, LONGE = 230, KS = (luz[2] + LONGE) / luz[2], RODAPE = 672, ANDA = -60;
+  const calmo = { cor: BENTO, ...EMPE, q: -88, inc: 2, cab: 4, bf: [4, 36, 40, 20] }, g = { q: -70, inc: -40 };
+  // o gesto da sombra: o corpo todo jogado para trás, as pernas travadas e uma mão na frente da outra, como quem puxa uma corda
+  const M1 = [69, -110], M2 = [34, -124], OSSO = 58, gesto = { ...calmo, ...g, cab: 34, pt: [42, -50, 34, -6, 0], pf: [46, -44, 86, -10, -14], bf: alcanca(10, g, M1, OSSO, 1), bt: alcanca(-8, g, M2, OSSO, -1) };
+  const naParede = ([x, y]) => [luz[0] + (X - (x + ANDA) * E - luz[0]) * KS, luz[1] + (Y + y * E - luz[1]) * KS], h1 = naParede(M1), h2 = naParede(M2), f = (v) => v.toFixed(1);
+  // o tapete é de verdade: corre no chão, enruga, sobe esticado e passa pelas duas mãos da sombra
   const F = [], c = (a, b, d, e, n) => { for (let i = F.length ? 1 : 0; i <= n; i++) { const t = i / n, u = 1 - t; F.push([0, 1].map((k) => u ** 3 * a[k] + 3 * u * u * t * b[k] + 3 * u * t * t * d[k] + t ** 3 * e[k])); } };
-  c([590, 826], [700, 826], [800, 826], [890, 826], 30); c([890, 826], [985, 826], [962, 700], punho, 60);
-  const N = F.length, D = (i) => { const r = Math.max(0, (i - 40) / (N - 41)), m = Math.min(1, r * 2.2); return [(62 + 26 * m) * (1 - .42 * r * r), (-72 + 50 * m) * (1 - .42 * r * r)]; }, em = (i, v) => { const d = D(i); return [F[i][0] + d[0] * v, F[i][1] + d[1] * v]; };
+  const dx = h2[0] - h1[0], dy = h2[1] - h1[1];
+  c([424, 862], [520, 862], [600, 862], [690, 862], 24); c([690, 862], [728, 862], [734, 844], [756, 844], 14); c([756, 844], [778, 844], [782, 862], [804, 860], 14); c([804, 860], [842, 856], [h1[0] - (h1[0] - 836) * .7, h1[1] + (850 - h1[1]) * .7], [h1[0] - 17, h1[1]], 50); const n1 = F.length; { const p = (t) => [h1[0] + dx * t - 5, h1[1] + dy * t + 16]; c(p(0), p(.33), p(.66), p(1), 14); };
+  const N = F.length, D = (i) => { if (i >= n1) return [10, -32]; const r = Math.max(0, Math.min(1, (i - 50) / (n1 - 51))), m = r * (2 - r); return [86 - 50 * m, -104 + 92 * m]; }, em = (i, v) => { const d = D(i); return [F[i][0] + d[0] * v, F[i][1] + d[1] * v]; };
   const mistura = (a, b, t) => { const h = (x) => [1, 3, 5].map((i) => parseInt(x.slice(i, i + 2), 16)), B = h(b); return '#' + h(a).map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join(''); };
-  const vira = F.findIndex((v, i) => { if (!i) return 0; const d = D(i); return (v[0] - F[i - 1][0]) * d[1] - (v[1] - F[i - 1][1]) * d[0] > 0; }), pinta = (de, ate) => (a, b, cor) => { let s = ''; for (let i = de; i < ate; i++) { const d = D(i), dx = F[i + 1][0] - F[i][0], dy = F[i + 1][1] - F[i][1], l = Math.hypot(dx, dy), t = Math.max(0, Math.min(1, .5 - .75 * (dx * d[1] - dy * d[0]) / l / 72)), k = mistura('#6B2B33', cor, .66 + .34 * t), P = [em(i, a), em(i + 1, a), em(i + 1, b), em(i, b)].map((v) => v.map(f).join(' ')); s += `<path d="M${P.join('L')}Z" fill="${k}" stroke="${k}" stroke-width="1"/>`; } return s; };
-  const fios = (i, j) => tr(Array.from({ length: 8 }, (_, n) => { const [x, y] = em(i, (n + .5) / 8), z = F[i][0] - F[j][0], w = F[i][1] - F[j][1], l = Math.hypot(z, w); return `M${f(x)} ${f(y)}l${f(z / l * 26)} ${f(w / l * 26)}`; }).join(''), '#F7F0DC', 5);
-  // primeiro o chão, depois a parte que sobe, para a dobra ficar limpa
-  const listras = (p) => p(0, 1, '#FC7E5B') + p(.12, .22, '#F7C848') + p(.3, .34, '#F7F6EC') + p(.66, .7, '#F7F6EC') + p(.78, .88, '#F7C848');
-  const tapete = fios(0, 1) + listras(pinta(0, vira - 1)) + Array.from({ length: N - vira }, (_, i) => listras(pinta(vira - 1 + i, vira + i))).join('') + `<path d="M${F.map((v) => v.map(f).join(' ')).join('L')}" fill="none" stroke="#9E3A30" stroke-width="9"/>`;
-  const banco = re(312, 664, 150, 14, 7, '#B98A5E') + re(326, 676, 11, 136, 5, '#8A5A3C') + re(437, 676, 11, 136, 5, '#8A5A3C');
-  const lampada = gr(`translate(${luz[0] - 304 * .56} ${luz[1] - 536 * .56}) scale(.56)`, re(158, 716, 112, 13, 6, '#243336') + tr('M214 720V548L268 486', '#243336', 12) + pt('M246 452L322 510L286 556L206 500Z', '#243336') + `<ellipse cx="304" cy="536" rx="30" ry="13" transform="rotate(-50 304 536)" fill="#FFE08A"/>`);
-  const xicara = gr('translate(55 -146)', re(-10, -14, 20, 25, 5, '#F2653F') + re(-10, -14, 20, 5, 2.5, '#FF9A7A'));
-  const quem = gr(`scale(${-E} ${E})`, xicara + pessoa(calmo)), ela = gr(`scale(${-E} ${E})`, pessoa(gesto)), SC = '#17383D';
-  const maos = `<g filter="url(#ma)" fill="#304846">${[[0, 0], [2, -15]].map(([x, y]) => { const [u, v] = naParede([MAO[0] + x, MAO[1] + y]); return `<circle cx="${f(u)}" cy="${f(v)}" r="${f(10 * E * KS)}"/>`; }).join('')}</g>`;
-  const sombra = projeta('so', ela, luz, { x: X, y: Y, parede: RODAPE, longe: LONGE, op: .86, cor: SC, borra: 5 });
-  // luminária baixa, de piso: é dela que sai tudo
-  svg('s-ciclo-emocional-sombra', W, H, sil('ct', '#12292E', 7) + sil('ma', '', 4.6) + rad('esc', luz[0] + 60, luz[1], 1350, [0, '#FFFDF0'], [.25, '#F6EFCB'], [.48, '#C5CFA6'], [.72, '#739A85'], [1, '#35605F']) + rad('br', luz[0] + 30, luz[1] + 6, 430, [0, '#FFF9DC', .95], [.3, '#FFE9A6', .4], [1, '#F7C848', 0]),
-    sala(W, H, RODAPE, '#E6E9CB', '#86AB8E', '#F3F4E2') + sombra + `<g filter="url(#ct)" opacity=".4">${re(600, 822, 330, 16, 8, '#000') + re(310, 806, 160, 12, 6, '#000')}</g>` + tapete + maos
-    + `<g filter="url(#ct)" opacity=".4">${re(X - 60, Y - 6, 150, 12, 6, '#000')}</g>` + gr(`translate(${X} ${Y})`, quem) + banco + mult(W, H, 'esc') + tela(W, H, 'br') + lampada);
+  const lado = (i) => { const d = D(i), x = F[i + 1][0] - F[i][0], y = F[i + 1][1] - F[i][1]; return (x * d[1] - y * d[0]) / Math.hypot(x, y); };
+  const LISTRAS = [[0, 1, '#FC7E5B'], [.1, .2, '#F7C848'], [.27, .31, '#F7F6EC'], [.69, .73, '#F7F6EC'], [.8, .9, '#F7C848']];
+  const fatia = (i) => { const x = F[i + 1][0] - F[i][0], y = F[i + 1][1] - F[i][1], sobe = -y / Math.hypot(x, y), avesso = lado(i) > 0, luzes = avesso ? .6 : Math.max(.45, Math.min(1, .86 - sobe * .9)); return LISTRAS.map(([a, b, cor]) => { const k = mistura('#7A2433', cor, luzes), P = [em(i, a), em(i + 1, a), em(i + 1, b), em(i, b)].map((v) => v.map(f).join(' ')); return `<path d="M${P.join('L')}Z" fill="${k}" stroke="${k}" stroke-width="1"/>`; }).join(''); };
+  const fios = tr(Array.from({ length: 9 }, (_, n) => { const [x, y] = em(0, (n + .5) / 9); return `M${f(x)} ${f(y)}h-24`; }).join(''), '#F7F0DC', 5);
+  const tapete = fios + Array.from({ length: N - 1 }, (_, i) => fatia(i)).join('') + `<path d="M${F.map((v) => v.map(f).join(' ')).join('L')}" fill="none" stroke="#A93A34" stroke-width="8" stroke-linejoin="round"/>`;
+  const punhos = `<g filter="url(#ma)" fill="#0F3038">${[h1, h2].map(([x, y]) => `<circle cx="${f(x)}" cy="${f(y)}" r="${f(10.5 * E * KS)}"/>`).join('')}</g>`;
+  const xicara = gr('translate(57 -148)', re(-10, -14, 20, 25, 5, '#F2653F')), quem = gr(`scale(${-E} ${E})`, xicara + pessoa(calmo)), ela = gr(`scale(${-E} ${E})`, gr(`translate(${ANDA} 0)`, pessoa(gesto)));
+  const sombra = projeta('so', ela, luz, { x: X, y: Y, parede: RODAPE, longe: LONGE, op: 1, cor: '#0F3038', borra: 3.4 });
+  // a luz é um globo no chão: por vir de baixo, faz a sombra crescer parede acima
+  const globo = re(luz[0] - 26, luz[1] + 34, 52, 14, 6, '#243336') + ci(luz[0], luz[1], 42, '#FFF9E2');
+  svg('s-ciclo-emocional-sombra', W, H, sil('ct', '#0B2A30', 8) + sil('ma', '', 3.4) + rad('pa', luz[0], luz[1] - 20, 1350, [0, '#FFF6D8'], [.16, '#F4EFCB'], [.42, '#BCDCC6'], [.64, '#6BA99C'], [.86, '#276468'], [1, '#184A52']) + rad('ch', luz[0], luz[1] + 40, 1300, [0, '#E9EBC2'], [.22, '#9CC7AC'], [.5, '#4B8C84'], [.8, '#1F565B'], [1, '#143F47']) + rad('fi', luz[0], luz[1], 900, [0, '#FFFFFF'], [.4, '#FFF4DF'], [1, '#A9BDBB']) + rad('br', luz[0], luz[1], 330, [0, '#FFF4C8', .9], [.35, '#FFE08A', .35], [1, '#F7C848', 0]),
+    re(0, 0, W, RODAPE + 2, 0, 'url(#pa)') + re(0, RODAPE, W, H - RODAPE, 0, 'url(#ch)') + re(0, RODAPE - 7, W, 8, 0, '#F3F4E2', ' opacity=".22"') + sombra
+    + `<g filter="url(#ct)" opacity=".5">${re(444, 858, 360, 18, 9, '#000') + re(luz[0] - 60, luz[1] + 44, 120, 12, 6, '#000')}</g>` + tapete + punhos
+    + `<g filter="url(#ct)" opacity=".45">${re(X - 44, Y - 8, 150, 13, 6, '#000')}</g>` + gr(`translate(${X} ${Y})`, quem) + mult(W, H, 'fi') + globo + tela(W, H, 'br'));
 }
 /* fim da sombra */
