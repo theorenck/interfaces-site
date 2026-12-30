@@ -54,12 +54,12 @@ const { pessoa, CABECA, SENT, EMPE, LUANA, EU, CINCO, gr, tra, pt, tr, ci, re, e
 }
 /* cabeças: a linha embaraçada e os pontos em ordem */
 {
-  const D = { ...EU, cabelo: '#4A2A20' }, d = no(446, 236, 76, 32);
+  const D = { ...EU, cabelo: '#4A2A20' }, d = no(446, 236, 76, 32, 91, [372, 250, 82, -20]), linha = 'M-20 118C50 90 80 194 160 172C240 150 290 270 372 250' + d.slice(d.indexOf('Q'));
   svg('tdah', 800, 800, sil('sp', '#7A2A1C', 12) + rad('esc', 200, 200, 950, [0, '#FFFFFF'], [.45, '#F3C9B4'], [1, '#9A4A48']),
-    re(0, 0, 800, 800, 0, '#FC7E5B') + `<g filter="url(#sp)" opacity=".5" transform="translate(54 34)">${busto(D, 415, 405, 6.7, -1)}</g>` + busto(D, 415, 405, 6.7, -1) + mult(800, 800, 'esc') + fio(d, '#FFE9A8', 5.5) + fio('M372 250C290 270 240 150 160 172S50 90 -20 118', '#FFE9A8', 5.5));
+    re(0, 0, 800, 800, 0, '#FC7E5B') + `<g filter="url(#sp)" opacity=".5" transform="translate(54 34)">${busto(D, 415, 405, 6.7, -1)}</g>` + busto(D, 415, 405, 6.7, -1) + mult(800, 800, 'esc') + fio(linha, '#FFE9A8', 5.5));
   svg('tea', 800, 800, sil('sp', '#2F4A3E', 12) + rad('esc', 620, 180, 950, [0, '#FFFFFF'], [.45, '#C9DACB'], [1, '#4E6B70']),
     re(0, 0, 800, 800, 0, '#ABBEA8') + `<g filter="url(#sp)" opacity=".5" transform="translate(-54 34)">${busto(CINCO, 385, 405, 6.7, 1)}</g>` + busto(CINCO, 385, 405, 6.7, 1) + mult(800, 800, 'esc') + `<circle cx="440" cy="196" r="28" fill="#F7C848" opacity=".7" filter="url(#b10)"/>` + pontos(400, 216, 92, 20, '#F7F6EC', [440, 196]) + '<circle cx="440" cy="196" r="9.5" fill="#F7C848"/>');
-  recorte('busto-tdah', 800, 800, busto(D, 415, 405, 6.7, -1) + fio(d, '#FFE9A8', 5.5));
+  recorte('busto-tdah', 800, 800, busto(D, 415, 405, 6.7, -1) + fio(d.replace(/^M[^Q]*Q\S+ (\S+) ([^Q]+)/, 'M$1 $2'), '#FFE9A8', 5.5));
   recorte('busto-tea', 800, 800, busto(CINCO, 385, 405, 6.7, 1) + pontos(400, 216, 92, 20, '#F7F6EC', [440, 196]) + '<circle cx="440" cy="196" r="9.5" fill="#F7C848"/>');
 }
 /* as duas coisas na mesma pessoa, com o mesmo peso */
