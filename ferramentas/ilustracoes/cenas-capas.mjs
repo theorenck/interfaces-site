@@ -36,7 +36,7 @@ const chao = (x, y, r, lado, comp, cor = '#13242A') => `<ellipse cx="${x + lado 
   svg('terapia-do-esquema', W, H, sil('sp', '#7A4A1C', 5) + rad('esc', 700, 120, 1000, [0, '#FFFDF2'], [.4, '#F6DDA0'], [.75, '#D9995A'], [1, '#9A5A3C']),
     re(0, 0, W, H, 0, '#F7C848') + re(0, 330, W, 270, 0, '#EDB83A')
     + `<path d="${oito}" fill="none" stroke="#243336" stroke-width="60"/><path d="${oito}" fill="none" stroke="#F7F6EC" stroke-width="4" stroke-dasharray="18 20"/>`
-    + projeta('so', gr(`scale(${E})`, pessoa(pose)), [700, 120, 320], { x: X, y: Y, parede: 330, longe: 90, op: .5, cor: '#5E3410' }) + gr(`translate(${X} ${Y}) scale(${E})`, ilumina('il', pessoa(pose), [700, 120, 320], { x: X, y: Y, e: E, q: pose.q, inc: pose.inc, escuro: '#4A2A20' }))
+    + gr(`translate(${X} ${Y}) scale(${E})`, ilumina('il', pessoa(pose), [700, 120, 320], { x: X, y: Y, e: E, q: pose.q, inc: pose.inc, escuro: '#4A2A20' }))
     + [[566, 380, .92, .3], [742, 398, .98, .18]].map(([x, y, s, o]) => `<g opacity="${o}" filter="url(#b2)">${gr(`translate(${x} ${y}) scale(${x > 700 ? -s : s} ${s})`, pessoa(pose))}</g>`).join('')
     + mult(W, H, 'esc'));
   recorte('mulher-caminhando', W, H, gr(`translate(${X} ${Y}) scale(${E})`, (pessoa(pose))));

@@ -15,7 +15,7 @@ const recorte = (nome, w, h, c) => writeFileSync(`${S}/r-${nome}.svg`, `<svg xml
 const cai = (s, ang, cor = '#1E1F22') => s.replace(/<path d="(M[-\d. L]+Z)" fill="(#\w+)"/g, (m, d, c) => { if (c !== cor || !/ 4\d/.test(d)) return m; return `<path d="${d.replace(/([ML])(-?[\d.]+) (-?[\d.]+)/g, (_, l, x, y) => { x = +x + 21; y = +y - 2; const k = Math.max(0, Math.min(1, x > 17 && y < 6 ? 0 : (y + 4) / 26)), a = ang * k * Math.PI / 180; return `${l}${(x * Math.cos(a) - y * Math.sin(a) - 21).toFixed(2)} ${(x * Math.sin(a) + y * Math.cos(a) + 2).toFixed(2)}`; })}" fill="${c}"`; });
 // MOLDA: pega a pessoa() pronta e só aumenta ou encolhe cada parte dela. O traço continua o mesmo: espessura constante, junta redonda, mão em círculo.
 // braços e pernas: comprimento [osso de cima, osso de baixo], largura, mao (tamanho), raiz [x, y] = de onde o membro sai
-// tronco e cabeca: largo, alto; na cabeça, x e y mudam o lugar
+// tronco: largo, alto. cabeca: raio (círculo nunca deforma, só aumenta ou diminui), x e y
 const molda = (s, m = {}) => {
   const nomes = ['pernaT', 'pernaF', 'bracoT', 'bracoF']; let i = 0;
   s = s.replace(/(<circle cx="[-\d.]+" cy="[-\d.]+" r="10" fill="(#\w+)"><\/circle>)?<path d="(M[-\d. ]+L[-\d. ]+L[-\d. ]+)" fill="none" stroke="(#\w+)" stroke-width="(2[15])"[^>]*><\/path>/g, (tudo, mao, pele, d, cor, w) => {
@@ -25,9 +25,11 @@ const molda = (s, m = {}) => {
     return (mao ? ci(C[0] + (C[0] - B[0]) / u * 9, C[1] + (C[1] - B[1]) / u * 9, 10 * k, pele) : '') + tr('M' + [A, B, C].map((p) => p.map(n).join(' ')).join('L'), cor, w * (o.largura ?? 1));
   });
   if (m.tronco) s = s.replace(/<path d="M-34 -70C[^>]*><\/path>/, (p) => gr(`translate(0 -42) scale(${m.tronco.largo ?? 1} ${m.tronco.alto ?? 1}) translate(0 42)`, p));
-  if (m.cabeca) s = s.replace(/translate\(4 -126\) rotate\((-?[\d.]+)\)/, (_, r) => `translate(${4 + (m.cabeca.x || 0)} ${-126 + (m.cabeca.y || 0)}) rotate(${r}) scale(${m.cabeca.largo ?? 1} ${m.cabeca.alto ?? 1})`);
+  if (m.cabeca) s = s.replace(/translate\(4 -126\) rotate\((-?[\d.]+)\)/, (_, r) => `translate(${4 + (m.cabeca.x || 0)} ${-126 + (m.cabeca.y || 0)}) rotate(${r}) scale(${m.cabeca.raio ?? 1})`);
   return s;
 };
+// alcanca: dobra um braço como a gente dobra. Dado o ponto onde a mão tem que chegar, acha o cotovelo; os dois ossos têm sempre o mesmo tamanho. dobra = 1 ou -1, o lado do cotovelo
+const alcanca = (ombro, { q, inc }, [mx, my], osso, dobra) => { const a = -inc * Math.PI / 180, X = mx * Math.cos(a) - (my - q) * Math.sin(a) - ombro, Y = mx * Math.sin(a) + (my - q) * Math.cos(a) + 76, D = Math.hypot(X, Y), d = Math.min(D, 2 * osso - .1), h = Math.sqrt(osso * osso - d * d / 4) * dobra, u = X / D, v = Y / D; return [u * d / 2 - v * h, v * d / 2 + u * h, u * d, v * d]; };
 // A SOMBRA. Sai de uma pessoa() da cena e do que ela carrega, uma etapa por cima da outra:
 // 1 a pessoa na pose  2 as partes aumentadas ou encolhidas  3 a projeção na parede  4 a cor única da sombra  5 o desfoque e a luz da parede
 // p = { x, y: onde os pés encostam; vira, aumenta, estica, inclina, borra, cor, opaca, alto }
@@ -73,4 +75,4 @@ const no = (cx, cy, r, k, pula = 0, liga) => { let s = 11; const alea = () => (s
 const pontos = (cx, cy, r, st, cor, f) => { let s = ''; for (let i = -9; i < 10; i++) for (let j = -9; j < 10; j++) { const x = cx + i * st, y = cy + j * st; if (Math.hypot(x - cx, y - cy) > r) continue; const d = Math.hypot(x - f[0], y - f[1]), g = Math.exp(-((d / (st * 2)) ** 2)); s += `<circle cx="${x}" cy="${y}" r="${(st * (.12 + .27 * g)).toFixed(1)}" opacity="${(.55 + .45 * g).toFixed(2)}"/>`; } return `<g fill="${cor}">${s}</g>`; };
 const busto = (c, x, y, s, v, o = {}) => gr(`translate(${x} ${y}) scale(${s * v} ${s})`, pessoa({ cor: c, ...o, y: 226 }));
 const fio = (d, c, w) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w * 2}" stroke-linecap="round" opacity=".45" filter="url(#b10)"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
-export { P, sil, contra, rad, svg, recorte, cai, molda, ilumina, projeta, sombra, defsSombra, opcoes, mult, tela, poltrona, vaso, sala, no, pontos, busto, fio };
+export { P, sil, contra, rad, svg, recorte, cai, molda, alcanca, ilumina, projeta, sombra, defsSombra, opcoes, mult, tela, poltrona, vaso, sala, no, pontos, busto, fio };

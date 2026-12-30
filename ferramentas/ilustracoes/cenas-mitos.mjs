@@ -1,5 +1,5 @@
 // Cenas da matéria dos mitos. node cenas-mitos.mjs <pasta>
-import { P, sil, contra, rad, svg, recorte, cai, sombra, defsSombra, opcoes, mult, tela, poltrona, vaso, sala, no, pontos, busto, fio } from './luz.mjs';
+import { P, sil, contra, rad, svg, recorte, cai, alcanca, sombra, defsSombra, opcoes, mult, tela, poltrona, vaso, sala, no, pontos, busto, fio } from './luz.mjs';
 const { pessoa, CABECA, SENT, EMPE, LUANA, EU, CINCO, gr, tra, pt, tr, ci, re, el } = P;
 
 /* abertura: Luana na cama, reclinada, no escuro, só com a luz do celular */
@@ -26,17 +26,14 @@ const { pessoa, CABECA, SENT, EMPE, LUANA, EU, CINCO, gr, tra, pt, tr, ci, re, e
 }
 /* mito 1: a mesa em ordem e a sombra que segura a pedra */
 {
-  const pedra = gr('translate(51 -267) rotate(4) scale(-.458 .374)', pt('M-250 60L-204 -62L-92 -124L70 -110L166 -28L184 66L104 112L-110 124L-216 106Z', '#243336') + pt('M-204 -62L-92 -124L-40 -20L-150 26Z', '#5F787C') + pt('M-40 -20L70 -110L166 -28L40 30Z', '#5F787C'));
+  const pedra = gr('translate(33 -280) rotate(4) scale(-.54 .443)', pt('M-250 60L-204 -62L-92 -124L70 -110L166 -28L184 66L104 112L-110 124L-216 106Z', '#243336') + pt('M-204 -62L-92 -124L-40 -20L-150 26Z', '#5F787C') + pt('M-40 -20L70 -110L166 -28L40 30Z', '#5F787C'));
   const pose = { cor: LUANA, ...SENT, pf: [50, -58, 50, -6], pt: [40, -58, 36, -6], inc: 3, cab: 4, bf: [12, 36, 56, 32], bt: [16, 34, 60, 30] };
-  // quem faz a sombra: a mesma pessoa da mesa, com as cores dela, de pé e curvada
-  const curvada = pessoa({ ...EMPE, cor: LUANA, q: -92, pt: [2, -48, -24, -6], pf: [32, -50, 20, -6], inc: 38, cab: 4, bt: [-34, 13, -62, -14], bf: [32, -19, 14, -52] });
-  // o que cada parte dela aumenta até alcançar a pedra; o traço não afunila nem abre
-  const largura = opcoes.largura ?? 1, mao = opcoes.mao ?? 1.1;
-  const partes = {
-    bracoF: { raiz: [-3, -7], comprimento: [opcoes.braco ?? 2, opcoes.antebraco ?? 2.45], largura, mao },
-    bracoT: { raiz: [2, -4], comprimento: [1.5, 1.72], largura, mao },
-  };
-  const luzBaixa = { x: 1330, y: 962, vira: -1, aumenta: 3.1, estica: opcoes.estica ?? 1, inclina: opcoes.inclina ?? 0, borra: opcoes.desfoque ?? 3.6, opaca: .9, alto: 860, cor: '#6A2F35' };
+  // quem faz a sombra: a mesma pessoa da mesa, com as cores dela, de pé, curvada, a cabeça embaixo da pedra
+  // cada mão procura o seu ponto na pedra e o cotovelo se acha sozinho; os braços só crescem no comprimento, os dois ossos por igual
+  const corpo = { q: -90, inc: 17 }, bracos = opcoes.bracos ?? 1.64, menor = (v) => v.map((n) => n / bracos);
+  const curvada = cai(pessoa({ ...EMPE, ...corpo, cor: LUANA, pt: [0, -48, -30, -6], pf: [36, -50, 20, -6], cab: 20, bf: menor(alcanca(10, corpo, [106, -230], 37 * bracos, 1)), bt: menor(alcanca(-8, corpo, [-37, -236], 37 * bracos, -1)) }), -34);
+  const membro = { comprimento: [bracos, bracos], largura: opcoes.largura ?? 1, mao: opcoes.mao ?? 1.1 }, partes = { bracoF: membro, bracoT: membro };
+  const luzBaixa = { x: 1340, y: 962, vira: -1, aumenta: 2.85, estica: opcoes.estica ?? 1, inclina: opcoes.inclina ?? 0, borra: opcoes.desfoque ?? 3.6, opaca: .9, alto: 860, cor: '#6A2F35' };
   svg('sombra', 1600, 1120, defsSombra(luzBaixa) + sil('ch', '#3A1A22', 6) + rad('esc', 420, 620, 1350, [0, '#FFF9EC'], [.3, '#FFE2BC'], [.62, '#E39A78'], [1, '#8A4350']) + rad('br', 356, 640, 520, [0, '#FFF3C9', .75], [.35, '#FFD98F', .3], [1, '#F7C848', 0]),
     sala(1600, 1120, 964, '#F8D9B4', '#C97F5E', '#FBE7DC')
     + sombra(curvada, partes, pedra, luzBaixa)
@@ -50,7 +47,7 @@ const { pessoa, CABECA, SENT, EMPE, LUANA, EU, CINCO, gr, tra, pt, tr, ci, re, e
   recorte('mulher-no-computador', 1600, 1120, gr('translate(640 1036) scale(-2.75 2.75)', (pessoa(pose))));
   recorte('sombra-com-pedra', 1600, 1120, sombra(curvada, partes, pedra, luzBaixa));
   // as cinco etapas, lado a lado
-  svg('sombra-passos', 1728, 500, defsSombra(luzBaixa), [1, 2, 3, 4, 5].map((n) => `<svg x="${(n - 1) * 350.5}" y="0" width="326" height="500" viewBox="${790} -8 690 1058">${re(0, -200, 2000, 1400, 0, '#F3B98C') + re(0, 964, 2000, 300, 0, '#C97F5E') + re(0, 954, 2000, 12, 0, '#FBE7DC') + sombra(curvada, partes, pedra, luzBaixa, n)}</svg>`).join(''), 0);
+  svg('sombra-passos', 1728, 500, defsSombra(luzBaixa), [1, 2, 3, 4, 5].map((n) => `<svg x="${(n - 1) * 350.5}" y="0" width="326" height="500" viewBox="836 -60 730 1120">${re(0, -200, 2000, 1400, 0, '#F3B98C') + re(0, 964, 2000, 400, 0, '#C97F5E') + re(0, 954, 2000, 12, 0, '#FBE7DC') + sombra(curvada, partes, pedra, luzBaixa, n)}</svg>`).join(''), 0);
 }
 /* cabeças: a linha embaraçada e os pontos em ordem */
 {
