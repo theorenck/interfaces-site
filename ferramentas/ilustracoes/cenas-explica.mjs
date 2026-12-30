@@ -15,8 +15,9 @@ const { pessoa, SENT, EMPE, EU, gr, tra, pt, tr, ci, re } = P, W = 800, H = 600;
 
 /* ciclo da procrastinação 2: vem a sensação de bloqueio. A luz e a mesa ficam do outro lado do muro */
 {
-  const E = 1.5, X = 236, Y = 540, luz = [640, 214], p = { q: -108, inc: 9 }, T = ['#FC7E5B', '#F2653F', '#E9714E'];
-  let muro = re(356, 78, 132, 462, 4, '#A8443F'); for (let i = 0; i < 9; i++) { const y = 82 + i * 51, c = (k) => T[(i * 2 + k) % 3]; muro += i % 2 ? re(360, y, 34, 46, 4, c(0)) + re(399, y, 50, 46, 4, c(1)) + re(454, y, 30, 46, 4, c(2)) : re(360, y, 60, 46, 4, c(0)) + re(425, y, 59, 46, 4, c(1)); }
+  const E = 1.5, X = 236, Y = 540, luz = [640, 214], p = { q: -108, inc: 9 };
+  // bloco liso, com as duas faces das pastas da cena 1: a que olha para a luz é a clara
+  const muro = re(356, 66, 132, 474, 14, '#FC8E6C') + `<path d="M370 66H446V540H370Q356 540 356 526V80Q356 66 370 66Z" fill="#D9573A"/>`;
   const ela = gr(`scale(${E})`, pende(pessoa({ cor: EU, ...EMPE, ...p, cab: 8, pt: [-14, -56, -26, -6], pf: [12, -58, 8, -6], bf: alcanca(10, p, [68, -168], 39, 1), bt: [-2, 38, 4, 74] }), 24));
   svg('e-ciclo-2', W, H, sil('sp', '#0B1518', 8) + rad('esc', luz[0], luz[1], 800, [0, '#FFFFFF'], [.3, '#FBE3BE'], [.6, '#A98F92'], [1, '#4B5468']) + rad('br', luz[0], luz[1], 260, [0, '#FFF1C4', .9], [.45, '#F7C848', .3], [1, '#F7C848', 0]),
     sala(W, H, 480, '#8FA7A6', '#5F7E80', '#B7CBC2')
@@ -48,11 +49,20 @@ const { pessoa, SENT, EMPE, EU, gr, tra, pt, tr, ci, re } = P, W = 800, H = 600;
     + gr(`translate(${cx - 4} ${cy + R - 21})`, ela));
 }
 
-/* o cérebro e a motivação: cérebro cheio, com 70% da largura do crânio e acima da orelha, como no desenho original */
+/* o cérebro e a motivação: o cérebro nasce da cabeça do personagem (círculo de raio 23) e só usa círculos.
+   Os gomos acompanham a curva do crânio com folga igual em toda a volta, e a orelha (raio 5) fica por cima. */
 {
-  const L = 800, luz = [694, 176], T = 'translate(264 130) scale(1.5)';
-  const contorno = 'M22 102C2 94 0 66 18 56C14 32 40 16 58 28C70 8 102 8 112 28C136 22 156 42 148 64C164 80 156 106 134 108C128 126 102 130 90 116C78 132 50 130 44 112C36 114 26 110 22 102Z', dobras = 'M58 28C52 42 58 52 70 54M112 28C100 34 98 48 106 58M18 56C28 54 38 60 40 70M148 64C136 62 126 68 124 78M90 116C86 102 92 92 104 88M44 112C44 100 52 94 62 94', quem = busto(EU, 372, 428, 6.7, 1);
+  const L = 800, luz = [694, 176], T = 'translate(398.5 348.2) scale(6.7)';
+  const R = 12.2, g = 6.4, cyc = -7.6, ang = [184, 218, 252, 286, 320, 354].map((d) => d * Math.PI / 180);
+  const gomos = [...ang.map((t) => [R * Math.cos(t), cyc + R * Math.sin(t), g]), [-5.4, cyc + 1.6, 5.4], [5.4, cyc + 1.6, 5.4], [0, cyc - 3, 7]];
+  const bola = (d, c) => gomos.map(([x, y, r]) => `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${r + d}" fill="${c}"/>`).join('');
+  // sulco: sai do encontro de dois gomos e segue a borda de um deles para dentro, ora de um lado, ora do outro
+  const arcoG = ([x, y], [cx, cy, r], ds) => { const a = Math.atan2(y - cy, x - cx) + ds; return `M${x.toFixed(2)} ${y.toFixed(2)}A${r} ${r} 0 0 ${ds > 0 ? 1 : 0} ${(cx + r * Math.cos(a)).toFixed(2)} ${(cy + r * Math.sin(a)).toFixed(2)}`; };
+  const sulco = ang.slice(1).map((t, k) => { const m = (t + ang[k]) / 2, d = (t - ang[k]) / 2, h = R * Math.sin(d), q = R * Math.cos(d) + Math.sqrt(g * g - h * h), par = k % 2 === 0; return arcoG([q * Math.cos(m), cyc + q * Math.sin(m)], gomos[par ? k : k + 1], (par ? 1 : -1) * [.95, 1.15, .9, 1.1, 1.15][k]); }).join('')
+    + arcoG([0, cyc + 1.6], [5.4, cyc + 1.6, 5.4], 1.1) + `M0 ${cyc + 1.6}V${cyc + 2.2}`;
+  const cerebro = `<g transform="${T}">${bola(.75, '#4A2A22')}${bola(0, '#FC7E5B')}<path d="${sulco}" fill="none" stroke="#4A2A22" stroke-width="1.15" stroke-linecap="round"/><circle cx="-5" cy="4" r="5" fill="#B98A5E"/></g>`;
+  const quem = busto(EU, 372, 428, 6.7, 1);
   svg('e-cerebro', L, L, sil('sp', '#8A4A14', 13) + rad('esc', luz[0], luz[1], 950, [0, '#FFFFFF'], [.45, '#F6DDB4'], [1, '#A8653A']) + rad('br', luz[0], luz[1], 330, [0, '#FFF6D8', .85], [.4, '#FFE28A', .3], [1, '#FFE28A', 0]),
-    re(0, 0, L, L, 0, '#F7C065') + `<g filter="url(#sp)" opacity=".5" transform="translate(-46 26)">${quem}</g>` + quem + `<g transform="${T}"><path d="${contorno}" fill="#FC7E5B" stroke="#4A2A22" stroke-width="9" stroke-linejoin="round" paint-order="stroke"/><path d="${dobras}" fill="none" stroke="#4A2A22" stroke-width="5.5" stroke-linecap="round"/></g>` + mult(L, L, 'esc') + tela(L, L, 'br')
+    re(0, 0, L, L, 0, '#F7C065') + `<g filter="url(#sp)" opacity=".5" transform="translate(-46 26)">${quem}</g>` + quem + cerebro + mult(L, L, 'esc') + tela(L, L, 'br')
     + pt(`M${luz[0]} ${luz[1] - 62}Q${luz[0] + 9} ${luz[1] - 9} ${luz[0] + 62} ${luz[1]}Q${luz[0] + 9} ${luz[1] + 9} ${luz[0]} ${luz[1] + 62}Q${luz[0] - 9} ${luz[1] + 9} ${luz[0] - 62} ${luz[1]}Q${luz[0] - 9} ${luz[1] - 9} ${luz[0]} ${luz[1] - 62}Z`, '#FFFBEA'));
 }
