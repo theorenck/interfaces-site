@@ -1,5 +1,5 @@
 // Cenas da matéria dos mitos. node cenas-mitos.mjs <pasta>
-import { P, sil, contra, rad, svg, recorte, cai, molda, alcanca, projeta, sombra, defsSombra, opcoes, mult, tela, poltrona, vaso, monstera, sala, no, pontos, busto, fio } from './luz.mjs';
+import { Q, P, sil, contra, rad, svg, recorte, cai, molda, alcanca, projeta, sombra, defsSombra, opcoes, mult, tela, poltrona, vaso, monstera, sala, no, pontos, busto, fio } from './luz.mjs';
 import versoes from './versoes.mjs';
 const { pessoa, CABECA, SENT, EMPE, LUANA, EU, CINCO, gr, tra, pt, tr, ci, re, el } = P;
 
@@ -40,7 +40,8 @@ const { pessoa, CABECA, SENT, EMPE, LUANA, EU, CINCO, gr, tra, pt, tr, ci, re, e
   const luzBaixa = { x: 1340, y: 962, vira: -1, aumenta: 2.85, estica: opcoes.estica ?? 1, inclina: opcoes.inclina ?? 0, borra: opcoes.desfoque ?? 3.6, opaca: .9, alto: 860, cor: '#6A2F35' };
   const luzes = defsSombra(luzBaixa) + sil('ch', '#3A1A22', 6) + rad('esc', 420, 620, 1350, [0, '#FFF9EC'], [.3, '#FFE2BC'], [.62, '#E39A78'], [1, '#8A4350']) + rad('br', 356, 640, 520, [0, '#FFF3C9', .75], [.35, '#FFD98F', .3], [1, '#F7C848', 0]);
   const sentada = (re(-26, -50, 52, 9, 4, '#8A5A3C') + re(-30, -128, 9, 84, 4.5, '#8A5A3C') + re(-22, -44, 6, 44, 3, '#7A4A30') + re(16, -44, 6, 44, 3, '#7A4A30') + pessoa(pose));
-  const cena = (quem, membros, peso, l, outra, rodape = 964) => sala(1600, 1120, rodape, '#F8D9B4', '#C97F5E', '#FBE7DC')
+  const LW = Q.w || 1600, LH = Q.h || 1120; // quadro mais largo, quando a cena divide o espaço com um título
+  const cena = (quem, membros, peso, l, outra, rodape = 964) => sala(LW, LH, rodape, '#F8D9B4', '#C97F5E', '#FBE7DC')
     + (outra || sombra(quem, membros, peso, l))
     + `<g filter="url(#ch)" opacity=".45"><ellipse cx="560" cy="1040" rx="360" ry="20"/></g>`
     + gr('translate(640 1036) scale(-2.75 2.75)', sentada)
@@ -48,7 +49,7 @@ const { pessoa, CABECA, SENT, EMPE, LUANA, EU, CINCO, gr, tra, pt, tr, ci, re, e
       + re(164, 752, 104, 13, 3, '#FC7E5B') + re(170, 764, 98, 13, 3, '#F7F6EC') + re(172, 740, 88, 13, 3, '#7F9F8A')
       + tr('M214 738V548L268 486', '#243336', 11) + pt('M246 452L322 510L286 556L206 500Z', '#243336') + re(330, 764, 112, 11, 4, '#243336') + pt('M334 768L302 660H314L346 766Z', '#3E565A'))
     + `<ellipse cx="304" cy="536" rx="30" ry="13" transform="rotate(-50 304 536)" fill="#FFF6DE"/>`
-    + mult(1600, 1120, 'esc') + tela(1600, 1120, 'br');
+    + mult(LW, LH, 'esc') + tela(LW, LH, 'br');
   svg('sombra', 1600, 1120, luzes, cena(curvada, partes, pedra, luzBaixa), .5);
   recorte('mulher-no-computador', 1600, 1120, gr('translate(640 1036) scale(-2.75 2.75)', (pessoa(pose))));
   recorte('sombra-com-pedra', 1600, 1120, sombra(curvada, partes, pedra, luzBaixa));
@@ -78,19 +79,19 @@ const { pessoa, CABECA, SENT, EMPE, LUANA, EU, CINCO, gr, tra, pt, tr, ci, re, e
   // angulo = quanto a luz vem de lado: 0 é a lâmpada bem na frente dela, 90 é rente à parede. A pedra cresce junto com a sombra.
   // distancia = da cadeira até a parede, em centímetros (5 unidades da cena são 1 cm): mais longe, a parede recua, aparece mais chão, e a sombra anda, cresce e desfoca.
   // VISTA é a câmera, a 1175 da pessoa: tudo o que está na parede encolhe para o ponto de fuga (800, 400)
-  const alto = { q: pose.q, inc: 3 }, L9 = [304, 536, 336 / Math.tan((opcoes.angulo ?? 45) * Math.PI / 180)], longe = (opcoes.distancia ?? 10) * 5, K9 = (L9[2] + longe) / L9[2], VISTA = [800, 400, (1175 + 150) / (1175 + longe)], naVista = (v, i) => VISTA[i] + (v - VISTA[i]) * VISTA[2], CM = 1 / .55;
+  const alto = { q: pose.q, inc: 3 }, L9 = [304, 536, 336 / Math.tan((opcoes.angulo ?? 45) * Math.PI / 180)], longe = (opcoes.distancia ?? 65) * 5, K9 = (L9[2] + longe) / L9[2], VISTA = [800, 400, (1175 + 150) / (1175 + longe)], naVista = (v, i) => VISTA[i] + (v - VISTA[i]) * VISTA[2], CM = 1 / .55;
   // a âncora da pedra é o centro do crânio (o círculo da cabeça). pedraX: centímetros para a direita na parede; pedraY: centímetros para cima.
   const giro = pose.inc * Math.PI / 180, cranio = [4 * Math.cos(giro) + 126 * Math.sin(giro), pose.q + 4 * Math.sin(giro) - 126 * Math.cos(giro)];
   // escala do modelo original da pedra (larga), que tem o meio em x = -33; o giro é em torno desse meio, positivo no sentido do relógio
-  const eX = opcoes.pedraEscalaX ?? 0.385, eY = opcoes.pedraEscalaY ?? 0.25, gP = -(opcoes.pedraGira ?? -1) * Math.PI / 180;
-  const ondePedra = `translate(${(cranio[0] - (opcoes.pedraX ?? 0) * CM - 33 * eX * Math.cos(gP)).toFixed(2)} ${(cranio[1] - (opcoes.pedraY ?? 44) * CM - 33 * eX * Math.sin(gP)).toFixed(2)}) rotate(${(gP * 180 / Math.PI).toFixed(2)}) scale(${-eX} ${eY})`;
+  const eX = opcoes.pedraEscalaX ?? 0.5, eY = opcoes.pedraEscalaY ?? 0.5, gP = -(opcoes.pedraGira ?? -5.5) * Math.PI / 180;
+  const ondePedra = `translate(${(cranio[0] - (opcoes.pedraX ?? 0) * CM - 33 * eX * Math.cos(gP)).toFixed(2)} ${(cranio[1] - (opcoes.pedraY ?? 61) * CM - 33 * eX * Math.sin(gP)).toFixed(2)}) rotate(${(gP * 180 / Math.PI).toFixed(2)}) scale(${-eX} ${eY})`;
   // na sombra não tem mão: o antebraço sai do cotovelo inclinado para dentro (antebracoInclina, em graus) e entra por baixo da pedra, até a ponta redonda da manga sumir
   const TOMBA = -(opcoes.antebracoInclina ?? 6) * Math.PI / 180, ate = (b, lado) => { const t = lado * TOMBA + alto.inc * -Math.PI / 180, L = (opcoes.antebracoComprimento ?? 45) * CM; return [b[0], b[1], b[0] + L * Math.sin(t), b[1] - L * Math.cos(t)]; };
   const semMao = (g) => g.replace(/<circle cx="[-\d.]+" cy="[-\d.]+" r="10" fill="#\w+"><\/circle>(?=<path d="M[-\d. ]+L[-\d. ]+L[-\d. ]+" fill="none" stroke="#\w+" stroke-width="21")/g, '');
   const levanta = gr(ondePedra, larga) + ci(19, -156, 11, '#243336') + sentada.replace(pessoa(pose), semMao(pessoa({ ...pose, bf: ate(alcanca(10, alto, [66, -231], 62, 1), 1), bt: ate(alcanca(-8, alto, [-52, -234], 62, -1), -1) })));
   const facetas = `<g opacity=".3" filter="url(#b4)">${gr(`translate(${naVista(L9[0] + (640 - L9[0]) * K9, 0)} ${naVista(L9[1] + (1036 - L9[1]) * K9, 1)}) scale(${-2.75 * K9 * VISTA[2]} ${2.75 * K9 * VISTA[2]})`, gr(ondePedra, pt('M-204 -62L-92 -124L-40 -20L-150 26Z', '#C9724F') + pt('M-40 -20L70 -110L166 -28L40 30Z', '#C9724F')))}</g>`;
   const erguida = projeta('erg', gr('scale(-2.75 2.75)', levanta), L9, { x: 640, y: 1036, parede: 964, longe, op: .84, cor: '#6A2F35', borra: 4 * Math.sqrt(longe / 150), vista: VISTA }) + facetas;
-  svg('sombra-base', 1600, 1120, luzes, cena('', {}, '', luzBaixa, erguida, naVista(964, 1)), .5);
+  svg('sombra-base', LW, LH, luzes, cena('', {}, '', luzBaixa, erguida, naVista(964, 1)), .5);
   // as cinco etapas, lado a lado
   svg('sombra-passos', 1728, 500, defsSombra(luzBaixa), [1, 2, 3, 4, 5].map((n) => `<svg x="${(n - 1) * 350.5}" y="0" width="326" height="500" viewBox="836 -60 730 1120">${re(0, -200, 2000, 1400, 0, '#F3B98C') + re(0, 964, 2000, 400, 0, '#C97F5E') + re(0, 954, 2000, 12, 0, '#FBE7DC') + sombra(curvada, partes, pedra, luzBaixa, n)}</svg>`).join(''), 0);
 }
