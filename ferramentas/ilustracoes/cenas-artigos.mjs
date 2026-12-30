@@ -210,7 +210,7 @@ for (const [QUEM, SUF] of [[BENTO, ''], [{ ...BENTO, cabelo: TRES.cabelo, corte:
     + mult(W, H, 'esc') + tela(W, H, 'br') + `<path d="${cupula}" fill="#F7C848" opacity=".6" filter="url(#b40)"/>` + luminaria, .55);
 }
 /* fim do abajur */
-/* autismo, releitura: ela corta a etiqueta que sai da gola. O braço sobe, o cotovelo fica no alto e a mão chega na nuca. A luminária fica na frente dela; a sombra das duas cai na parede de trás */
+/* autismo, releitura: ela corta a etiqueta que sai da gola. Quem corta é o braço de trás: ele sobe por trás da cabeça e a mão aparece na nuca. A luminária fica na frente dela; a sombra das duas cai na parede de trás */
 {
   const E = 4.3, X = 1040, Y = 1300, luz = [1452, 250, 420], p = { q: EMPE.q, inc: 0 }, N = 160, LG = 58, f = (v) => v.toFixed(1), CORTE = [806, 508];
   const curva = (cam) => { const r = []; for (const [a, b, c, d] of cam) for (let i = r.length ? 1 : 0; i <= N; i++) { const t = i / N, u = 1 - t; r.push([0, 1].map((k) => u ** 3 * a[k] + 3 * u * u * t * b[k] + 3 * u * t * t * c[k] + t ** 3 * d[k])); } return r; };
@@ -221,38 +221,40 @@ for (const [QUEM, SUF] of [[BENTO, ''], [{ ...BENTO, cabelo: TRES.cabelo, corte:
   const T = '#8A5A5E', ic = [tr('M-28 -14L-20 20H20L28 -14', T, 7) + tr('M-26 -4Q-17 -12 -9 -4T9 -4T26 -4', T, 7), tr('M0 -24L27 20H-27Z', T, 7), tr('M-23 -23H23V23H-23Z', T, 7) + `<circle r="12" fill="none" stroke="${T}" stroke-width="7"/>`, tr('M-34 -24H34M-34 0H22M-34 24H30', T, 7), `<circle r="21" fill="none" stroke="${T}" stroke-width="7"/>` + tr('M-26 26L26 -26M-26 -26L26 26', T, 7), tr('M-28 20H28L20 -14H-6M-28 20Q-24 -2 0 -2H22', T, 7)];
   const marcas = [40, 92, 142, 196, 250, 304, 358, 412].map((i, j) => { const m = nor(solta, i); return gr(`translate(${solta[i].map(f)}) rotate(${f(Math.atan2(-m[0], m[1]) * 180 / Math.PI + 180)})`, ic[j % 6]); }).join('');
   const borda = (L) => [LG - 11, 11 - LG].map((k) => `<path d="M${lado(L, k).join('L')}" fill="none" stroke="#F2653F" stroke-width="5" stroke-dasharray="17 13"/>`).join('');
-  const fita = pt(faixa(toco), '#FFF6E6') + borda(toco) + pt(faixa(solta), '#FFF6E6') + borda(solta) + marcas;
-  const mao = [-39, -227], pose = { cor: CTA, ...EMPE, fone: '#76608F', cab: 14, bf: alcanca(10, p, mao, 39, 1), bt: [6, 38, 20, 74] }, M = [X + mao[0] * E, Y + mao[1] * E];
+  const fitaT = pt(faixa(toco), '#FFF6E6') + borda(toco), fita = pt(faixa(solta), '#FFF6E6') + borda(solta) + marcas;
+  const mao = [-47, -224], pose = { cor: CTA, ...EMPE, fone: '#76608F', cab: 14, bf: [3, 38, 12, 75], bt: alcanca(-8, p, mao, 39, 1) }, M = [X + mao[0] * E, Y + mao[1] * E];
   // a tesoura: as duas lâminas passam por cima e por baixo da etiqueta, bem no corte
   const G = Math.atan2(CORTE[1] - M[1], CORTE[0] - M[0]) * 180 / Math.PI, argola = (y, r) => `<ellipse cx="-8" cy="${y}" rx="37" ry="25" fill="none" stroke="#F7C848" stroke-width="16" transform="rotate(${r} -8 ${y})"/>`;
   const lamina = (r, c) => gr(`translate(96 0) rotate(${r})`, pt('M-34 -10L176 -9A9 9 0 0 1 178 8L-34 10Z', c)), tesoura = gr(`translate(${M.map(f)}) rotate(${f(G)})`, lamina(-15, '#8FA9AA') + lamina(15, '#DDE7E4') + tr('M24 -22L96 0L24 22', '#F7C848', 16) + argola(-28, 24) + argola(28, -24) + ci(96, 0, 9, '#243336'));
-  const ela = pessoa(pose), corpoE = gr(`translate(${X} ${Y}) scale(${E})`, ilumina('il', ela, luz, { x: X, y: Y, e: E, q: p.q, inc: 0, escuro: '#3A1430', forca: .6, borda: 7 }));
+  const ela = pessoa(pose), corpo = (id, s) => gr(`translate(${X} ${Y}) scale(${E})`, ilumina(id, s, luz, { x: X, y: Y, e: E, q: p.q, inc: 0, escuro: '#3A1430', forca: .6, borda: 7 }));
   const vulto = gr(`scale(${E})`, ela) + gr(`translate(${-X} ${-Y})`, pt(faixa(toco), '#000') + pt(faixa(solta), '#000') + tesoura);
   svg('s-etiqueta', W, H, sil('sp', '#2B0F22', 8) + rad('esc', luz[0], luz[1], 1500, [0, '#FFFFFF'], [.3, '#FFE3CF'], [.62, '#C893A2'], [1, '#5C3E66']) + rad('br', luz[0], luz[1], 560, [0, '#FFE9A8', .85], [.35, '#FFC98A', .3], [1, '#FC7E5B', 0]) + rad('cu', luz[0], luz[1], 190, [0, '#FFF3BE'], [.55, '#FBD86E'], [1, '#F2B93C']),
     re(0, 0, W, H, 0, '#E08A74') + projeta('so', vulto, luz, { x: X, y: Y, parede: 1240, longe: 95, op: .5, cor: '#4A1C3A', borra: 7 })
-    + fita + tesoura + corpoE
+    + fita
+    // a etiqueta sai da gola: passa na frente do braço de trás e por trás do corpo. A mão fecha por cima da tesoura
+    + corpo('il', ela) + fitaT + tesoura + `<clipPath id="mao"><rect x="760" y="250" width="190" height="134"/></clipPath><g clip-path="url(#mao)">${corpo('im', ela)}</g>` + corpo('if', pessoa({ ...pose, bt: pose.bf }))
     + mult(W, H, 'esc') + tela(W, H, 'br') + pt(`M${luz[0] - 74} ${luz[1] - 90}H${luz[0] + 74}L${luz[0] + 128} ${luz[1] + 78}H${luz[0] - 128}Z`, '#F7C848', ' opacity=".6" filter="url(#b40)"') + re(luz[0] - 6, -10, 12, luz[1] - 70, 0, '#243336') + pt(`M${luz[0] - 74} ${luz[1] - 90}H${luz[0] + 74}L${luz[0] + 128} ${luz[1] + 78}H${luz[0] - 128}Z`, 'url(#cu)'));
 }
 /* loops, releitura: o carrossel da infância, e ela ainda dá voltas nele, com os pés no chão */
 {
-  const E = 1.84, CX = 800, X = 752, Y = 772, luz = [CX, 300, 260], R = 560, BY = 214, AP = [CX, -30], K = 12, f = (v) => v.toFixed(1), q = -66;
+  const E = 1.62, CX = 800, X = 756, Y = 790, luz = [CX, 300, 260], R = 630, BY = 214, AP = [CX, -30], K = 12, f = (v) => v.toFixed(1), q = -98;
   const cav = (x, y, e, [a, b, s, l]) => gr(`translate(${x} ${y}) scale(${e})`, tr('M-104 -14C-150 -10 -150 50 -128 84', s, 24) + tr('M-56 30L-74 84L-112 104', b, 25) + tr('M40 34L84 70L60 112', b, 25) + tr('M-72 26L-104 76L-84 124', a, 25) + tr('M62 26L112 50L108 98', a, 25) + tr('M-62 0H56', a, 92) + tr('M62 -12L104 -92', a, 50) + tr('M108 -98L152 -72', a, 38) + pt('M84 -112L92 -150L112 -116Z', a) + tr('M42 -50C56 -84 66 -106 88 -126', s, 24) + pt('M-58 -50C-30 -38 14 -38 40 -50L34 -8C10 4 -30 4 -52 -8Z', l) + tr('M66 -44L132 -62', l, 9));
   const vara = (x, a, b, w = 12, c = '#F7C848', c2 = '#D9A02E') => re(x - w / 2, a, w, b - a, 0, c2) + re(x - w / 2, a, w * .55, b - a, 0, c);
   const A = Array.from({ length: K + 1 }, (_, i) => [CX - R * Math.cos(i / K * Math.PI), BY + 36 * Math.sin(i / K * Math.PI)]), mi = (a, b, t) => a + (b - a) * t, desce = ([x, y]) => `${f(mi(AP[0], x, .6))} ${f(mi(AP[1], y, .44))}`;
   let lona = '', franja = '', luzes = ''; for (let i = 0; i < K; i++) { const [a, b] = [A[i], A[i + 1]], m = (a[0] + b[0]) / 2, k = i % 2, r = Math.abs(b[0] - a[0]) / 2; lona += pt(`M${AP}Q${desce(a)} ${a.map(f).join(' ')}L${b.map(f).join(' ')}Q${desce(b)} ${AP}Z`, k ? '#FBE7DC' : '#F2653F'); franja += pt(`M${a.map(f).join(' ')}L${b.map(f).join(' ')}V${f(b[1] + 30)}A${f(r)} ${f(Math.min(r, 40))} 0 0 1 ${f(a[0])} ${f(a[1] + 30)}Z`, k ? '#FC7E5B' : '#F7F6EC'); luzes += ci(f(a[0]), f(a[1] + 8), 9, '#FFF6D8') + ci(f(m), f((a[1] + b[1]) / 2 + 30 + Math.min(r, 40) + 8), 7, '#FFF6D8'); }
   luzes += ci(CX + R, BY + 8, 9, '#FFF6D8');
   // a segunda figura é a mesma, sem a perna de trás: entre uma e outra passa o cavalo
-  const p = { q, inc: 3 }, VX = X + 45 * E, mao = [45, -142], base = { cor: LAURA, ...SENT, ...p, cab: 9, pf: [48, -62, 42, -6], bf: alcanca(10, p, mao, 39, 1), bt: alcanca(-8, p, [45, -124], 39, 1) }, inteira = pessoa({ ...base, pt: [60, -56, 74, -6] }), frente = pessoa({ ...base, pt: base.pf });
+  const p = { q, inc: 3 }, VX = X + 45 * E, mao = [45, -172], base = { cor: LAURA, ...SENT, ...p, cab: 9, pf: [34, -56, 22, -6], bf: alcanca(10, p, mao, 39, 1), bt: alcanca(-8, p, [45, -154], 39, 1) }, inteira = pessoa({ ...base, pt: [44, -60, 46, -6] }), frente = pessoa({ ...base, pt: base.pf });
   const veste = (id, s) => gr(`translate(${X} ${Y}) scale(${E})`, ilumina(id, s, luz, { x: X, y: Y, e: E, q, inc: 3, escuro: '#2A1030', forca: .5 }));
   const sombra = (x, r, y = Y + 2) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${f(r * .1)}" fill="#2A1030" opacity=".55" filter="url(#b10)"/>`, roda = [0, 1, 2].map((i) => `<ellipse cx="${CX}" cy="${790 + i * 13}" rx="${650 + i * 62}" ry="${62 + i * 13}" fill="none" stroke="#FFD98F" stroke-width="${6 - i}" opacity="${f(.6 - i * .15)}" stroke-dasharray="${460 + i * 90} ${150 + i * 70}" stroke-linecap="round"/>`).join('');
   svg('s-carrossel', W, H, rad('esc', CX, 420, 1050, [0, '#FFFFFF'], [.42, '#F3D3CB'], [.7, '#9A6E98'], [1, '#3A2A5C']) + rad('br', CX, 400, 640, [0, '#FFE9A8', .6], [.45, '#FFB870', .26], [1, '#FC7E5B', 0]),
     re(0, 0, W, H, 0, '#8E5A86') + re(0, 742, W, 158, 0, '#6E4470') + roda
     + `<path d="M${CX - R} 768A${R} 62 0 0 0 ${CX + R} 768V806A${R} 62 0 0 1 ${CX - R} 806Z" fill="#7E3145"/><ellipse cx="${CX}" cy="768" rx="${R}" ry="62" fill="#E0785F"/>`
     + re(CX - 88, 200, 176, 548, 0, '#C9583F') + [-58, 0, 58].map((k) => re(CX + k - 20, 330, 40, 372, 20, '#E98468')).join('') + pt(`M${CX - 88} 730H${CX + 88}V748A88 12 0 0 1 ${CX - 88} 748Z`, '#A9423A')
-    + sombra(566, 70, 742) + sombra(1056, 70, 742) + vara(566, 230, 738, 8, '#D9A65A', '#B87F45') + cav(560, 576, .5, ['#C9808A', '#A8637A', '#8A4A70', '#8A4A70']) + vara(1056, 230, 738, 8, '#D9A65A', '#B87F45') + cav(1050, 540, .5, ['#C9808A', '#A8637A', '#8A4A70', '#8A4A70'])
-    + sombra(366, 112, 786) + vara(366, 230, 784) + cav(358, 616, .82, ['#F7F6EC', '#D9CDBE', '#5B8CA8', '#5B8CA8']) + sombra(1250, 112, 786) + vara(1250, 230, 784) + cav(1242, 580, .82, ['#F6D9B8', '#D9B08A', '#76608F', '#76608F'])
+    + sombra(548, 80, 742) + sombra(1074, 80, 742) + vara(548, 230, 738, 8, '#D9A65A', '#B87F45') + cav(542, 566, .58, ['#C9808A', '#A8637A', '#8A4A70', '#8A4A70']) + vara(1074, 230, 738, 8, '#D9A65A', '#B87F45') + cav(1068, 536, .58, ['#C9808A', '#A8637A', '#8A4A70', '#8A4A70'])
+    + sombra(330, 128, 786) + vara(330, 230, 784) + cav(322, 606, .94, ['#F7F6EC', '#D9CDBE', '#5B8CA8', '#5B8CA8']) + sombra(1286, 128, 786) + vara(1286, 230, 784) + cav(1278, 566, .94, ['#F6D9B8', '#D9B08A', '#76608F', '#76608F'])
     + mult(W, H, 'esc') + tela(W, H, 'br')
-    + sombra(X + 60, 160) + veste('l1', inteira) + cav(X + 34, Y + q * E + 34, .74, ['#F7F6EC', '#D9CDBE', '#F7C848', '#F2653F']) + vara(VX, 230, Y + (q + 22) * E) + vara(VX, Y - 34, Y + 6) + veste('l2', frente)
+    + sombra(X + 40, 190) + veste('l1', inteira) + cav(X + 24, Y + q * E + 44, .96, ['#F7F6EC', '#D9CDBE', '#F7C848', '#F2653F']) + vara(VX, 230, Y + (q + 22) * E) + vara(VX, Y - 34, Y + 6) + veste('l2', frente)
     + lona + franja + `<g filter="url(#b10)" opacity=".9">${luzes.replace(/r="(\d)"/g, (_, r) => `r="${r * 2}"`)}</g>` + luzes + re(CX - 5, -10, 10, 30, 0, '#F7C848'));
 }
 /* altas habilidades, releitura: gavetas todas iguais, e uma que não cabe em si. A luz sai da gaveta e faz a sombra dele no móvel */
