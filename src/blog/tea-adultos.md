@@ -3,17 +3,17 @@ slug: as-pluralidades-e-desafios-do-espectro-autista-em-adultos
 titulo: Pluralidades e desafios do Transtorno do Espectro Autista (TEA) em adultos
 descricao: Como o autismo pode aparecer em adultos, do processamento sensorial ao hiperfoco, e por que essas diferenças não são falhas.
 data: "2025-04-25"
-mod: "2025-09-09"
+mod: "2026-12-30"
 tema: Autismo em adultos
 chamada: "Pluralidades e desafios do autismo em adultos"
 ---
 [[pensa-diferente]]
 
-**Diferentes maneiras de pensar, sentir e processar o mundo fazem parte da diversidade natural do ser humano — assim como a cor dos olhos ou o formato da fala.**
+**Diferentes maneiras de pensar, sentir e processar o mundo fazem parte da diversidade natural do ser humano, assim como a cor dos olhos ou o formato da fala.**
 
-Durante muito tempo, diferenças no modo de perceber e se expressar foram mal compreendidas — inclusive em adultos com TEA. Características como atenção seletiva, organização própria da rotina ou intensidade emocional foram, muitas vezes, interpretadas de maneira limitada, rotuladas como "distração", "desorganização" ou "exagero".
+Durante muito tempo, diferenças no modo de perceber e se expressar foram mal compreendidas, inclusive em adultos com TEA. Características como atenção seletiva, organização própria da rotina ou intensidade emocional foram, muitas vezes, interpretadas de maneira limitada, rotuladas como "distração", "desorganização" ou "exagero".
 
-**Mas essas diferenças não são falhas. São expressões legítimas da pluralidade humana — e merecem ser reconhecidas e respeitadas.**
+**Essas diferenças não são falhas. Fazem parte da pluralidade humana e merecem respeito.**
 
 Quando falamos sobre o espectro autista em adultos, falamos de vivências que podem incluir:
 
@@ -37,7 +37,7 @@ Quando falamos sobre o espectro autista em adultos, falamos de vivências que po
 🆗 Respeitar diferentes formas de aprender, sentir e se comunicar.  
 🆗 E, principalmente, construir espaços de acolhimento onde ninguém precise se moldar a padrões para ser aceito.
 
-Na Clínica Interfaces, a psicoterapia é um espaço de escuta ética, reconhecimento e apoio para quem deseja compreender melhor seu funcionamento interno — com respeito, ciência e humanidade.
+Na Clínica Interfaces, a psicoterapia é um espaço de escuta para quem quer compreender melhor o próprio funcionamento.
 
 **Ser autista é ser parte da riqueza da diversidade humana, que merece ser valorizada todos os dias do ano.**
 

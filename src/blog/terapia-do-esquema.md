@@ -3,13 +3,13 @@ slug: cópia-de-mil-ideias-na-cabeça-ao-mesmo-tempo-se-você-te-altas-habilidad
 titulo: "Terapia do Esquema: identifique loops automáticos que te colocam em ciclos de exaustão, cobrança e fuga sem se dar conta"
 descricao: O que são os esquemas da Terapia do Esquema e como autossacrifício, padrões inflexíveis e fracasso alimentam a exaustão.
 data: "2025-05-16"
-mod: "2025-09-09"
+mod: "2026-12-30"
 tema: Terapia do esquema
 chamada: "Loops automáticos que te colocam em ciclos de exaustão"
 ---
-**Você está sempre se esforçando… mas preso(a) no mesmo lugar. Já sentiu que está sempre dando o máximo — e ainda assim não é o suficiente?**
+**Você está sempre se esforçando… mas preso(a) no mesmo lugar. Já sentiu que dá o máximo e ainda assim não basta?**
 
-Essa sensação de estagnação, mesmo em meio ao excesso de tarefas, pode estar ligada a crenças disfuncionais e esquemas de funcionamento que foram construídos ao longo da vida — muitas vezes sem que a gente perceba.
+Essa sensação de estagnação, mesmo em meio ao excesso de tarefas, pode estar ligada a crenças disfuncionais e esquemas de funcionamento que foram construídos ao longo da vida, muitas vezes sem que a gente perceba.
 
 **➡ “Se eu não for produtivo(a), não sou suficiente.”**
 
@@ -29,14 +29,14 @@ Esses padrões, chamados de Esquemas Iniciais (EID’s), podem influenciar a for
 
 🔸 O esquema de fracasso pode sabotar seus objetivos antes mesmo de você tentar.
 
-Quando esses EID’s não são reconhecidos, você pode acabar reproduzindo ciclos de exaustão e culpa — mesmo quando está tentando fazer o seu melhor.
+Quando esses EID’s não são reconhecidos, você pode acabar reproduzindo ciclos de exaustão e culpa mesmo quando tenta fazer o seu melhor.
 
 A psicoterapia é o espaço onde esses padrões podem ser compreendidos, ressignificados e tratados com cuidado e ciência.
 
-E não se trata apenas de aliviar os sintomas, mas de criar novas possibilidades de funcionamento, mais saudáveis e sustentáveis no seu dia a dia.
+Além de aliviar os sintomas, ela ajuda a criar formas mais saudáveis de funcionar no dia a dia.
 
 **Que tal sair do modo “piloto automático”?**
 
-Na Clínica Interfaces, acolhemos adultos e jovens adultos que desejam entender seu funcionamento interno com mais profundidade — e reencontrar equilíbrio na vida pessoal e profissional.
+Na Clínica Interfaces, acolhemos adultos e jovens adultos que desejam entender seu funcionamento interno com mais profundidade e reencontrar equilíbrio na vida pessoal e profissional.
 
 📍 Atendimento presencial em Porto Alegre ou online para todo o Brasil.
