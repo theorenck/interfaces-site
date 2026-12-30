@@ -30,7 +30,7 @@ E quando o ambiente cobra linearidade, repetição, silêncio... essa mente pode
 
 Mas quando o mundo tenta te moldar ao que é “convencional”, isso pode se tornar fonte de frustração, ansiedade e sensação de inadequação.
 
-Aqui, entendemos que psicoterapia serve para compreender o seu funcionamento e aproveitar o que ele tem de único, sem culpa e sem se cobrar demais.
+Aqui, entendemos que psicoterapia serve para compreender o seu funcionamento e aproveitar o que ele tem de único, e não para se adaptar. Sem culpa e sem se cobrar demais.
 
 A sua mente não precisa caber num molde.
 

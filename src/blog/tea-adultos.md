@@ -13,7 +13,7 @@ chamada: "Pluralidades e desafios do autismo em adultos"
 
 Durante muito tempo, diferenças no modo de perceber e se expressar foram mal compreendidas, inclusive em adultos com TEA. Características como atenção seletiva, organização própria da rotina ou intensidade emocional foram, muitas vezes, interpretadas de maneira limitada, rotuladas como "distração", "desorganização" ou "exagero".
 
-**Essas diferenças não são falhas. Fazem parte da pluralidade humana e merecem respeito.**
+**Essas diferenças não são falhas. São expressões legítimas da pluralidade humana e merecem ser reconhecidas e respeitadas.**
 
 Quando falamos sobre o espectro autista em adultos, falamos de vivências que podem incluir:
 
@@ -37,7 +37,7 @@ Quando falamos sobre o espectro autista em adultos, falamos de vivências que po
 🆗 Respeitar diferentes formas de aprender, sentir e se comunicar.  
 🆗 E, principalmente, construir espaços de acolhimento onde ninguém precise se moldar a padrões para ser aceito.
 
-Na Clínica Interfaces, a psicoterapia é um espaço de escuta para quem quer compreender melhor o próprio funcionamento.
+Na Clínica Interfaces, a psicoterapia é um espaço de escuta, reconhecimento e apoio para quem quer compreender melhor o próprio funcionamento.
 
 **Ser autista é ser parte da riqueza da diversidade humana, que merece ser valorizada todos os dias do ano.**
 

@@ -6,11 +6,11 @@ data: "2025-05-09"
 mod: "2026-12-30"
 tema: Procrastinação
 ---
-Já ouviu que bastava “ter mais foco”? Procrastinar tem pouco a ver com força de vontade.
+Já ouviu que bastava “ter mais foco”? Procrastinar não é falta de força de vontade.
 
 **A neurociência mostra que a procrastinação frequente pode estar ligada a mecanismos dopaminérgicos do cérebro, especialmente em pessoas que têm dificuldade com tarefas pouco estimulantes.**
 
-Cada cérebro funciona de um jeito. Quando você conhece o seu ritmo e entende o que trava o começo, fica mais fácil montar estratégias realistas, sem autocrítica.
+Isso não significa preguiça ou falta de foco. Cada cérebro funciona de um jeito. Quando você conhece o seu ritmo e entende o que trava o começo, fica mais fácil montar estratégias realistas, sem autocrítica.
 
 A procrastinação recorrente pode ser frustrante. Mas ela não define quem você é, e dá para enfrentar isso com ajuda.
 

@@ -26,9 +26,9 @@ A seguir, vamos desmembrar os mitos mais comuns sobre esses dois diagnósticos, 
 
 ## 1 - “Se a pessoa é inteligente, organizada ou produtiva, então não pode ter TDAH nem TEA”
 
-Essa ideia é uma das mais comuns e uma das que mais atrasam o diagnóstico. Tanto o TDAH quanto o TEA não são definidos por capacidade intelectual. São transtornos do funcionamento, não da inteligência. Muitas pessoas neurodivergentes desenvolvem estratégias altamente funcionais para “compensar” suas dificuldades. Compensar as dificuldades não faz o transtorno desaparecer.
+Essa ideia é uma das mais comuns e uma das que mais atrasam o diagnóstico. Tanto o TDAH quanto o TEA não são definidos por capacidade intelectual. São transtornos do funcionamento, não da inteligência. Muitas pessoas neurodivergentes desenvolvem estratégias altamente funcionais para “compensar” suas dificuldades. Compensar não é o mesmo que não ter.
 
-Se o esforço para fazer o básico custa caro demais, se tudo exige controle constante, se há um sofrimento oculto para funcionar, então alguma coisa precisa ser olhada. O diagnóstico olha para o funcionamento real e para o quanto ele impacta a vida da pessoa.
+Se o esforço para fazer o básico custa caro demais, se tudo exige controle constante, se há um sofrimento oculto para funcionar, então alguma coisa precisa ser olhada. O diagnóstico olha para o funcionamento real e para o quanto ele impacta a vida da pessoa, e não para a “performance externa”.
 
 ## 2 - “TDAH e TEA são variações da mesma coisa”
 
@@ -39,7 +39,7 @@ Mas os **motivos por trás disso são completamente diferentes.** E é aí que a
 
 ## 3 - “TDAH e TEA viraram moda”
 
-Essa é uma das frases mais repetidas quando o assunto aparece na mídia. Parece sugerir que esses diagnósticos seriam só um modismo, uma “desculpa da geração atual”. Mas a realidade é outra. O que cresceu foi a possibilidade de falar sobre os sintomas. Pela primeira vez, muita gente tem acesso a informações que antes ficavam restritas a livros técnicos ou consultórios. Essa visibilidade é positiva, porque faz pessoas que sempre se sentiram “fora da curva” entenderem que aquilo pode ter nome, explicação e tratamento.
+Essa é uma das frases mais repetidas quando o assunto aparece na mídia. Parece sugerir que esses diagnósticos seriam só um modismo, uma “desculpa da geração atual”. Mas a realidade é outra. O que cresceu foi a possibilidade de falar sobre os sintomas, e não a quantidade de pessoas com eles. Pela primeira vez, muita gente tem acesso a informações que antes ficavam restritas a livros técnicos ou consultórios. Essa visibilidade é positiva, porque faz pessoas que sempre se sentiram “fora da curva” entenderem que aquilo pode ter nome, explicação e tratamento.
 
 Ao mesmo tempo, de fato, é preciso cuidado. Diagnosticar exige avaliar história de vida, contexto e impacto funcional, algo que só pode ser feito por um profissional qualificado.
 
@@ -49,7 +49,7 @@ Além disso, nem todo diagnóstico feito rapidamente está correto, tanto o auto
 
 Essa é uma das ideias mais equivocadas e, ao mesmo tempo, mais comuns quando se fala em TDAH ou TEA. Ela parte de um pressuposto enganoso: o de que essas condições seriam resultado de preguiça, falta de disciplina ou mau caráter, quando, na verdade, estamos falando de diferenças reais no funcionamento do cérebro.
 
-O que, de fora, parece resistência ou descaso, por dentro muitas vezes é um esforço imenso para dar conta do básico. Rotina e estratégia funcionam muito melhor quando partem de um lugar de compreensão. E é aí que entra a avaliação profissional: o diagnóstico serve de mapa. Ele ajuda a diferenciar o que está acontecendo e permite que as estratégias sejam ajustadas para a realidade daquela pessoa, em vez de seguir receitas genéricas que só geram mais frustração.
+O que, de fora, parece resistência ou descaso, por dentro muitas vezes é um esforço imenso para dar conta do básico. Rotina e estratégia funcionam muito melhor quando partem de um lugar de compreensão. E é aí que entra a avaliação profissional: o diagnóstico serve para mapear, e não para rotular. Ele ajuda a diferenciar o que está acontecendo e permite que as estratégias sejam ajustadas para a realidade daquela pessoa, em vez de seguir receitas genéricas que só geram mais frustração.
 
 **Criar rotina ajuda. Mas achar que ela, sozinha, dá conta de tudo é transformar uma dificuldade neurobiológica em um julgamento moral.**
 
@@ -82,7 +82,7 @@ Algumas intervenções serão voltadas para autorregulação, foco e organizaç�
 
 ## Em resumo
 
-TDAH e TEA têm impacto profundo na vida de quem convive com essas condições e não podem ser reduzidos a rótulos superficiais. Se você se identifica com algum dos sinais ou tem dúvidas sobre o seu funcionamento, o caminho mais seguro é buscar uma avaliação qualificada. Um bom diagnóstico abre portas para estratégias que respeitam a sua história e o seu ritmo.
+TDAH e TEA têm impacto profundo na vida de quem convive com essas condições e não podem ser reduzidos a rótulos superficiais. Se você se identifica com algum dos sinais ou tem dúvidas sobre o seu funcionamento, o caminho mais seguro é buscar uma avaliação qualificada. Um bom diagnóstico não é um fim em si mesmo. Ele abre portas para estratégias personalizadas, que respeitam a sua história e o seu ritmo.
 
 Na **Clínica Interfaces**, trabalhamos com uma equipe preparada. Nossa proposta é entender a pessoa como um todo, não só os sintomas, e oferecer um acompanhamento baseado em ciência, acolhimento e individualidade.
 

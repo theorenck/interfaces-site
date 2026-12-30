@@ -21,11 +21,11 @@ Esse padrão aparece na organização, nos prazos, no foco e, muitas vezes, no r
 
 Depois o ciclo recomeça. Mesmo quando você faz diferente, fica a sensação de ter escolhido errado.
 
-Quem vive isso costuma ouvir que falta disciplina, pulso firme ou calma. Muitas vezes, o que existe ali são questões emocionais profundas.
+Tudo isso pode ser reflexo de questões emocionais profundas, e não de falta de disciplina, pulso firme ou calma.
 
 Na psicoterapia, dá para entender de onde vem esse padrão, encontrar outras formas de lidar com ele e construir uma relação mais saudável com o trabalho e com você, no seu tempo.
 
-Nem sempre é fácil perceber que estamos puxando o nosso próprio tapete. Quando a saúde mental já pesa no trabalho, vale procurar ajuda.
+Nem sempre é fácil perceber que estamos puxando o nosso próprio tapete. Quando a saúde mental já pesa no trabalho, o cuidado precisa virar prioridade.
 
 A Interfaces oferece psicoterapia para adultos e jovens adultos, presencialmente em Porto Alegre ou online para todo o Brasil.
 
