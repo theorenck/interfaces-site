@@ -5,7 +5,7 @@ import P from './personagens.mjs';
 const aqui = (f) => readFileSync(new URL(f, import.meta.url), 'utf8'), S = process.argv[2], med = JSON.parse(readFileSync(process.argv[3], 'utf8'));
 const site = aqui('../../src/cenas/avaliacao-neuropsicologica.html');
 let gente = site.slice(site.indexOf('const PAL = {'), site.indexOf('const CINCO = {')) + site.slice(site.indexOf('const CINCO = {'), site.indexOf('\n', site.indexOf('const CINCO = {'))) + "\nconst LUANA = { ...QUATRO, corte: 'solto' };";
-gente = gente.replace("rabo: 'ana' }", "rabo: 'ana', ju: 'ju' }");
+gente = gente.replace("rabo: 'ana' }", "rabo: 'ana', ju: 'ju' }").replace('A25 27 0 0 1 8 -27', 'A25 27 0 0 1 13.3 -28.4');
 const luz = aqui('./luz.mjs').split('\n').filter((l) => !/^(import|export|const \{ pessoa)/.test(l)).join('\n');
 const blocos = {}; // nome do desenho -> o trecho do arquivo que o faz
 for (const f of ['cenas-mitos.mjs', 'cenas-capas.mjs', 'cenas-artigos.mjs', 'cenas-explica.mjs', 'cenas-inicio.mjs', 'conceitos.mjs']) {
