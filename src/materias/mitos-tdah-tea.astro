@@ -2,13 +2,13 @@
 // Matéria com direção de arte própria. As palavras são as de src/blog/mitos-tdah-tea.md, na mesma ordem.
 import { css } from './materia.css.mjs';
 import { versao } from '../lib/capas-blog.mjs';
-const { data, dia, minutos, assina, perfil } = Astro.props;
+const { data, dia, minutos } = Astro.props;
 const f = (n) => versao(`/blog/mitos/${n}.webp`);
 ---
 <style is:inline set:html={css}></style>
 <article class="mt">
 <header class="ab"><picture><source media="(max-width:860px)" srcset={f('noite-cel')} /><img src={f('noite')} alt="" width="1600" height="900" fetchpriority="high" /></picture>
-<div><p class="tm"><a href="/blog">Blog</a>, TDAH e autismo</p><h1>Mitos comuns sobre TDAH e&nbsp;TEA</h1><p class="po">Por {perfil ? <a href={perfil}>{assina}</a> : <b>{assina}</b>}<br /><time datetime={data}>{dia}</time>, {minutos} min de leitura</p></div></header>
+<div><p class="tm"><a href="/blog">Blog</a>, TDAH e autismo</p><h1>Mitos comuns sobre TDAH e&nbsp;TEA</h1><p class="po">Pela <a href="/equipe">equipe da Interfaces</a><br /><time datetime={data}>{dia}</time>, {minutos} min de leitura</p></div></header>
 
 <section class="per"><p>Você já se pegou assistindo a um vídeo no TikTok e pensando: <strong>“Será que eu tenho TDAH?”.</strong></p><p class="dir">Ou então viu um post sobre autismo “leve” e pensou: <strong>“Será que isso explica minhas dificuldades sociais?”</strong></p><p class="nao">Se sim, você não está sozinho.</p></section>
 
