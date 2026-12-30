@@ -74,6 +74,12 @@ const { pessoa, CABECA, SENT, EMPE, LUANA, EU, CINCO, gr, tra, pt, tr, ci, re, e
     + tela3(0, 1456, cena(tronco, {}, gr('translate(68 -252) rotate(8) scale(-.458 .374)', larga), { ...deOnde, aumenta: 3 }) + graoE)
     + tela3(1, 1456, cena(tronco, {}, gr('translate(22 -252) rotate(-10) scale(-.5 .44)', rocha), { ...deOnde, aumenta: 2.95, x: 1290 }) + graoE)
     + tela3(2, 1456, cena('', {}, '', luzBaixa, natural) + graoE), 0);
+  // A BASE: a sombra natural dela, da cadeira ao cabelo, só que com os braços para cima e a pedra. A luz é a mesma da 9
+  const alto = { q: pose.q, inc: 3 }, L9 = [304, 536, 260], K9 = 410 / 260, ondePedra = 'translate(3 -270) rotate(1) scale(-.385 .25)';
+  const levanta = gr(ondePedra, larga) + ci(19, -156, 11, '#243336') + sentada.replace(pessoa(pose), pessoa({ ...pose, bf: alcanca(10, alto, [66, -231], 62, 1), bt: alcanca(-8, alto, [-52, -234], 62, -1) }));
+  const facetas = `<g opacity=".3" filter="url(#b4)">${gr(`translate(${L9[0] + (640 - L9[0]) * K9} ${L9[1] + (1036 - L9[1]) * K9}) scale(${-2.75 * K9} ${2.75 * K9})`, gr(ondePedra, pt('M-204 -62L-92 -124L-40 -20L-150 26Z', '#C9724F') + pt('M-40 -20L70 -110L166 -28L40 30Z', '#C9724F')))}</g>`;
+  const erguida = projeta('erg', gr('scale(-2.75 2.75)', levanta), L9, { x: 640, y: 1036, parede: 964, longe: 150, op: .84, cor: '#6A2F35', borra: 4 }) + facetas;
+  svg('sombra-base', 1600, 1120, luzes, cena('', {}, '', luzBaixa, erguida), .5);
   // as cinco etapas, lado a lado
   svg('sombra-passos', 1728, 500, defsSombra(luzBaixa), [1, 2, 3, 4, 5].map((n) => `<svg x="${(n - 1) * 350.5}" y="0" width="326" height="500" viewBox="836 -60 730 1120">${re(0, -200, 2000, 1400, 0, '#F3B98C') + re(0, 964, 2000, 400, 0, '#C97F5E') + re(0, 954, 2000, 12, 0, '#FBE7DC') + sombra(curvada, partes, pedra, luzBaixa, n)}</svg>`).join(''), 0);
 }
