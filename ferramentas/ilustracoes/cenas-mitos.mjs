@@ -83,10 +83,10 @@ const { pessoa, CABECA, SENT, EMPE, LUANA, EU, CINCO, gr, tra, pt, tr, ci, re, e
 }
 /* as duas coisas na mesma pessoa, com o mesmo peso */
 {
-  const d = no(972, 252, 92, 34, 64);
+  const d = no(968, 250, 80, 32, 91, [890, 262, 86, -22]), linha = 'M-20 92C130 60 220 176 390 168C560 160 640 96 730 178C772 216 804 284 890 262' + d.slice(d.indexOf('Q'));
   svg('juntas', 1600, 900, sil('sp', '#241C40', 14) + rad('esc', 760, 160, 1250, [0, '#FFFFFF'], [.4, '#C6B5DA'], [1, '#3A3560']),
-    re(0, 0, 1600, 900, 0, '#8F78A8') + `<g filter="url(#sp)" opacity=".5" transform="translate(66 40)">${busto(LUANA, 1060, 470, 7.1, -1)}</g>` + busto(LUANA, 1060, 470, 7.1, -1) + mult(1600, 900, 'esc') + pontos(1172, 284, 94, 21, '#B5D3AE', [1193, 263]) + '<circle cx="1193" cy="263" r="26" fill="#A9DDA0" opacity=".7" filter="url(#b10)"/><circle cx="1193" cy="263" r="10.5" fill="#D6F2CB"/>' + fio(d, '#FF8A66', 5.5));
-  recorte('busto-tdah-e-tea', 1600, 900, busto(LUANA, 1060, 470, 7.1, -1) + pontos(1172, 284, 94, 21, '#B5D3AE', [1193, 263]) + '<circle cx="1193" cy="263" r="10.5" fill="#D6F2CB"/>' + fio(d, '#FF8A66', 5.5));
+    re(0, 0, 1600, 900, 0, '#8F78A8') + `<g filter="url(#sp)" opacity=".5" transform="translate(66 40)">${busto(LUANA, 1060, 470, 7.1, -1)}</g>` + busto(LUANA, 1060, 470, 7.1, -1) + mult(1600, 900, 'esc') + pontos(1172, 284, 94, 21, '#B5D3AE', [1193, 263]) + '<circle cx="1193" cy="263" r="26" fill="#A9DDA0" opacity=".7" filter="url(#b10)"/><circle cx="1193" cy="263" r="10.5" fill="#D6F2CB"/>' + fio(linha, '#FF8A66', 5.5));
+  recorte('busto-tdah-e-tea', 1600, 900, busto(LUANA, 1060, 470, 7.1, -1) + pontos(1172, 284, 94, 21, '#B5D3AE', [1193, 263]) + '<circle cx="1193" cy="263" r="10.5" fill="#D6F2CB"/>' + fio(d.replace(/^M[^Q]*Q\S+ (\S+) ([^Q]+)/, 'M$1 $2'), '#FF8A66', 5.5));
 }
 /* em resumo: parada diante da porta; do outro lado, uma poltrona vaga no fim da tarde. A luz sai do vão, do tamanho do vão */
 {
