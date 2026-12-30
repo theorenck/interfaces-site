@@ -183,10 +183,10 @@ const cena = (nome, QUEM, cab, dobra) => {
 };
 cena('s-burnout-marina', CINCO, 26, 38); cena('s-burnout-ju', JU, 26, 38);
 }
-/* o abajur: a luz da capa da procrastinação. O tapete sai por um lado da página, volta pelo outro e termina debaixo dos pés de quem puxa */
-{
+/* o abajur: a luz da capa da procrastinação. O tapete sai por um lado da página, volta pelo outro e termina debaixo dos pés de quem puxa. O grisalho do Artur entra mais claro e frio, porque a penumbra o deixa castanho */
+for (const [QUEM, SUF] of [[BENTO, ''], [{ ...BENTO, cabelo: TRES.cabelo, corte: TRES.corte }, '-artur']]) {
   const LX = 196, LY = 574, luz = [LX, LY - 20, 560], X = 1120, Y = 806, E = 3, RODAPE = 690, p = { q: -58, inc: 30 }, D = [-54, -78], M = [112, -92];
-  const pose = { cor: BENTO, ...EMPE, ...p, cab: -18, pt: [40, -60, 28, -8, 0], pf: [62, -64, 74, -6, 0], bf: alcanca(10, p, M, 39, 1), bt: alcanca(-8, p, [M[0] + 14, M[1] - 24], 45, 1) }, mao = [X - M[0] * E, Y + M[1] * E], f = (v) => v.toFixed(1);
+  const pose = { cor: QUEM, ...EMPE, ...p, cab: -18, pt: [40, -60, 28, -8, 0], pf: [62, -64, 74, -6, 0], bf: alcanca(10, p, M, 39, 1), bt: alcanca(-8, p, [M[0] + 14, M[1] - 24], 45, 1) }, mao = [X - M[0] * E, Y + M[1] * E], f = (v) => v.toFixed(1);
   const linha = (qs) => { const r = []; for (const [c, n] of qs) for (let i = r.length ? 1 : 0; i <= n; i++) { const t = i / n, u = 1 - t; r.push([0, 1].map((k) => u ** 3 * c[0][k] + 3 * u * u * t * c[1][k] + 3 * u * t * t * c[2][k] + t ** 3 * c[3][k])); } return r; };
   const A = linha([[[[-60, 822], [40, 824], [60, 790], [150, 790]], 24], [[[150, 790], [240, 790], [240, 830], [360, 828]], 30], [[[360, 828], [540, 824], [580, 640], [mao[0] + 6, mao[1] + 6]], 70], [[[mao[0] + 6, mao[1] + 6], [mao[0] + 44, mao[1] - 14], [mao[0] + 66, mao[1] + 20], [mao[0] + 62, mao[1] + 112]], 26]]);
   const B = linha([[[[860, 826], [980, 826], [1120, 826], [1210, 826]], 24], [[[1210, 826], [1290, 826], [1290, 742], [1370, 742]], 40], [[[1370, 742], [1450, 742], [1470, 822], [1680, 818]], 44]]);
@@ -199,8 +199,8 @@ cena('s-burnout-marina', CINCO, 26, 38); cena('s-burnout-ju', JU, 26, 38);
   const quem = `scale(${-E} ${E})`, vulto = gr(quem, pessoa(pose) + `<circle cx="61" cy="-79" r="13"/>`) + `<path d="${cheio(A.slice(54))}" transform="translate(${-X} ${-Y})"/>`;
   // a luminária de pé da sala de terapia (página de psicoterapia), na mesma proporção; o pé fica fora da imagem
   const Q = 2.55, cupula = `M${LX - 26.5 * Q} ${LY - 33 * Q}H${LX + 26.5 * Q}L${LX + 45.5 * Q} ${LY + 33 * Q}H${LX - 45.5 * Q}Z`, luminaria = re(LX - 3 * Q, LY + 30 * Q, 6 * Q, 400, 0, '#142026') + pt(cupula, 'url(#cu)');
-  const bento = gr(`translate(${X} ${Y}) ${quem}`, ilumina('il', pessoa(pose), luz, { x: X, y: Y, e: E, vira: -1, q: p.q, inc: p.inc, escuro: '#10181C', forca: .72, borda: 9 }));
-  svg('s-ciclo-emocional-abajur', W, H, sil('ct', '#0C171B', 9) + `<mask id="mf" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><path d="M${mao[0]} ${mao[1]}L900 536" fill="none" stroke="#fff" stroke-width="70" stroke-linecap="round"/></mask>` + rad('esc', LX, LY, 1650, [0, '#FFF3D8'], [.22, '#F2CDA2'], [.5, '#C4B09E'], [.74, '#77828A'], [1, '#2C3E48']) + rad('br', LX, LY, 560, [0, '#FFE9A8', .8], [.2, '#F7C848', .3], [.36, '#F7C848', .1], [1, '#F7C848', 0]) + rad('cu', LX, LY + 14, 165, [0, '#FFF3BE'], [.55, '#FBD86E'], [1, '#F2B93C']),
+  const bento = gr(`translate(${X} ${Y}) ${quem}`, ilumina('il', pessoa(pose).replace(/#8E938A/g, '#B3BCC1'), luz, { x: X, y: Y, e: E, vira: -1, q: p.q, inc: p.inc, escuro: '#10181C', forca: .72, borda: 9 }));
+  svg('s-ciclo-emocional-abajur' + SUF, W, H, sil('ct', '#0C171B', 9) + `<mask id="mf" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><path d="M${mao[0]} ${mao[1]}L900 536" fill="none" stroke="#fff" stroke-width="70" stroke-linecap="round"/></mask>` + rad('esc', LX, LY, 1650, [0, '#FFF3D8'], [.22, '#F2CDA2'], [.5, '#C4B09E'], [.74, '#77828A'], [1, '#2C3E48']) + rad('br', LX, LY, 560, [0, '#FFE9A8', .8], [.2, '#F7C848', .3], [.36, '#F7C848', .1], [1, '#F7C848', 0]) + rad('cu', LX, LY + 14, 165, [0, '#FFF3BE'], [.55, '#FBD86E'], [1, '#F2B93C']),
     sala(W, H, RODAPE, '#5B7A7C', '#45595D', '#7F9F8A') + projeta('so', vulto, luz, { x: X, y: Y, parede: RODAPE, longe: 180, op: .66, cor: '#0F1E23', borra: 6 })
     + `<g filter="url(#ct)" opacity=".5">${`<ellipse cx="190" cy="846" rx="400" ry="11"/>` + re(850, 832, 780, 20, 10, '#000')}</g>` + franja + pano(B)
     + `<g filter="url(#ct)" opacity=".5">${re(X - 250, Y - 8, 250, 14, 7, '#000')}</g>` + bento

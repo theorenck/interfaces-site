@@ -2,22 +2,22 @@
 // A capa de mitos-tdah-tea junta as cabeças de TDAH e TEA da matéria.
 import { Q, P, sil, rad, svg, recorte, ilumina, projeta, opcoes, mult, tela, vaso, sala, busto, fio } from './luz.mjs';
 import './quadro.mjs';
-const { pessoa, SENT, EMPE, EU, CTA, BENTO, LAURA, PAR, DOIS, gr, tra, pt, tr, ci, re } = P, W = Q.w || 960, H = Q.h || 600;
+const { pessoa, SENT, EMPE, EU, CTA, BENTO, LAURA, PAR, DOIS, TRES, gr, tra, pt, tr, ci, re } = P, W = Q.w || 960, H = Q.h || 600;
 const ANA = { pele: '#F0C8A8', pele2: '#D8A57F', cabelo: '#D9A441', corte: 'rabo', roupa: '#C1D3BC', manga: '#ABBEA8', calca: '#3E565A', calca2: '#344A4E', calcado: 'tenis', sapato: '#FC7E5B', sapato2: '#F2653F' };
 // sombra no chão, só dentro da faixa do chão: um contato embaixo dos pés e um rastro para o lado contrário da luz
 const chao = (x, y, r, lado, comp, cor = '#13242A') => `<ellipse cx="${x + lado * comp * .5}" cy="${y + 3}" rx="${r + comp * .5}" ry="13" fill="${cor}" opacity=".3" filter="url(#b10)"/><ellipse cx="${x}" cy="${y}" rx="${r}" ry="8" fill="${cor}" opacity=".42" filter="url(#b4)"/>`;
 
 /* o peso que vai junto para o trabalho */
-{
-  const X = 500, Y = 536, E = 1.62, pose = { cor: BENTO, ...EMPE, pt: [-24, -56, -42, -10, 18], pf: [24, -60, 30, -6], q: -108, inc: 24, cab: -8, bf: [4, 38, 22, 72], bt: [-2, 38, -6, 74] };
+for (const [QUEM, SUF] of [[BENTO, ''], [{ ...BENTO, cabelo: TRES.cabelo, corte: TRES.corte }, '-artur']]) {
+  const X = 500, Y = 536, E = 1.62, pose = { cor: QUEM, ...EMPE, pt: [-24, -56, -42, -10, 18], pf: [24, -60, 30, -6], q: -108, inc: 24, cab: -8, bf: [4, 38, 22, 72], bt: [-2, 38, -6, 74] };
   const luz = [900, 110, 320];
   const pedra = tra(384, 206, 1), rocha = pt('M-176 62L-196 -34L-120 -118L22 -136L138 -78L168 14L96 104L-60 122Z', '#243336') + pt('M-120 -118L22 -136L-14 -52L-104 -30Z', '#4A6166') + pt('M22 -136L138 -78L60 -26L-14 -52Z', '#3A5055') + pt('M-196 -34L-120 -118L-104 -30L-150 50Z', '#354A4F');
-  svg('ciclo-emocional', W, H, sil('sp', '#2C4540', 5) + rad('esc', 900, 120, 1000, [0, '#FFFBEA'], [.35, '#E6DDBE'], [.7, '#9DB3A6'], [1, '#557A78']) + rad('br', 900, 110, 380, [0, '#FFF1C0', .8], [1, '#F7C848', 0]),
+  svg('ciclo-emocional' + SUF, W, H, sil('sp', '#2C4540', 5) + rad('esc', 900, 120, 1000, [0, '#FFFBEA'], [.35, '#E6DDBE'], [.7, '#9DB3A6'], [1, '#557A78']) + rad('br', 900, 110, 380, [0, '#FFF1C0', .8], [1, '#F7C848', 0]),
     sala(W, H, 500, '#C1D3BC', '#9DB79A', '#E3ECDF')
     + projeta('so', gr(`scale(${E})`, pessoa(pose)) + gr(`translate(${384 - X} ${206 - Y})`, rocha), luz, { x: X, y: Y, parede: 500, longe: 75, op: .5, cor: '#1F3A3A' }) + chao(X - 4, Y, 70, -1, 30)
-    + gr(`translate(${X} ${Y}) scale(${E})`, ilumina('il', pessoa(pose), luz, { x: X, y: Y, e: E, q: pose.q, inc: pose.inc, escuro: '#23324A' }) + gr('translate(31 -76)', (re(-26, -8, 52, 36, 6, '#8A5A3C') + re(-26, 4, 52, 4, 0, '#6B4C33') + tr('M-10 -8V-15H10V-8', '#6B4C33', 4) + re(-5, 1, 10, 10, 2, '#F7C848'))))
+    + gr(`translate(${X} ${Y}) scale(${E})`, ilumina('il', pessoa(pose).replace(/#8E938A/g, '#8A979E'), luz, { x: X, y: Y, e: E, q: pose.q, inc: pose.inc, escuro: '#23324A' }) + gr('translate(31 -76)', (re(-26, -8, 52, 36, 6, '#8A5A3C') + re(-26, 4, 52, 4, 0, '#6B4C33') + tr('M-10 -8V-15H10V-8', '#6B4C33', 4) + re(-5, 1, 10, 10, 2, '#F7C848'))))
     + gr(pedra, rocha) + mult(W, H, 'esc') + tela(W, H, 'br'));
-  recorte('homem-com-pedra-e-pasta', W, H, gr(`translate(${X} ${Y}) scale(${E})`, (pessoa(pose)) + gr('translate(31 -76)', (re(-26, -8, 52, 36, 6, '#8A5A3C') + re(-26, 4, 52, 4, 0, '#6B4C33') + tr('M-10 -8V-15H10V-8', '#6B4C33', 4) + re(-5, 1, 10, 10, 2, '#F7C848')))) + gr(pedra, rocha));
+  recorte('homem-com-pedra-e-pasta' + SUF, W, H, gr(`translate(${X} ${Y}) scale(${E})`, (pessoa(pose)) + gr('translate(31 -76)', (re(-26, -8, 52, 36, 6, '#8A5A3C') + re(-26, 4, 52, 4, 0, '#6B4C33') + tr('M-10 -8V-15H10V-8', '#6B4C33', 4) + re(-5, 1, 10, 10, 2, '#F7C848')))) + gr(pedra, rocha));
 }
 /* cem abas abertas */
 {
