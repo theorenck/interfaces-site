@@ -2,7 +2,7 @@
 import { P, sil, contra, rad, svg, projeta, ilumina, alcanca, mult, tela, sala } from './luz.mjs';
 const { pessoa, SENT, EMPE, EU, PAR, gr, tra, pt, tr, ci, re } = P, W = 1600, H = 900;
 
-/* a história fora de ordem: quadros tortos, um lugar vago na parede e o quadro que ainda está em branco na mão dela */
+/* parede da versão chapada e luz de teto em 2, iguais às da cena da Clara na página inicial. A história fora de ordem: quadros tortos, um lugar vago na parede e o quadro que ainda está em branco na mão dela */
 {
   const LX = 640, LY = 330, luz = [LX, LY + 20, 420], X = 850, Y = 812, E = 2.45, RODAPE = 700, p = { q: -110, inc: 5 }, M = [82, -204];
   const pose = { cor: PAR, ...EMPE, ...p, cab: -12, pt: [-14, -56, -24, -8, 14], pf: [12, -58, 14, -6], bf: alcanca(10, p, M, 39, 1), bt: alcanca(-8, p, [M[0] + 5, M[1] - 32], 49, 1) };
@@ -14,16 +14,16 @@ const { pessoa, SENT, EMPE, EU, PAR, gr, tra, pt, tr, ci, re } = P, W = 1600, H 
     + moldura(1462, 372, -8, 1.5, 104, 88, '#243336', '#FBE7DC', ci(-14, -7, 11, '#9A6545') + ci(14, -9, 11, '#B98A5E') + pt('M-35 35V28Q-35 9 -14 9T7 28V35Z', '#FC7E5B') + pt('M-5 35V26Q-5 7 15 7T35 26V35Z', '#3E565A'))
     + moldura(1262, 474, 6, 1.5, 84, 100, '#FC7E5B', '#E6EFE2', re(-20, -4, 40, 38, 2, '#F7F6EC') + pt('M-29 0L0 -28L29 0Z', '#F2653F') + re(-7, 12, 14, 22, 2, '#B98A5E'));
   // o lugar vago: o papel de parede guardou a marca de um quadro que ainda não chegou
-  const vago = re(1186, 132, 172, 214, 5, '#C9DCC6', ' opacity=".6"') + ci(1272, 122, 6, '#243336');
+  const vago = re(1186, 132, 172, 214, 5, '#A9C2AD') + ci(1272, 122, 6, '#243336');
   const Q = 2.1, cupula = `M${LX - 26.5 * Q} ${LY - 33 * Q}H${LX + 26.5 * Q}L${LX + 45.5 * Q} ${LY + 33 * Q}H${LX - 45.5 * Q}Z`;
   const RENTE = '<filter id="rente" x="-15%" y="-15%" width="130%" height="130%"><feGaussianBlur stdDeviation="1.3"/></filter>';
-  svg('i-historia', W, H, RENTE + sil('ct', '#0C171B', 9) + rad('esc', LX, LY, 1300, [0, '#FFF3D8'], [.08, '#EBC79C'], [.22, '#CDB094'], [.5, '#B9A99A'], [.76, '#6C7982'], [1, '#2C3E48']) + rad('br', LX, LY, 460, [0, '#FFE9A8', .8], [.2, '#F7C848', .32], [.4, '#F7C848', .04], [1, '#F7C848', 0]) + rad('cu', LX, LY + 12, 140, [0, '#FFF3BE'], [.55, '#FBD86E'], [1, '#F2B93C']),
-    sala(W, H, RODAPE, '#6A8C82', '#4C6660', '#8FAE9B') + vago + quadros
+  svg('i-historia', W, H, RENTE + sil('ct', '#0C171B', 9) + rad('esc', LX, LY, 1300, [0, '#FFF3D8'], [.16, '#F4CFA4'], [.4, '#B7A294'], [.7, '#64727A'], [1, '#26363F']) + rad('te', 800, -260, 1700, [0, '#FFF1D6', .62], [.45, '#F3DDBE', .46], [.8, '#C9BFB4', .3], [1, '#8E9698', .16]) + rad('br', LX, LY, 460, [0, '#FFE9A8', .8], [.2, '#F7C848', .32], [.4, '#F7C848', .04], [1, '#F7C848', 0]) + rad('cu', LX, LY + 12, 140, [0, '#FFF3BE'], [.55, '#FBD86E'], [1, '#F2B93C']),
+    sala(W, H, RODAPE, '#D1DECC', '#66837A', '#E6EFE2') + vago + quadros
     + projeta('so', gr(`scale(${E})`, pessoa(pose) + branco), luz, { x: X, y: Y, parede: RODAPE, longe: 150, op: .62, cor: '#0F1E23', borra: 6 })
     + `<g filter="url(#ct)" opacity=".55">${re(X - 60, Y - 6, 190, 13, 7, '#000') + re(LX - 70, 786, 170, 12, 6, '#000')}</g>`
     + re(LX - 6, LY + 30 * Q, 12, 786 - LY - 30 * Q, 4, '#142026') + re(LX - 62, 780, 124, 15, 7, '#142026')
-    + gr(`translate(${X} ${Y}) scale(${E})`, gr('', ilumina('il', pessoa(pose), luz, { x: X, y: Y, e: E, q: p.q, inc: p.inc, escuro: '#10181C', forca: .72, borda: 8 })) + branco)
-    + mult(W, H, 'esc') + tela(W, H, 'br') + `<path d="${cupula}" fill="#F7C848" opacity=".6" filter="url(#b40)"/>` + pt(cupula, 'url(#cu)'), .55);
+    + gr(`translate(${X} ${Y}) scale(${E})`, gr('', ilumina('il', pessoa(pose), luz, { x: X, y: Y, e: E, q: p.q, inc: p.inc, escuro: '#10181C', forca: .44, borda: 8 })) + branco)
+    + `<g style="mix-blend-mode:multiply"><rect width="${W}" height="${H}" fill="url(#esc)"/>${tela(W, H, 'te').repeat(2)}</g>` + tela(W, H, 'br') + `<path d="${cupula}" fill="#F7C848" opacity=".6" filter="url(#b40)"/>` + pt(cupula, 'url(#cu)'), .55);
 }
 /* as abas abertas viram onda e quebram em cima de quem só precisava responder um e-mail */
 {
@@ -35,16 +35,16 @@ const { pessoa, SENT, EMPE, EU, PAR, gr, tra, pt, tr, ci, re } = P, W = 1600, H 
   const onda = [[806, 462, -14, .5, '#F7C848'], [742, 392, 10, .62, '#5B8CA8'], [716, 286, -8, .74, '#F2653F'], [768, 176, 14, .86, '#7F9F8A'], [892, 96, -6, .98, '#F7C848'], [1066, 66, 8, 1.08, '#76608F'], [1258, 92, 14, 1.18, '#F2653F'], [1428, 178, 30, 1.26, '#5B8CA8'], [1534, 356, 66, 1.3, '#F7C848']];
   const voa = onda.map((o) => jan(...o)).join(''), papel = nota(846, 300, 16, .8, '#F7C848', '#8A5A3C') + relogio + nota(1150, 206, 10, 1, '#FC7E5B', '#BC3F3B') + nota(1376, 330, 38, 1.08, '#FBE7DC', '#C98A72');
   const cadeira = re(X - 78, 646, 170, 20, 9, '#4A3A5C') + re(X + 74, 470, 24, 200, 11, '#5E4C76') + re(X + 6, 664, 12, 130, 4, '#243336') + re(X - 52, 786, 128, 14, 7, '#243336');
-  svg('i-abas', W, H, sil('ct', '#0A1220', 9) + sil('sv', '#0B1424', 9) + rad('esc', TX, TY, 1150, [0, '#FFF7E6'], [.24, '#E8CDB0'], [.5, '#9C97A0'], [.76, '#565F78'], [1, '#232C44']) + rad('br', TX - 82, TY + 4, 440, [0, '#FFF1CC', .85], [.25, '#FFD98F', .34], [.55, '#F7C848', .08], [1, '#F7C848', 0]),
-    sala(W, H, RODAPE, '#56788C', '#3E5468', '#7F9FB0')
+  svg('i-abas', W, H, sil('ct', '#1A0F0E', 9) + sil('sv', '#2A1712', 9) + rad('esc', TX, TY, 1150, [0, '#FFF8E8'], [.3, '#F3D6A6'], [.52, '#B98E72'], [.78, '#6B5058'], [1, '#33293A']) + rad('br', TX - 82, TY + 4, 440, [0, '#FFF1CC', .85], [.25, '#FFD98F', .34], [.55, '#F7C848', .08], [1, '#F7C848', 0]),
+    sala(W, H, RODAPE, '#E3BC68', '#B98A5E', '#EBCF86')
     + `<g filter="url(#sv)" opacity=".5" transform="translate(${-TX * .1 + 18} ${-TY * .1 - 4}) scale(1.1)">${voa}</g>` /* relógio e bilhete atrás da tela não recebem luz: escurecidos depois da luz */
-    + projeta('so', gr(`translate(${-X} ${-Y})`, cadeira) + gr(vira, pessoa(pose)), luz, { x: X, y: Y, parede: RODAPE, longe: 110, op: .62, cor: '#0B1424', borra: 6 })
+    + projeta('so', gr(`translate(${-X} ${-Y})`, cadeira) + gr(vira, pessoa(pose)), luz, { x: X, y: Y, parede: RODAPE, longe: 110, op: .62, cor: '#2A1712', borra: 6 })
     + `<g filter="url(#ct)" opacity=".5">${re(X - 90, 800, 250, 14, 7, '#000') + re(700, 800, 360, 12, 6, '#000')}</g>`
     + cadeira + re(1000, MESA + 12, 14, 158, 4, '#5A3F2B')
-    + gr(`translate(${X} ${Y}) ${vira}`, ilumina('il', pessoa(pose), luz, { x: X, y: Y, e: E, vira: -1, q: p.q, inc: p.inc, escuro: '#0E1626', forca: .74, borda: 8 }))
+    + gr(`translate(${X} ${Y}) ${vira}`, ilumina('il', pessoa(pose), luz, { x: X, y: Y, e: E, vira: -1, q: p.q, inc: p.inc, escuro: '#141E26', forca: .74, borda: 8 }))
     + re(720, MESA + 12, 16, 166, 4, '#6B4C33') + re(690, MESA, 396, 18, 8, '#B98A5E') + voa + papel
     + mult(W, H, 'esc') + tela(W, H, 'br')
-    + ci(1004, 224, 47, '#1B2233', ' opacity=".5"') + gr('translate(846 300) rotate(16) scale(.8)', re(-36, -34, 72, 68, 4, '#1B2233', ' opacity=".45"')) + pt(`M${TX - 74} ${MESA - 4}L${TX - 104} ${MESA - 124}H${TX - 92}L${TX - 60} ${MESA - 4}Z`, '#FFF7DC') + pt(`M${TX - 80} ${MESA - 2}L${TX - 112} ${MESA - 126}H${TX - 104}L${TX - 72} ${MESA - 2}Z`, '#1B2A30') + re(TX - 78, MESA - 9, 132, 10, 4, '#33474F'), .55);
+    + ci(1004, 224, 47, '#4E2A16', ' opacity=".58"') + gr('translate(846 300) rotate(16) scale(.8)', re(-36, -34, 72, 68, 4, '#7C4708', ' opacity=".52"')) + pt(`M${TX - 74} ${MESA - 4}L${TX - 104} ${MESA - 124}H${TX - 92}L${TX - 60} ${MESA - 4}Z`, '#FFF7DC') + pt(`M${TX - 80} ${MESA - 2}L${TX - 112} ${MESA - 126}H${TX - 104}L${TX - 72} ${MESA - 2}Z`, '#1B2A30') + re(TX - 78, MESA - 9, 132, 10, 4, '#33474F'), .55);
 }
 /* leitura fiel, com os movimentos da página inicial marcados em data-m (quem move é move-luz.js): os desenhos da página inicial peça por peça, no mesmo lugar, tamanho e enquadramento. Só a luz muda */
 {
