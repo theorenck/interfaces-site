@@ -210,19 +210,19 @@ for (const [QUEM, SUF] of [[BENTO, ''], [{ ...BENTO, cabelo: TRES.cabelo, corte:
     + mult(W, H, 'esc') + tela(W, H, 'br') + `<path d="${cupula}" fill="#F7C848" opacity=".6" filter="url(#b40)"/>` + luminaria, .55);
 }
 /* fim do abajur */
-/* autismo, releitura: ela corta a etiqueta que sai da gola. A luminária fica na frente dela; a sombra das duas cai na parede de trás */
+/* autismo, releitura: ela corta a etiqueta que sai da gola. O braço sobe, o cotovelo fica no alto e a mão chega na nuca. A luminária fica na frente dela; a sombra das duas cai na parede de trás */
 {
-  const E = 4.3, X = 1040, Y = 1300, luz = [1452, 250, 420], p = { q: EMPE.q, inc: 0 }, N = 160, LG = 58, f = (v) => v.toFixed(1), CORTE = [838, 402];
+  const E = 4.3, X = 1040, Y = 1300, luz = [1452, 250, 420], p = { q: EMPE.q, inc: 0 }, N = 160, LG = 58, f = (v) => v.toFixed(1), CORTE = [806, 508];
   const curva = (cam) => { const r = []; for (const [a, b, c, d] of cam) for (let i = r.length ? 1 : 0; i <= N; i++) { const t = i / N, u = 1 - t; r.push([0, 1].map((k) => u ** 3 * a[k] + 3 * u * u * t * b[k] + 3 * u * t * t * c[k] + t ** 3 * d[k])); } return r; };
   const nor = (L, i) => { const a = L[Math.max(0, i - 1)], b = L[Math.min(L.length - 1, i + 1)], h = Math.hypot(b[0] - a[0], b[1] - a[1]); return [-(b[1] - a[1]) / h, (b[0] - a[0]) / h]; };
   const lado = (L, k) => L.map((q, i) => { const m = nor(L, i); return f(q[0] + m[0] * k) + ' ' + f(q[1] + m[1] * k); }), faixa = (L, a = -LG, b = LG) => 'M' + lado(L, a).join('L') + 'L' + lado(L, b).reverse().join('L') + 'Z';
-  const toco = curva([[[1050, 452], [990, 440], [930, 412], [868, 404]]]), solta = curva([[[806, 424], [700, 452], [660, 240], [520, 236]], [[520, 236], [350, 232], [430, 640], [250, 650]], [[250, 650], [90, 658], [90, 330], [-120, 300]]]);
+  const toco = curva([[[1050, 446], [985, 436], [920, 446], [846, 484]]]), solta = curva([[[782, 506], [640, 590], [670, 240], [520, 236]], [[520, 236], [350, 232], [430, 640], [250, 650]], [[250, 650], [90, 658], [90, 330], [-120, 300]]]);
   // os símbolos de lavagem, com o traço da mesma grossura em todos
   const T = '#8A5A5E', ic = [tr('M-28 -14L-20 20H20L28 -14', T, 7) + tr('M-26 -4Q-17 -12 -9 -4T9 -4T26 -4', T, 7), tr('M0 -24L27 20H-27Z', T, 7), tr('M-23 -23H23V23H-23Z', T, 7) + `<circle r="12" fill="none" stroke="${T}" stroke-width="7"/>`, tr('M-34 -24H34M-34 0H22M-34 24H30', T, 7), `<circle r="21" fill="none" stroke="${T}" stroke-width="7"/>` + tr('M-26 26L26 -26M-26 -26L26 26', T, 7), tr('M-28 20H28L20 -14H-6M-28 20Q-24 -2 0 -2H22', T, 7)];
   const marcas = [40, 92, 142, 196, 250, 304, 358, 412].map((i, j) => { const m = nor(solta, i); return gr(`translate(${solta[i].map(f)}) rotate(${f(Math.atan2(-m[0], m[1]) * 180 / Math.PI + 180)})`, ic[j % 6]); }).join('');
   const borda = (L) => [LG - 11, 11 - LG].map((k) => `<path d="M${lado(L, k).join('L')}" fill="none" stroke="#F2653F" stroke-width="5" stroke-dasharray="17 13"/>`).join('');
   const fita = pt(faixa(toco), '#FFF6E6') + borda(toco) + pt(faixa(solta), '#FFF6E6') + borda(solta) + marcas;
-  const mao = [-52, -154], pose = { cor: CTA, ...EMPE, fone: '#76608F', cab: 3, bf: alcanca(10, p, mao, 39, -1), bt: [6, 38, 20, 74] }, M = [X + mao[0] * E, Y + mao[1] * E];
+  const mao = [-39, -227], pose = { cor: CTA, ...EMPE, fone: '#76608F', cab: 14, bf: alcanca(10, p, mao, 39, 1), bt: [6, 38, 20, 74] }, M = [X + mao[0] * E, Y + mao[1] * E];
   // a tesoura: as duas lâminas passam por cima e por baixo da etiqueta, bem no corte
   const G = Math.atan2(CORTE[1] - M[1], CORTE[0] - M[0]) * 180 / Math.PI, argola = (y, r) => `<ellipse cx="-8" cy="${y}" rx="37" ry="25" fill="none" stroke="#F7C848" stroke-width="16" transform="rotate(${r} -8 ${y})"/>`;
   const lamina = (r, c) => gr(`translate(96 0) rotate(${r})`, pt('M-34 -10L176 -9A9 9 0 0 1 178 8L-34 10Z', c)), tesoura = gr(`translate(${M.map(f)}) rotate(${f(G)})`, lamina(-15, '#8FA9AA') + lamina(15, '#DDE7E4') + tr('M24 -22L96 0L24 22', '#F7C848', 16) + argola(-28, 24) + argola(28, -24) + ci(96, 0, 9, '#243336'));
