@@ -63,20 +63,20 @@ cenas.psicoterapia = (inteiro, nome) => {
 
 /* Psiquiatria: ele chega, ela acena e o convida a entrar. O enquadramento é o da Avaliação */
 cenas.psiquiatria = (s, nome) => {
-  const R = 900, Y = 986, E = 2.36, PX = 790, PL = 256, PT = 300, luz = DE_CIMA;
+  const R = 900, Y = 986, E = 2.36, PX = 790, PL = 292, PT = 130, luz = DE_CIMA;
   const v = sua((s + .35) / .95), f = v * 12.566, a = 1 - sua((v - .84) / .16), oi = sua((s - .05) / .2) * (1 - sua((s - .72) / .2)), on = Math.sin(s * 34), ap = sua((s - .72) / .22);
   const S1 = Math.sin(f) * a, C1 = Math.max(0, Math.cos(f)) * a, C2 = Math.max(0, -Math.cos(f)) * a;
   const ele = { cor: { ...DOIS, roupa: '#7F9F8A', manga: '#6C8B77', calca: '#D9C49A', calca2: '#C6AF82' }, q: -112, cab: 4 * Math.sin(s * 9) * ap, pf: [12 + S1 * 14, -58, 14 + S1 * 28, -6 - C1 * 9], pt: [-10 - S1 * 14, -58, -14 - S1 * 28, -6 - C2 * 9], bf: [6 - S1 * 12, 38, 14 - S1 * 24, 73], bt: [-8 + S1 * 12, 38, -3 + S1 * 24, 73] };
   const ela = { cor: { ...LAURA, roupa: '#FFFFFF', manga: '#ECEADC' }, q: -112, inc: 3 * oi, cab: -3 + 2 * on * oi, pf: [12, -58, 14, -6], pt: [-10, -58, -14, -6], bf: mix(mix([6, 38, 14, 75], [34, 4, 52 + 8 * on, -34], oi), [26, 26, 52, 6], ap), bt: SOLTO };
   const o1 = { x: mix(70, 344, v), y: Y, e: E }, o2 = { x: 684, y: Y, e: E, vira: -1 }, G = { forca: .36, borda: 9, escuro: '#3A2430' };
-  const porta = re(PX - 22, PT - 22, PL + 44, R - PT + 22, 6, '#F7F6EC') + re(PX, PT, PL, R - PT, 0, '#B98A5E') + gr(`translate(${PX + PL / 2} 470) scale(2.2)`, pt(FOLHA, '#F7F6EC')) + ci(PX + PL - 28, 640, 10, '#F7F6EC');
-  // decoração: dois quadros na parede e um vaso
-  const moldura = (x, y, w, h, m, papel, d) => rente(gr(`translate(${x} ${y})`, re(-w / 2, -h / 2, w, h, 8, m) + `<svg x="${-w / 2 + 13}" y="${-h / 2 + 13}" width="${w - 26}" height="${h - 26}" viewBox="${-w / 2 + 13} ${-h / 2 + 13} ${w - 26} ${h - 26}">${re(-w / 2, -h / 2, w, h, 0, papel) + d}</svg>`), 0, 8, .24);
-  const quadros = moldura(430, 176, 216, 156, '#8A5A3C', '#F7F6EC', ci(44, -18, 25, PAL.AM) + pt('M-120 30Q-70 -34 -18 14T120 6V90H-120Z', '#F2B79F') + pt('M-120 56Q-40 16 24 44T120 34V90H-120Z', '#7E3145')) + moldura(618, 176, 116, 156, '#8A5A3C', '#E6EFE2', gr('translate(0 62) scale(.92)', tr('M0 0V-70', PAL.SA, 5) + pt('M0 -30C-34 -38 -38 -66 -28 -82C-10 -72 -2 -54 0 -30Z', PAL.SA) + pt('M0 -46C30 -52 36 -80 26 -98C8 -88 -2 -70 0 -46Z', '#6C8B77')));
+  // porta de verdade: 80 x 210 cm para gente de 1,75 m
+  const porta = re(PX - 22, PT - 22, PL + 44, R - PT + 22, 6, '#F7F6EC') + re(PX, PT, PL, R - PT, 0, '#B98A5E') + gr(`translate(${PX + PL / 2} 372) scale(2.4)`, pt(FOLHA, '#F7F6EC')) + ci(PX + PL - 30, 540, 11, '#F7F6EC');
+  // o vaso é o da Avaliação, com um cacto pequeno
+  const cacto = gr(tra(126, Y + 4, 3), tr('M0 -62H-15Q-20 -62 -20 -67V-76', '#6C8B77', 10) + tr('M0 -54H14Q19 -54 19 -59V-70', '#6C8B77', 10) + re(-12, -100, 24, 66, 12, PAL.SA) + [-5, 0, 5].map((x) => tr(`M${x} ${x ? -88 : -92}V-46`, '#ABBEA8', 1.6)).join('') + ci(-4, -101, 4, PAL.CO) + ci(4, -101, 4, PAL.CO) + ci(0, -104.5, 4.4, PAL.CF) + pt('M-20 -42H20L15 0H-15Z', '#D8A57F'));
   svg(nome, F, F, RS + CT + suave('#A08C92'),
-    sala(R, '#FBE7DC', '#DC9A82', '#F7F6EC') + `<g filter="url(#rs)" opacity=".16" transform="translate(0 6)">${re(PX - 22, PT - 22, PL + 44, R - PT + 18, 6, '#000')}</g>` + porta + quadros
+    sala(R, '#FBE7DC', '#DC9A82', '#F7F6EC') + `<g filter="url(#rs)" opacity=".16" transform="translate(0 6)">${re(PX - 22, PT - 22, PL + 44, R - PT + 18, 6, '#000')}</g>` + porta
     + sombra('s1', ele, luz, { ...o1, parede: R, ...LEVE, cor: '#4A2630' }) + sombra('s2', ela, luz, { ...o2, parede: R, ...LEVE, cor: '#4A2630' })
-    + chaoS([126, Y + 2, 150], [o1.x + 6, Y + 4, 180], [674, Y + 4, 160]) + acende('va', vaso(126, Y + 4, 3, PAL.CO), [126, 780], luz, 14, .24, '#3A2430') + gente('g1', ele, luz, { ...o1, ...G }) + gente('g2', ela, luz, { ...o2, ...G })
+    + chaoS([126, Y + 2, 150], [o1.x + 6, Y + 4, 180], [674, Y + 4, 160]) + acende('va', cacto, [126, 840], luz, 14, .13, '#3A2430') + gente('g1', ele, luz, { ...o1, ...G }) + gente('g2', ela, luz, { ...o2, ...G })
     + mult(F, F, 'esc') + tela(F, F, 'br'), .5);
 };
 
