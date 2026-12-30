@@ -134,3 +134,32 @@ cena('s-ciclo-emocional', BENTO); cena('s-ciclo-emocional-gui', EU);
     + `<g filter="url(#sp)" opacity=".4" transform="translate(8 16)">${faixa('#000')}</g>` + faixa(CO[0]) + faixa(CO[1], 'stroke-dasharray="44 132"') + faixa(CO[2], 'stroke-dasharray="44 132" stroke-dashoffset="-88"') + `<g opacity=".32">${pontosT}</g>`
     + mult(W, H, 'esc') + tela(W, H, 'br') + nos.map((d, i) => linha(d, CO[i])).join('') + agulha([62, -72], [-46, 34]) + agulha([-62, -66], [46, 34]) + ci(mx, my, 10 * E, '#DFC1A0'));
 }
+
+/* TDAH, variação: manta lisa, duas mãos, cada uma com a sua agulha */
+{
+  const X = 1168, Y = 804, E = 2.75, p = { q: SENT.q, inc: 0 }, luz = [560, 270, 520], CO = ['#FF8A66', '#F7C848', '#FBE7DC'];
+  // tudo em medida de cena; loc leva um ponto para dentro do corpo, porque a agulha é desenhada junto com o braço que a segura
+  const FRENTE = [1086, 494], TRAS = [992, 452], loc = ([x, y]) => [(X - x) / E, (y - Y) / E - p.q], noChao = ([x, y]) => [(X - x) / E, (y - Y) / E];
+  const pose = { cor: PAR, ...SENT, ...p, pf: [50, -58, 50, -6], pt: [40, -58, 36, -6], cab: 16, bf: alcanca(10, p, noChao(FRENTE), 39, 1), bt: alcanca(-8, p, noChao(TRAS), 39, 1) };
+  const agulha = (a, b) => { const [x, y] = loc(a), [u, v] = loc(b); return tr(`M${x.toFixed(1)} ${y.toFixed(1)}L${u.toFixed(1)} ${v.toFixed(1)}`, '#FFF1D2', 3.8) + ci(x, y, 4.8, '#F2653F'); };
+  const A1 = [[1180, 464], [910, 556]], A2 = [[944, 366], [1036, 536]], naA1 = (x) => A1[0][1] + (A1[0][0] - x) * (A1[1][1] - A1[0][1]) / (A1[0][0] - A1[1][0]);
+  const BRACO = /<circle cx="[-\d.]+" cy="[-\d.]+" r="10" fill="#\w+"><\/circle><path d="[^"]+" fill="none" stroke="#\w+" stroke-width="21"/g;
+  const inteira = pessoa(pose), onde = [...inteira.matchAll(BRACO)].map((m) => m.index), corte = onde[1] ?? onde[0];
+  const poltronaG = re(-62, -14, 9, 16, 3, '#5E3A28') + re(30, -14, 9, 16, 3, '#5E3A28') + re(-68, -160, 42, 150, 20, '#2C4A52') + re(-60, -54, 100, 44, 14, '#39606A');
+  const nos = [[455, 262, 150, 50, 12, [640, 292, -86, 10]], [478, 236, 150, 44, 47, [640, 244, -86, -6]], [430, 292, 138, 40, 91, [612, 338, -86, 4]]].map(([a, b, r, k, s, l], i) => { const d = no(a, b, r, k, s, l), [x, y, dx, dy] = l, fx = [986, 1002, 970][i]; return `M${fx} ${(naA1(fx) - 5).toFixed(1)}C${fx - 60} ${(naA1(fx) - 70).toFixed(1)} ${x + 150} ${y - dy * 1.5 + 6} ${x} ${y}` + d.slice(d.indexOf('Q')); });
+  const linha = (d, c) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const ma = `M${1008 + 7} ${(naA1(1008) + 21).toFixed(1)}C1034 634 886 622 886 712C882 800 966 848 1116 850C1306 854 1446 838 1690 852`, LM = 92, faixa = (c, x = '') => `<path d="${ma}" fill="none" stroke="${c}" stroke-width="${LM}" ${x}/>`;
+  // a primeira carreira: malhas abraçando a agulha
+  const malhas = [0, 1, 2, 3, 4, 5].map((i) => { const x = 972 + i * 15.4, y = naA1(x); return tr(`M${(x - 2).toFixed(1)} ${(y - 6).toFixed(1)}l9 27`, CO[[2, 0, 1][i] ?? 0], 9); }).join('');
+  const T = `translate(${X} ${Y}) scale(${-E} ${E})`, corpo = inteira.slice(0, onde[0]) + (onde.length > 1 ? agulha(...A2) : '') + inteira.slice(onde[0]);
+  // o braço da frente sai de novo por cima da manta; a agulha dele passa sobre a manga, e a mão fecha por cima
+  const bracoF = inteira.slice(corte).match(/^<circle[^>]*><\/circle><path[^>]*><\/path>/)[0];
+  svg('s-viver-com-tdah-b', W, H, sil('sp', '#0B1B20', 9) + rad('esc', luz[0], luz[1], 1450, [0, '#FFFFFF'], [.35, '#F1EBDC'], [.7, '#A9B4B0'], [1, '#4A666E']) + rad('br', luz[0], luz[1], 520, [0, '#FFE9B8', .55], [.45, '#FFD98F', .16], [1, '#F7C848', 0]),
+    sala(W, H, 668, '#4F8480', '#34605F', '#86B0A8')
+    + projeta('po', gr(`scale(${-E} ${E})`, poltronaG + inteira), luz, { x: X, y: Y, parede: 668, longe: 110, op: .42, cor: '#10282E', borra: 6 })
+    + `<g filter="url(#sp)" opacity=".34" transform="translate(-12 34)">${nos.map((d) => linha(d, '#000')).join('')}</g>` + `<g filter="url(#sp)" opacity=".45"><ellipse cx="${X + 20}" cy="${Y + 2}" rx="190" ry="12"/></g>`
+    + gr(T, poltronaG + corpo)
+    + `<g filter="url(#sp)" opacity=".4" transform="translate(8 16)">${faixa('#000')}</g>` + faixa(CO[0]) + faixa(CO[1], 'stroke-dasharray="44 132" stroke-dashoffset="-44"') + faixa(CO[2], 'stroke-dasharray="44 132" stroke-dashoffset="-132"')
+    + gr(T, gr(`translate(0 ${p.q})`, bracoF + agulha(...A1) + bracoF.match(/^<circle[^>]*><\/circle>/)[0]))
+    + mult(W, H, 'esc') + tela(W, H, 'br') + nos.map((d, i) => linha(d, CO[i])).join('') + malhas);
+}
