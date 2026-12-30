@@ -3,7 +3,6 @@ slug: burnout-esgotamento-da-pandemia-ou-só-o-final-do-ano-mesmo
 titulo: Burnout, esgotamento da Pandemia ou só o final do ano mesmo?
 descricao: O que é a Síndrome de Burnout segundo a CID-11, quais são os sintomas e como diferenciar do cansaço de fim de ano.
 data: "2021-12-21"
-autor: Márcia Hentschke Machado
 tema: Burnout
 chamada: "Burnout ou só o final do ano mesmo?"
 ---
