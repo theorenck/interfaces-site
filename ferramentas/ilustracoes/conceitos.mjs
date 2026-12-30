@@ -468,26 +468,33 @@ const bez = (p, k) => [0, 1].map((i) => { const u = 1 - k; return u * u * u * p[
 
 /* tapete, luz dura: um facho recortado, a sombra na mesma cor do escuro e o tapete que só acende onde a luz pega */
 {
-  const X = 1120, Y = 806, E = 3, RODAPE = 690, luz = [330, 430, 520], p = { q: -58, inc: 30 }, D = [-54, -78], NOITE = '#10292F', PISO = '#0B1F26';
+  const X = 1120, Y = 806, E = 3, RODAPE = 690, luz = [424, 556, 480], p = { q: -58, inc: 30 }, D = [-54, -78], NOITE = '#10292F', PISO = '#0B1F26';
   const M = [112, -92], pose = { cor: BENTO, ...EMPE, ...p, cab: -18, pt: [40, -60, 28, -8, 0], pf: [62, -64, 74, -6, 0], bf: alcanca(10, p, M, 39, 1), bt: alcanca(-8, p, [M[0] + 14, M[1] - 24], 45, 1) }, mao = [X - M[0] * E, Y + M[1] * E];
   const linha = (qs) => { const r = []; for (const [q, n] of qs) for (let i = r.length ? 1 : 0; i <= n; i++) r.push(bez(q, i / n)); return r; };
   const A = linha([[[[-60, 822], [40, 824], [60, 790], [150, 790]], 24], [[[150, 790], [240, 790], [240, 830], [360, 828]], 30], [[[360, 828], [540, 824], [580, 640], [mao[0] + 6, mao[1] + 6]], 70]]);
   const B = linha([[[[860, 826], [980, 826], [1120, 826], [1210, 826]], 24], [[[1210, 826], [1290, 826], [1290, 742], [1370, 742]], 40], [[[1370, 742], [1450, 742], [1470, 822], [1680, 818]], 44]]);
   const em = (L, i, v) => [L[i][0] + D[0] * v, L[i][1] + D[1] * v], pl = (l) => l.map((q) => q.map(F).join(' ')).join('L');
   const cheio = (L) => 'M' + pl([...L.map((_, i) => em(L, i, 0)), ...L.map((_, i) => em(L, i, 1)).reverse()]) + 'Z';
-  // o facho: um recorte na parede que dobra no rodapé e desce pelo chão na direção da luz
-  const PAREDE = 'M690 0H1440L1520 690H560Z', CHAO = 'M560 690H1520L1330 900H300Z';
+  // o facho sai da boca da luminária e abre em leque pela parede e pelo chão
+  const FACHO = 'M420 520L850 -20H1620V920H680L420 592Z';
+  // grão: o degradê vira pontinhos, mais juntos onde ele é mais forte
+  const PONTO = `<filter id="pont" filterUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".62" numOctaves="2" seed="9"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.6 0 0 0 -.8" result="n"/><feComposite in="SourceAlpha" in2="n" operator="arithmetic" k2="1" k3="1" k4="-1"/><feComponentTransfer result="p"><feFuncA type="linear" slope="7"/></feComponentTransfer><feComposite in="SourceGraphic" in2="p" operator="in" result="q"/><feComponentTransfer in="p" result="m"><feFuncA type="linear" slope="1"/></feComponentTransfer><feFlood flood-color="#000" result="f"/><feMerge><feMergeNode in="q"/></feMerge></filter>`;
+  const grao = (id, x = '') => `<g ${x}><rect width="1600" height="900" fill="url(#${id})" filter="url(#pont)"/></g>`;
   // três tons e nenhum degradê no pano: aceso, contra a luz e no escuro
   const pano = (L, tom) => L.slice(1).map((_, i) => { const x = L[i + 1][0] - L[i][0], y = L[i + 1][1] - L[i][1], contra = tom && y / Math.hypot(x, y) > .3, t3 = !tom ? ['#4A1826', '#6E3A3E'] : contra ? ['#8E2433', '#B98A6A'] : ['#F0523A', '#FFE3B0']; return [[0, 1, t3[0]], [.1, .16, t3[1]], [.84, .9, t3[1]]].map(([a, z, f]) => d('M' + pl([em(L, i, a), em(L, i + 1, a), em(L, i + 1, z), em(L, i, z)]) + 'Z', f, `stroke="${f}" stroke-width=".7"`)).join(''); }).join('');
   const beira = (L, f) => t('M' + pl(L.map(([x, y]) => [x, y + 8])), f, 18), franja = (L, i, dx, dy, f) => t(Array.from({ length: 13 }, (_, k) => { const [x, y] = em(L, i, .02 + k * .08); return `M${F(x)} ${F(y)}l${dx} ${dy}`; }).join(''), f, 4.5);
   const quem = `scale(${-E} ${E})`, vulto = g(quem, pessoa(pose)) + d(cheio(A.slice(54)), '#000', `transform="translate(${-X} ${-Y})"`);
   const sombra = (id) => projeta(id, vulto, luz, { x: X, y: Y, parede: RODAPE, longe: 175, op: 1, cor: NOITE, borra: .5 });
   const aceso = ilumina('lz', pessoa(pose), luz, { x: X, y: Y, e: E, vira: -1, q: p.q, inc: p.inc, escuro: '#241A33', forca: 1.3, borda: 15 }).replace(/stdDeviation="[\d.]+"/g, 'stdDeviation=".35"');
-  svg('c9-luzdura', 1600, 900, `<clipPath id="fa"><path d="${PAREDE}"/><path d="${CHAO}"/></clipPath><clipPath id="fr"><path d="M690 0H1440L1520 690L1330 900H300L560 690Z"/></clipPath><clipPath id="pb"><path d="${cheio(B)}"/></clipPath>` + lin('pa', 620, 690, 1300, 0, [0, '#FFE08A'], [.55, '#F7C848'], [1, '#EFA63C']) + lin('ch', 300, 900, 1500, 690, [0, '#F0A848'], [1, '#D9803A']) + rad('no', 420, 380, 1300, [0, '#1B424A'], [1, '#0D2228']),
-    tudo('url(#no)') + `<rect y="${RODAPE}" width="1600" height="210" fill="${PISO}"/>` + d(PAREDE, 'url(#pa)') + d(CHAO, 'url(#ch)') + `<g clip-path="url(#fa)">${sombra('s1')}</g>`
+  const luminaria = `<rect x="262" y="716" width="108" height="14" rx="7" fill="#7E3145"/>` + t('M316 718V616L360 562', '#7E3145', 11) + c(316, 616, 9, '#F2653F') + g('translate(68 50)', d('M276 474L352 456V556L276 538C262 530 262 482 276 474Z', '#F2653F') + d('M276 474L352 456V474L268 492C270 482 272 477 276 474Z', '#FF9A72') + `<ellipse cx="353" cy="506" rx="13" ry="50" fill="#FFF6DE"/>`);
+  svg('c9-luzdura', 1600, 900, PONTO + `<clipPath id="fa"><path d="${FACHO}"/></clipPath><clipPath id="pb"><path d="${cheio(B)}"/></clipPath><clipPath id="pab"><path d="${cheio(A)}"/><path d="${cheio(B)}"/></clipPath><clipPath id="par"><rect width="1600" height="${RODAPE}"/></clipPath><clipPath id="cha"><rect y="${RODAPE}" width="1600" height="210"/></clipPath><mask id="mf" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900">${g(`translate(${X} ${Y}) ${quem}`, pessoa(pose))}</mask>`
+    + rad('pa', luz[0], luz[1], 1300, [0, '#FFEDB0'], [.3, '#FAD25E'], [1, '#F5B53F']) + rad('ch', luz[0], luz[1], 1200, [0, '#F9CF7A'], [.4, '#EFA04A'], [1, '#D9743A']) + rad('no', 420, 380, 1300, [0, '#17393F'], [1, '#0D2228'])
+    + rad('g1', luz[0], luz[1], 1400, [.38, '#D9603A', 0], [1, '#C24A38', .82]) + rad('g2', luz[0], luz[1], 620, [0, '#FFFBE6', .8], [1, '#FFFBE6', 0]) + rad('g3', luz[0], luz[1], 560, [0, '#4F8C8C', .75], [1, '#2F6A6B', 0]) + rad('g4', X - 330, 430, 540, [.32, '#1D1530', 0], [1, '#1D1530', .95]) + rad('g5', luz[0], luz[1], 1250, [.3, '#6A1F30', 0], [1, '#6A1F30', .8]) + rad('g6', 1330, 420, 620, [0, '#2F6A6B', .5], [1, '#2F6A6B', 0]),
+    tudo('url(#no)') + `<rect y="${RODAPE}" width="1600" height="210" fill="${PISO}"/>` + grao('g3')
+    + `<g clip-path="url(#fa)"><rect width="1600" height="${RODAPE}" fill="url(#pa)"/><rect y="${RODAPE}" width="1600" height="210" fill="url(#ch)"/>${grao('g2') + grao('g1') + sombra('s1')}</g>`
     + `<g clip-path="url(#fa)">${d(cheio(B.slice(0, 27)), PISO, 'transform="translate(26 26)"')}</g>`
-    + beira(B, '#2C0F1B') + franja(B, 0, -20, 3, '#6E3A3E') + pano(B) + `<g clip-path="url(#fr)">${beira(B, '#5A1626') + franja(B, 0, -20, 3, '#FFE3B0') + pano(B, 1)}<g clip-path="url(#pb)">${sombra('s2').replace(new RegExp(NOITE, 'g'), '#4A1826')}</g></g>`
-    + beira(A, '#2C0F1B') + pano(A) + `<g clip-path="url(#fr)">${beira(A, '#5A1626') + pano(A, 1)}</g>`
-    + g(`translate(${X} ${Y}) ${quem}`, aceso), .5);
+    + luminaria + beira(B, '#2C0F1B') + franja(B, 0, -20, 3, '#6E3A3E') + pano(B) + `<g clip-path="url(#fa)">${beira(B, '#5A1626') + franja(B, 0, -20, 3, '#FFE3B0') + pano(B, 1)}<g clip-path="url(#pb)">${sombra('s2').replace(new RegExp(NOITE, 'g'), '#4A1826')}</g></g>`
+    + beira(A, '#2C0F1B') + pano(A) + `<g clip-path="url(#fa)">${beira(A, '#5A1626') + pano(A, 1)}</g>` + `<g clip-path="url(#fa)">${grao('g5', 'clip-path="url(#pab)"')}</g>`
+    + g(`translate(${X} ${Y}) ${quem}`, aceso) + grao('g4', 'mask="url(#mf)"'), .62);
 }
 /* fim da luz dura */
