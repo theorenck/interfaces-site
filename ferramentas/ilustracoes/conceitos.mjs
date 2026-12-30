@@ -1,32 +1,11 @@
 // Conceitos em desenho livre: primeiro a ideia, sem as regras do personagem. A releitura no nosso estilo vem depois. node conceitos.mjs <pasta>
-import { P, alcanca, projeta, ilumina, sala, mult, tela, rad, svg, sil, no } from './luz.mjs';
+import { P, alcanca, rad, svg, sil, no } from './luz.mjs';
 const { pessoa, EMPE, SENT, BENTO } = P;
 const lin = (id, x1, y1, x2, y2, ...p) => `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}">${p.map(([o, c, a = 1]) => `<stop offset="${o}" stop-color="${c}" stop-opacity="${a}"/>`).join('')}</linearGradient>`;
 const d = (p, f, x = '') => `<path d="${p}" fill="${f}" ${x}/>`, t = (p, c, w, x = '') => `<path d="${p}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`;
 const c = (x, y, r, f, z = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${z}/>`, g = (tr, s, x = '') => `<g transform="${tr}" ${x}>${s}</g>`, tudo = (f) => `<rect width="1600" height="900" fill="${f}"/>`;
 const sorte = (s) => () => (s = (s * 16807) % 2147483647) / 2147483647, misto = (a, b, k) => a + (b - a) * k, F = (v) => v.toFixed(1);
 const bez = (p, k) => [0, 1].map((i) => { const u = 1 - k; return u * u * u * p[0][i] + 3 * u * u * k * p[1][i] + 3 * u * k * k * p[2][i] + k * k * k * p[3][i]; });
-
-/* ciclo emocional: a mão gigante que puxa o tapete tem a mesma manga de quem anda nele */
-{
-  const perto = [[-60, 800], [640, 830], [1090, 806], [1322, 322]], longe = [[-60, 676], [560, 690], [900, 640], [1222, 214]];
-  const ponto = (k, l) => { const a = bez(longe, k), b = bez(perto, k); return [misto(a[0], b[0], l), misto(a[1], b[1], l)]; };
-  const faixa = (l0, l1, k0 = 0, k1 = 1) => { const a = [], b = []; for (let i = 0; i <= 40; i++) { const k = misto(k0, k1, i / 40); a.push(ponto(k, l0).map(F).join(' ')); b.unshift(ponto(k, l1).map(F).join(' ')); } return 'M' + a.join('L') + 'L' + b.join('L') + 'Z'; };
-  let losangos = ''; for (let i = 0; i < 19; i++) { const k = .03 + i * .05, m = .021; losangos += d('M' + [ponto(k - m, .5), ponto(k, .24), ponto(k + m, .5), ponto(k, .76)].map((p) => p.map(F).join(' ')).join('L') + 'Z', i % 2 ? '#F7C848' : '#FBE7DC') + d('M' + [ponto(k - m * .45, .5), ponto(k, .38), ponto(k + m * .45, .5), ponto(k, .62)].map((p) => p.map(F).join(' ')).join('L') + 'Z', '#8E2F2A'); }
-  const dedos = d('M722 632C740 618 780 622 812 630C828 634 830 654 814 658C784 662 752 662 726 664Z', 'url(#de)') + d('M712 672C734 658 784 662 818 670C834 674 834 694 818 698C786 702 746 702 712 704Z', 'url(#de)') + d('M708 712C732 700 782 703 814 710C830 714 830 734 814 737C782 741 744 741 712 742Z', 'url(#de)') + d('M714 750C736 740 774 742 802 748C816 752 816 770 802 773C774 777 744 777 722 778Z', 'url(#de)') + t('M722 667C752 665 784 665 806 662M712 707C746 706 784 705 810 702M712 745C744 744 782 744 806 741', '#5A2D2B', 3, 'opacity=".7"');
-  const mao = d('M742 822C700 780 690 720 700 676C708 640 730 622 760 622L806 640V800C790 826 762 830 742 822Z', 'url(#pa)');
-  // quem anda: pequeno, tranquilo, a perna já perdendo o chão
-  const anda = d('M-4 -86L-34 -44L-62 -8L-46 2L-14 -34L8 -62Z', '#20332F') + d('M-6 -88L22 -46L30 -4L48 -6L42 -52L20 -92Z', '#16241F') + d('M-66 -14L-42 0L-52 8L-84 -4Z', '#5A2D22') + d('M28 -8H50L52 2H14Z', '#5A2D22') + d('M-24 -176C-10 -190 18 -188 26 -170L32 -84C10 -76 -10 -78 -20 -84Z', 'url(#az)') + d('M14 -168C30 -150 42 -128 46 -104L32 -98C22 -118 8 -136 2 -156Z', '#3F7391') + d('M28 -104H64V-76H28Z', '#8A4A2C') + d('M-12 -222C-16 -200 -10 -186 4 -184C18 -186 24 -204 20 -220Z', '#D9966E') + d('M-16 -216C-18 -236 2 -246 18 -236C32 -226 30 -202 20 -192C16 -204 8 -212 -2 -214Z', '#2A1D1A');
-  svg('c-tapete', 1600, 900, rad('fu', 1010, 300, 1250, [0, '#E3E8C2'], [.28, '#9DB996'], [.62, '#4B7563'], [1, '#17322D']) + lin('ta', 0, 700, 1240, 420, [0, '#8E2F2A'], [.45, '#D9553B'], [.8, '#FC8B62'], [1, '#E96A48']) + lin('de', 700, 0, 834, 0, [0, '#A8573F'], [.6, '#E9A070'], [1, '#FFD9A8']) + lin('pa', 690, 0, 806, 0, [0, '#7A3F38'], [1, '#C9764F']) + lin('az', -30, 0, 40, 0, [0, '#7FB2CF'], [1, '#3F7391']) + lin('mg', 1200, 420, 1560, 60, [0, '#7FB2CF'], [.4, '#4F86A5'], [1, '#1D3A4B']) + lin('ch', 0, 640, 0, 900, [0, '#2F5548', 0], [1, '#10231F', .9]) + lin('dobra', 800, 780, 1190, 440, [0, '#5E1F1C', 0], [.4, '#5E1F1C', .55], [1, '#5E1F1C', 0]),
-    tudo('url(#fu)') + `<rect y="600" width="1600" height="300" fill="url(#ch)"/>`
-    + d('M300 850C700 880 1000 880 1230 780C1340 730 1290 700 1180 720C960 780 700 800 300 790Z', '#0E211D', 'opacity=".55" filter="url(#b40)"')
-    + g('translate(1296 268) rotate(-38) scale(1.42) translate(-770 -700)', mao)
-    + d(faixa(0, 1), 'url(#ta)') + d(faixa(.05, .1), '#FBE7DC', 'opacity=".85"') + d(faixa(.9, .95), '#FBE7DC', 'opacity=".85"') + losangos
-    + d(faixa(0, 1, .4, 1), 'url(#dobra)') + d(faixa(.985, 1.03), '#6A211F')
-    + g('translate(1296 268) rotate(-38) scale(1.42) translate(-770 -700)', dedos)
-    + d('M1392 330C1360 270 1330 220 1286 176L1500 -60L1700 -60V210C1590 230 1480 270 1392 330Z', 'url(#mg)') + t('M1300 170C1346 214 1382 272 1402 326', '#A9CBDD', 9, 'opacity=".8"') + t('M1420 110C1450 150 1470 200 1480 260M1520 30C1550 80 1570 130 1580 200', '#152C39', 7, 'opacity=".45"')
-    + d('M560 770C640 786 760 782 820 760L770 744Z', '#5E1F1C', 'opacity=".5" filter="url(#b10)"') + g('translate(700 758) rotate(-7)', anda), .45);
-}
 
 /* TDAH: as janelas viram pipas, e todos os fios estão na mesma mão */
 {
@@ -386,7 +365,7 @@ const bez = (p, k) => [0, 1].map((i) => { const u = 1 - k; return u * u * u * p[
     + d('M640 872C500 868 180 860 -40 838V880H640Z', '#170A1C', 'opacity=".55" filter="url(#b10)"') + g('translate(690 868)', ela()), .45);
 }
 
-/* tapete, rodada livre: três jeitos de alguém tirar o próprio chão */
+/* tapete, rodada livre: alguém tirando o próprio chão */
 {
   const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)), mix = (a, b, k) => '#' + hex(a).map((v, i) => Math.round(v + (hex(b)[i] - v) * Math.max(0, Math.min(1, k))).toString(16).padStart(2, '0')).join('');
   const curva = (...cs) => { const r = []; cs.forEach(([p, n]) => { for (let i = r.length ? 1 : 0; i <= n; i++) r.push(bez(p, i / n)); }); return r; };
@@ -402,7 +381,7 @@ const bez = (p, k) => [0, 1].map((i) => { const u = 1 - k; return u * u * u * p[
   };
   const novelo = (x, y, r) => c(x, y, r, 'url(#nv)') + `<g clip-path="url(#cn)">${[-.9, -.6, -.3, 0, .3, .6, .9].map((k) => t(`M${x - r} ${y + k * r}Q${x} ${y + k * r - r * .7} ${x + r} ${y + k * r}`, '#FFB08E', 2.4, 'opacity=".7"')).join('')}${[-.5, -.1, .3, .7].map((k) => t(`M${x + k * r} ${y - r}Q${x + k * r + r * .8} ${y} ${x + k * r} ${y + r}`, '#A93A34', 2.4, 'opacity=".6"')).join('')}</g>`;
 
-  /* A: o tapete voador. Ele puxa o fio e enrola um novelo, tranquilo, e o tapete vai acabando atrás dele */
+  /* o tapete voador. Ele puxa o fio e enrola um novelo, tranquilo, e o tapete vai acabando atrás dele */
   { const r = sorte(91); let est = ''; for (let i = 0; i < 90; i++) { const x = r() * 1600, y = r() * 560; if (Math.hypot(x - 1090, y - 360) < 330 || (x < 580 && y > 60 && y < 420)) { r(); continue; } est += c(F(x), F(y), F(1 + r() * 2), '#FFF1C8', `opacity="${F(.35 + r() * .6)}"`); }
     const B = curva([[[948, 640], [980, 648], [1020, 646], [1060, 636]], 14], [[[1060, 636], [1160, 622], [1230, 580], [1300, 610]], 24], [[[1300, 610], [1350, 632], [1392, 610], [1404, 560]], 16]), T = tecido(B, () => [-74, -84], (i) => .95 - .55 * Math.abs((B[Math.min(i + 1, B.length - 1)][1] - B[i][1]) / 9), '#5A1F33', 74), n = B.length - 1;
     const X = 1112, Y = 584, E = 1.82, p = { q: -26, inc: 6 }, M = [70, -74], pose = { cor: BENTO, ...SENT, ...p, cab: 16, pt: [38, -56, 56, -6], pf: [48, -58, 74, -6], bf: alcanca(10, p, M, 39, 1), bt: alcanca(-8, p, [M[0] - 4, M[1] - 8], 39, 1) }, bola = [X + 92 * E, Y - 92 * E];
@@ -416,85 +395,5 @@ const bez = (p, k) => [0, 1].map((i) => { const u = 1 - k; return u * u * u * p[
       + t(volta, '#F2653F', 5) + t(Array.from({ length: 10 }, (_, k) => { const v = (k + .5) / 10, [x, y] = T.em(0, v), w = 150 + ((k * 53) % 90); return `M${F(x)} ${F(y)}C${F(x - w * .35)} ${F(y - 8)} ${F(x - w * .6)} ${F(y + 26 + (k % 3) * 8)} ${F(x - w)} ${F(y + 6 + (k % 4) * 9)}`; }).join(''), '#FBE7DC', 3, 'opacity=".9"') + T.fatias.join('') + T.borda('#8E2F2A', 8) + t(zig, '#F2653F', 5) + T.franja(n, [6, -22])
       + d(`M${X - 60} ${Y + 4}H${X + 170}L${X + 150} ${Y + 14}H${X - 40}Z`, '#5A1F33', 'opacity=".45" filter="url(#b4)"') + g(`translate(${X} ${Y}) scale(${E})`, pessoa(pose)) + novelo(bola[0], bola[1], 37), .45); }
 
-  /* B: a ponte. O tapete é o que segura ele no meio do abismo, e ele recolhe a ponta do outro lado */
-  { const X = 905, Y = 566, E = 1.4, p = { q: -76, inc: -26 }, M = [54, -116], pose = { cor: BENTO, ...EMPE, ...p, cab: 18, pt: [28, -48, 40, -6, 0], pf: [42, -56, 76, -8, -8], bf: alcanca(10, p, M, 39, 1), bt: alcanca(-8, p, [M[0] + 8, M[1] - 10], 39, 1) }, mao = [X + (M[0] + 2) * E, Y + (M[1] + 2) * E];
-    const B = curva([[[120, 478], [220, 478], [330, 478], [452, 480]], 20], [[[452, 480], [520, 484], [560, 540], [700, 566]], 22], [[[700, 566], [820, 588], [930, 584], [1030, 566]], 24], [[[1030, 566], [1130, 550], [1230, 540], [1226, 440]], 26], [[[1226, 440], [1222, 350], [1110, 350], mao], 26]), T = tecido(B, (i) => { const m = Math.max(0, (i - 92) / 26); return [44 - 30 * m, -40 + 14 * m]; }, (i) => { const a = B[i], b2 = B[i + 1], dx = b2[0] - a[0], dy = b2[1] - a[1], l = Math.hypot(dx, dy); return dx < 0 ? .62 : .66 + .32 * (dx / l); }, '#4A1D38', 60);
-    const paredao = (q, f, x = '') => d(q, f, x), esq = 'M-20 440H468L452 560L486 640L440 760L470 920H-20Z', dir = 'M1620 440H1322L1340 540L1304 660L1346 770L1318 920H1620Z';
-    svg('c6-ponte', 1600, 900, lin('ce', 0, 0, 0, 900, [0, '#7E4A78'], [.24, '#D0657A'], [.46, '#F79A6A'], [.62, '#FFD28A'], [1, '#FFE9B4']) + rad('so', 1090, 400, 420, [0, '#FFF6D0', .95], [.3, '#FFE3A0', .6], [1, '#FFD28A', 0]) + lin('ro', 0, 440, 0, 900, [0, '#5C2B52'], [.5, '#43204A'], [1, '#2C1838']) + lin('lz', 440, 0, 300, 0, [0, '#B4566B', .9], [1, '#5C2B52', 0]) + lin('lr', 1322, 0, 1440, 0, [0, '#B4566B', .9], [1, '#5C2B52', 0]) + lin('ne', 0, 560, 0, 900, [0, '#F79A6A', 0], [1, '#8A4470', .95]),
-      tudo('url(#ce)') + c(1090, 400, 420, 'url(#so)') + c(1090, 400, 92, '#FFFBE6')
-      + d('M560 900L590 560H760L800 900ZM1180 900L1200 610H1290L1330 900Z', '#E58A72', 'opacity=".55"') + d('M430 900L470 640H620L650 700L690 900ZM820 900L850 720H980L1010 900Z', '#C2657A', 'opacity=".6"') + '<rect y="560" width="1600" height="340" fill="url(#ne)"/>'
-      + paredao(esq, 'url(#ro)') + paredao('M468 440L452 560L486 640L440 760L470 920H330L352 700L318 560L340 440Z', 'url(#lz)') + paredao(dir, 'url(#ro)') + paredao('M1322 440L1340 540L1304 660L1346 770L1318 920H1420L1400 700L1436 560L1416 440Z', 'url(#lr)')
-      + d('M-20 440H468L462 486H-20Z', '#D9796F') + d('M1322 440H1620V486H1331Z', '#D9796F')
-      + d('M110 486H456V494H130Z', '#4A1D38', 'opacity=".5" filter="url(#b4)"')
-      + T.franja(0, [-20, 0]) + T.fatias.join('') + T.borda('#8E2F2A', 7) + g(`translate(${X} ${Y}) scale(${E})`, pessoa(pose)), .45); }
-
-  /* C: a argola. O tapete dá a volta inteira no sol, e a ponta que ele puxa é a do chão em que pisa */
-  { const cx = 1080, cy = 432, R = 372, X = 1040, Y = 754, E = 1.42, p = { q: -76, inc: -30 }, M = [54, -110], pose = { cor: BENTO, ...EMPE, ...p, cab: 18, pt: [30, -48, 44, -6, 0], pf: [44, -58, 82, -14, -16], bf: alcanca(10, p, M, 39, 1), bt: alcanca(-8, p, [M[0] + 9, M[1] - 11], 39, 1) }, mao = [X + (M[0] + 1) * E, Y + (M[1] - 2) * E];
-    const B = []; for (let a = 84; a <= 84 + 318; a += 2) B.push([cx + R * Math.cos(a * Math.PI / 180), cy + R * Math.sin(a * Math.PI / 180)]); const f0 = B.at(-1), nA = B.length; for (let i = 1; i <= 26; i++) B.push(bez([f0, [f0[0] - 70, f0[1] + 78], [mao[0] + 90, mao[1] + 170], [mao[0] - 6, mao[1] + 6]], i / 26));
-    const VP = [cx, cy + 40], fundo = (i) => { const k = .34 * (1 - .5 * Math.max(0, (i - nA + 14) / 40)); return [(VP[0] - B[i][0]) * k, (VP[1] - B[i][1]) * k]; };
-    const T = tecido(B, (i) => { const f = fundo(i), z = Math.max(0, (i - nA + 14) / 40), m = z * z * (3 - 2 * z); return [f[0] * (1 - m) + 34 * m, f[1] * (1 - m) - 16 * m]; }, (i) => { const y = (B[i][1] - (cy - R)) / (2 * R); return .5 + .5 * y; }, '#5A1F33', 96);
-    svg('c6-argola', 1600, 900, rad('ce', cx, cy + 60, 1300, [0, '#FFF3C4'], [.16, '#FFDD92'], [.32, '#F9AE6E'], [.52, '#DE6F63'], [.76, '#8A3F62'], [1, '#43254F']) + lin('ar', 0, 690, 0, 900, [0, '#C9604C'], [1, '#5A2446']) + rad('bri', cx, 700, 700, [0, '#FFE3A0', .8], [1, '#FFE3A0', 0]),
-      tudo('url(#ce)') + c(cx, cy + 40, 118, '#FFFDF0') + d('M0 716C300 690 640 712 900 706C1200 700 1400 684 1600 704V900H0Z', 'url(#ar)') + d('M0 716C300 690 640 712 900 706C1200 700 1400 684 1600 704V900H0Z', 'url(#bri)')
-      + `<ellipse cx="${cx + 10}" cy="812" rx="330" ry="20" fill="#43204A" opacity=".6" filter="url(#b10)"/>` + d(`M${cx - 250} 812C${cx - 330} 850 ${cx - 420} 890 ${cx - 480} 930H${cx + 480}C${cx + 420} 890 ${cx + 330} 850 ${cx + 250} 812Z`, '#43204A', 'opacity=".28" filter="url(#b10)"')
-      + T.franja(0, [16, 0]) + T.fatias.join('') + T.borda('#7A2433', 10) + d(`M${X - 10} ${Y - 4}H${X + 90}V${Y + 8}H${X - 10}Z`, '#5A1F33', 'opacity=".5" filter="url(#b4)"') + g(`translate(${X} ${Y}) scale(${E})`, pessoa(pose)), .45); }
 }
 /* fim do tapete */
-
-/* tapete, gesto de caricatura: fundo vazio, cabeça grande, corpo agachado de quem está adorando a ideia. O tapete sai por um lado da página e volta pelo outro */
-{
-  const X = 1232, Y = 812, E = 2.95, p = { q: -56, inc: 32 }, D = [-58, -84], ink = '#243336', r = sorte(77);
-  const M = [116, -94], pose = { cor: BENTO, ...EMPE, ...p, cab: -24, pt: [40, -60, 32, -8, 0], pf: [62, -64, 76, -6, 0], bf: alcanca(10, p, M, 39, 1), bt: alcanca(-8, p, [M[0] + 16, M[1] - 27], 47, 1) };
-  // exagero sem deformar: a cabeça, as mãos e os sapatos crescem inteiros
-  const cresce = (s, k) => { const i = s.indexOf('<rect x="-5" y="-114" width="18" height="24"'), j = s.indexOf('<g', i); let z = j, f = 0; for (const m of s.slice(j).matchAll(/<(\/?)g\b[^>]*>/g)) { f += m[1] ? -1 : 1; if (!f) { z = j + m.index + m[0].length; break; } } return s.slice(0, i) + `<g transform="translate(4 -96) scale(${k}) translate(-4 96)">` + s.slice(i, z) + '</g>' + s.slice(z); };
-  const exagera = (s) => cresce(s, 1.42).replace(/(<circle cx="[-\d.]+" cy="[-\d.]+" r=")10(" fill="#F0C8A8")/g, '$113.5$2').replace(/<g transform="translate\((-?[\d.]+) (-?[\d.]+)\)( rotate\([^)]*\))?"><path d="M-13\.5 -4\.5/g, (m, x, y, g = '') => `<g transform="translate(${x} ${y})${g} scale(1.22)"><path d="M-13.5 -4.5`);
-  const mao = [X - M[0] * E, Y + M[1] * E];
-  const lin1 = []; const junta = (q, n) => { for (let i = lin1.length ? 1 : 0; i <= n; i++) lin1.push(bez(q, i / n)); };
-  junta([[-60, 826], [20, 826], [40, 800], [96, 800]], 14); junta([[96, 800], [152, 800], [160, 828], [226, 828]], 14); junta([[226, 828], [290, 828], [300, 786], [364, 786]], 14); junta([[364, 786], [430, 786], [420, 832], [510, 828]], 16); junta([[510, 828], [640, 822], [640, 640], [mao[0] + 4, mao[1] + 6]], 40);
-  const lin2 = []; for (const [q, n] of [[[[932, 830], [1040, 830], [1180, 830], [1262, 830]], 20], [[[1262, 830], [1318, 830], [1316, 776], [1372, 776]], 14], [[[1372, 776], [1428, 776], [1424, 828], [1486, 828]], 14], [[[1486, 828], [1540, 828], [1550, 804], [1680, 806]], 14]]) for (let i = lin2.length ? 1 : 0; i <= n; i++) lin2.push(bez(q, i / n));
-  const em = (B, i, v) => [B[i][0] + D[0] * v, B[i][1] + D[1] * v], pl = (l) => l.map((q) => q.map(F).join(' ')).join('L');
-  const tapete = (B) => { let s = ''; for (let i = 0; i < B.length - 1; i++) { const dy = (B[i + 1][1] - B[i][1]) / Math.hypot(B[i + 1][0] - B[i][0], B[i + 1][1] - B[i][1]), k = Math.max(0, dy) * .5 + Math.max(0, -dy) * .06, f = '#' + [[238, 122], [92, 32], [62, 40]].map(([m, n]) => Math.round(m + (n - m) * k).toString(16).padStart(2, '0')).join(''); s += d('M' + pl([em(B, i, 0), em(B, i + 1, 0), em(B, i + 1, 1), em(B, i, 1)]) + 'Z', f, `stroke="${f}" stroke-width="1.5"`); }
-    // o pelo: risquinhos claros e escuros, e a beira felpuda
-    let claro = '', escuro = '', beira = ''; for (let n = 0; n < B.length * 15; n++) { const i = Math.floor(r() * (B.length - 1)), [x, y] = em(B, i, .04 + r() * .92), z = `M${F(x + r() * 14)} ${F(y)}l${F(-2 + r() * 4)} ${F(-5 - r() * 5)}`; if (n % 2) claro += z; else escuro += z; }
-    for (let i = 0; i < B.length - 1; i++) for (let n = 0; n < 3; n++) { const k = n / 3, x = misto(B[i][0], B[i + 1][0], k), y = misto(B[i][1], B[i + 1][1], k); beira += `M${F(x)} ${F(y + 2)}l${F(-2 + r() * 4)} ${F(5 + r() * 5)}`; }
-    const l = (v, w) => t('M' + pl(B.map((_, i) => em(B, i, v))), '#FBE7DC', w);
-    return t('M' + pl(B.map(([x, y]) => [x, y + 9])), '#B9A27C', 15) + s + t(claro, '#FF9A78', 2.6, 'opacity=".75"') + t(escuro, '#B93A2E', 2.6, 'opacity=".55"') + l(.13, 6) + l(.87, 5) + t(beira, '#D9482F', 4); };
-  const franja = (B, i, dx) => t(Array.from({ length: 10 }, (_, k) => { const [x, y] = em(B, i, .03 + k * .105); return `M${F(x)} ${F(y)}q${dx * .6} ${F(-3 + r() * 6)} ${dx} ${F(4 + r() * 8)}`; }).join(''), '#F7C848', 6.5);
-  const treme = ['M556 604q-40 34 -50 84', 'M590 640q-22 22 -28 48', 'M700 790q36 -12 58 -46', 'M730 814q48 -16 76 -60', 'M1290 716q36 -30 82 -24', 'M1316 678q30 -14 58 -8', 'M1420 470q22 34 18 76', 'M1454 460q28 42 22 96', 'M44 672q40 -24 88 -8', 'M286 656q40 -28 92 -10', 'M306 624q26 -12 54 -4'].join('');
-  const fundo = '#F8F2E0', sombra = '#E4D8B8';
-  svg('c7-caricatura', 1600, 900, sil('nada', '', 1), tudo(fundo) + d('M-20 838H610C700 838 800 846 838 854C800 862 700 868 610 868H-20Z', sombra) + d('M1620 838H930C900 838 880 852 912 862C930 868 960 868 1000 868H1620Z', sombra)
-      + tapete(lin1) + franja(lin2, 0, -30) + tapete(lin2) + franja(lin1, lin1.length - 1, 30) + g(`translate(${X} ${Y}) scale(${-E} ${E})`, exagera(pessoa(pose))) + t(treme, ink, 5), .35);
-}
-/* fim da caricatura */
-
-/* tapete, luz dura: um facho recortado, a sombra na mesma cor do escuro e o tapete que só acende onde a luz pega */
-{
-  const X = 1120, Y = 806, E = 3, RODAPE = 690, luz = [424, 556, 480], p = { q: -58, inc: 30 }, D = [-54, -78], NOITE = '#10292F', PISO = '#0B1F26';
-  const M = [112, -92], pose = { cor: BENTO, ...EMPE, ...p, cab: -18, pt: [40, -60, 28, -8, 0], pf: [62, -64, 74, -6, 0], bf: alcanca(10, p, M, 39, 1), bt: alcanca(-8, p, [M[0] + 14, M[1] - 24], 45, 1) }, mao = [X - M[0] * E, Y + M[1] * E];
-  const linha = (qs) => { const r = []; for (const [q, n] of qs) for (let i = r.length ? 1 : 0; i <= n; i++) r.push(bez(q, i / n)); return r; };
-  const A = linha([[[[-60, 822], [40, 824], [60, 790], [150, 790]], 24], [[[150, 790], [240, 790], [240, 830], [360, 828]], 30], [[[360, 828], [540, 824], [580, 640], [mao[0] + 6, mao[1] + 6]], 70]]);
-  const B = linha([[[[860, 826], [980, 826], [1120, 826], [1210, 826]], 24], [[[1210, 826], [1290, 826], [1290, 742], [1370, 742]], 40], [[[1370, 742], [1450, 742], [1470, 822], [1680, 818]], 44]]);
-  const em = (L, i, v) => [L[i][0] + D[0] * v, L[i][1] + D[1] * v], pl = (l) => l.map((q) => q.map(F).join(' ')).join('L');
-  const cheio = (L) => 'M' + pl([...L.map((_, i) => em(L, i, 0)), ...L.map((_, i) => em(L, i, 1)).reverse()]) + 'Z';
-  // o facho sai da boca da luminária e abre em leque pela parede e pelo chão
-  const FACHO = 'M420 520L850 -20H1620V920H680L420 592Z';
-  // grão: o degradê vira pontinhos, mais juntos onde ele é mais forte
-  const PONTO = `<filter id="pont" filterUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".62" numOctaves="2" seed="9"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.6 0 0 0 -.8" result="n"/><feComposite in="SourceAlpha" in2="n" operator="arithmetic" k2="1" k3="1" k4="-1"/><feComponentTransfer result="p"><feFuncA type="linear" slope="7"/></feComponentTransfer><feComposite in="SourceGraphic" in2="p" operator="in" result="q"/><feComponentTransfer in="p" result="m"><feFuncA type="linear" slope="1"/></feComponentTransfer><feFlood flood-color="#000" result="f"/><feMerge><feMergeNode in="q"/></feMerge></filter>`;
-  const grao = (id, x = '') => `<g ${x}><rect width="1600" height="900" fill="url(#${id})" filter="url(#pont)"/></g>`;
-  // três tons e nenhum degradê no pano: aceso, contra a luz e no escuro
-  const pano = (L, tom) => L.slice(1).map((_, i) => { const x = L[i + 1][0] - L[i][0], y = L[i + 1][1] - L[i][1], contra = tom && y / Math.hypot(x, y) > .3, t3 = !tom ? ['#4A1826', '#6E3A3E'] : contra ? ['#8E2433', '#B98A6A'] : ['#F0523A', '#FFE3B0']; return [[0, 1, t3[0]], [.1, .16, t3[1]], [.84, .9, t3[1]]].map(([a, z, f]) => d('M' + pl([em(L, i, a), em(L, i + 1, a), em(L, i + 1, z), em(L, i, z)]) + 'Z', f, `stroke="${f}" stroke-width=".7"`)).join(''); }).join('');
-  const beira = (L, f) => t('M' + pl(L.map(([x, y]) => [x, y + 8])), f, 18), franja = (L, i, dx, dy, f) => t(Array.from({ length: 13 }, (_, k) => { const [x, y] = em(L, i, .02 + k * .08); return `M${F(x)} ${F(y)}l${dx} ${dy}`; }).join(''), f, 4.5);
-  const quem = `scale(${-E} ${E})`, vulto = g(quem, pessoa(pose)) + d(cheio(A.slice(54)), '#000', `transform="translate(${-X} ${-Y})"`);
-  const sombra = (id) => projeta(id, vulto, luz, { x: X, y: Y, parede: RODAPE, longe: 175, op: 1, cor: NOITE, borra: .5 });
-  const aceso = ilumina('lz', pessoa(pose), luz, { x: X, y: Y, e: E, vira: -1, q: p.q, inc: p.inc, escuro: '#241A33', forca: 1.3, borda: 15 }).replace(/stdDeviation="[\d.]+"/g, 'stdDeviation=".35"');
-  const luminaria = `<rect x="262" y="716" width="108" height="14" rx="7" fill="#7E3145"/>` + t('M316 718V616L360 562', '#7E3145', 11) + c(316, 616, 9, '#F2653F') + g('translate(68 50)', d('M276 474L352 456V556L276 538C262 530 262 482 276 474Z', '#F2653F') + d('M276 474L352 456V474L268 492C270 482 272 477 276 474Z', '#FF9A72') + `<ellipse cx="353" cy="506" rx="13" ry="50" fill="#FFF6DE"/>`);
-  svg('c9-luzdura', 1600, 900, PONTO + `<clipPath id="fa"><path d="${FACHO}"/></clipPath><clipPath id="pb"><path d="${cheio(B)}"/></clipPath><clipPath id="pab"><path d="${cheio(A)}"/><path d="${cheio(B)}"/></clipPath><clipPath id="par"><rect width="1600" height="${RODAPE}"/></clipPath><clipPath id="cha"><rect y="${RODAPE}" width="1600" height="210"/></clipPath><mask id="mf" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900">${g(`translate(${X} ${Y}) ${quem}`, pessoa(pose))}</mask>`
-    + rad('pa', luz[0], luz[1], 1300, [0, '#FFEDB0'], [.3, '#FAD25E'], [1, '#F5B53F']) + rad('ch', luz[0], luz[1], 1200, [0, '#F9CF7A'], [.4, '#EFA04A'], [1, '#D9743A']) + rad('no', 420, 380, 1300, [0, '#17393F'], [1, '#0D2228'])
-    + rad('g1', luz[0], luz[1], 1400, [.38, '#D9603A', 0], [1, '#C24A38', .82]) + rad('g2', luz[0], luz[1], 620, [0, '#FFFBE6', .8], [1, '#FFFBE6', 0]) + rad('g3', luz[0], luz[1], 560, [0, '#4F8C8C', .75], [1, '#2F6A6B', 0]) + rad('g4', X - 330, 430, 540, [.32, '#1D1530', 0], [1, '#1D1530', .95]) + rad('g5', luz[0], luz[1], 1250, [.3, '#6A1F30', 0], [1, '#6A1F30', .8]) + rad('g6', 1330, 420, 620, [0, '#2F6A6B', .5], [1, '#2F6A6B', 0]),
-    tudo('url(#no)') + `<rect y="${RODAPE}" width="1600" height="210" fill="${PISO}"/>` + grao('g3')
-    + `<g clip-path="url(#fa)"><rect width="1600" height="${RODAPE}" fill="url(#pa)"/><rect y="${RODAPE}" width="1600" height="210" fill="url(#ch)"/>${grao('g2') + grao('g1') + sombra('s1')}</g>`
-    + `<g clip-path="url(#fa)">${d(cheio(B.slice(0, 27)), PISO, 'transform="translate(26 26)"')}</g>`
-    + luminaria + beira(B, '#2C0F1B') + franja(B, 0, -20, 3, '#6E3A3E') + pano(B) + `<g clip-path="url(#fa)">${beira(B, '#5A1626') + franja(B, 0, -20, 3, '#FFE3B0') + pano(B, 1)}<g clip-path="url(#pb)">${sombra('s2').replace(new RegExp(NOITE, 'g'), '#4A1826')}</g></g>`
-    + beira(A, '#2C0F1B') + pano(A) + `<g clip-path="url(#fa)">${beira(A, '#5A1626') + pano(A, 1)}</g>` + `<g clip-path="url(#fa)">${grao('g5', 'clip-path="url(#pab)"')}</g>`
-    + g(`translate(${X} ${Y}) ${quem}`, aceso) + grao('g4', 'mask="url(#mf)"'), .62);
-}
-/* fim da luz dura */
