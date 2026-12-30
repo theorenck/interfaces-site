@@ -16,11 +16,13 @@ const { pessoa, SENT, EMPE, EU, gr, tra, pt, tr, ci, re } = P, W = 800, H = 600;
 /* ciclo da procrastinação 2: vem a sensação de bloqueio. A luz e a mesa ficam do outro lado do muro */
 {
   const E = 1.5, X = 236, Y = 540, luz = [640, 214], p = { q: -108, inc: 9 };
-  // bloco liso, com as duas faces das pastas da cena 1: a que olha para a luz é a clara
-  const muro = re(356, 66, 132, 474, 14, '#FC8E6C') + `<path d="M370 66H446V540H370Q356 540 356 526V80Q356 66 370 66Z" fill="#D9573A"/>`;
+  // muro: o volume é o mesmo das pastas da cena 1 (duas faces chapadas). Os tijolos são grandes e só as juntas aparecem, um tom abaixo
+  const fiada = 474 / 7, juntas = [], juntasLuz = [];
+  for (let i = 0; i < 7; i++) { const y = 66 + i * fiada; if (i) { juntas.push(`M358.5 ${y.toFixed(1)}H446`); juntasLuz.push(`M446 ${y.toFixed(1)}H485.5`); } juntas.push(`M${i % 2 ? 386 : 416} ${(y + (i ? 0 : 2.5)).toFixed(1)}V${(y + fiada - (i === 6 ? 2.5 : 0)).toFixed(1)}`); }
+  const muro = re(356, 66, 132, 474, 14, '#FC8E6C') + `<path d="M370 66H446V540H370Q356 540 356 526V80Q356 66 370 66Z" fill="#D9573A"/>` + tr(juntas.join(''), '#B9442D', 5) + tr(juntasLuz.join(''), '#E8714F', 5);
   const ela = gr(`scale(${E})`, pende(pessoa({ cor: EU, ...EMPE, ...p, cab: 8, pt: [-14, -56, -26, -6], pf: [12, -58, 8, -6], bf: alcanca(10, p, [68, -168], 39, 1), bt: [-2, 38, 4, 74] }), 24));
-  svg('e-ciclo-2', W, H, sil('sp', '#0B1518', 8) + rad('esc', luz[0], luz[1], 800, [0, '#FFFFFF'], [.3, '#FBE3BE'], [.6, '#A98F92'], [1, '#4B5468']) + rad('br', luz[0], luz[1], 260, [0, '#FFF1C4', .9], [.45, '#F7C848', .3], [1, '#F7C848', 0]),
-    sala(W, H, 480, '#8FA7A6', '#5F7E80', '#B7CBC2')
+  svg('e-ciclo-2', W, H, sil('sp', '#0B1518', 8) + rad('esc', luz[0], luz[1], 800, [0, '#FFFFFF'], [.35, '#E3D9C6'], [.7, '#8C9C9C'], [1, '#43595E']) + rad('br', luz[0], luz[1], 260, [0, '#FFF1C4', .9], [.45, '#F7C848', .3], [1, '#F7C848', 0]),
+    sala(W, H, 480, '#7FA09A', '#55777A', '#A9C3B8')
     + re(536, 398, 230, 14, 6, '#B98A5E') + re(556, 410, 14, 130, 5, '#8A5A3C') + re(734, 410, 14, 130, 5, '#8A5A3C') + re(584, 384, 96, 14, 4, '#F7F6EC') + re(592, 372, 84, 12, 4, '#C1D3BC')
     + mult(W, H, 'esc') + tela(W, H, 'br') + pt('M604 190H676L700 254H580Z', '#FFE28A') + re(636, 252, 8, 0, 0, '#243336') + tr('M640 -10V190', '#243336', 6)
     + `<g filter="url(#sp)" opacity=".6"><path d="M356 60H-40V640H300L356 540Z"/></g>` + muro
@@ -30,10 +32,10 @@ const { pessoa, SENT, EMPE, EU, gr, tra, pt, tr, ci, re } = P, W = 800, H = 600;
 /* ciclo da procrastinação 3: a culpa aumenta. A pedra pesa nas costas e a sombra dobra de tamanho */
 {
   const E = 1.6, X = 360, Y = 526, luz = [130, 90, 230], p = { q: -92, inc: 60 };
-  const pedra = gr('translate(2 -180) scale(1.28)', pt('M-52 24L-58 -14L-30 -46L16 -50L52 -22L56 18L20 40L-24 42Z', '#F7C848') + pt('M-58 -14L-30 -46L16 -50L-8 -14Z', '#FFE28A') + pt('M16 -50L52 -22L56 18L22 2L-8 -14Z', '#D9A02E') + pt('M56 18L20 40L-24 42L22 2Z', '#B98A2C'));
+  const pedra = gr('translate(2 -180) scale(1.28)', pt('M-52 24L-58 -14L-30 -46L16 -50L52 -22L56 18L20 40L-24 42Z', '#F2653F') + pt('M-58 -14L-30 -46L16 -50L-8 -14Z', '#FF9A7A') + pt('M16 -50L52 -22L56 18L22 2L-8 -14Z', '#D9573A') + pt('M56 18L20 40L-24 42L22 2Z', '#B5432C'));
   const quem = pedra + pende(pessoa({ cor: EU, ...EMPE, ...p, cab: 6, pt: [-2, -50, -26, -6], pf: [28, -56, 16, -6], bf: alcanca(10, p, [74, -50], 39, -1), bt: alcanca(-8, p, [60, -48], 39, -1) }), 34), ela = gr(`scale(${E})`, quem);
-  svg('e-ciclo-3', W, H, sil('sp', '#0B1518', 8) + rad('esc', luz[0], luz[1], 860, [0, '#FFFFFF'], [.35, '#E9D3C4'], [.7, '#9A7F92'], [1, '#4C4562']) + rad('br', luz[0], luz[1], 360, [0, '#FFE9B8', .7], [.5, '#F2926B', .18], [1, '#F2926B', 0]),
-    sala(W, H, 480, '#9A8FAE', '#6B5F86', '#BDB3CC') + projeta('so', ela, luz, { x: X, y: Y, parede: 480, longe: 130, op: .5, cor: '#2B2346', borra: 5 })
+  svg('e-ciclo-3', W, H, sil('sp', '#0B1518', 8) + rad('esc', luz[0], luz[1], 860, [0, '#FFFFFF'], [.35, '#E3D9C6'], [.7, '#8C9C9C'], [1, '#43595E']) + rad('br', luz[0], luz[1], 360, [0, '#FFE9B8', .7], [.5, '#F7C848', .18], [1, '#F7C848', 0]),
+    sala(W, H, 480, '#7FA09A', '#55777A', '#A9C3B8') + projeta('so', ela, luz, { x: X, y: Y, parede: 480, longe: 130, op: .5, cor: '#14272B', borra: 5 })
     + mult(W, H, 'esc') + tela(W, H, 'br') + gr(`translate(${X} ${Y})`, ela));
 }
 
@@ -43,8 +45,8 @@ const { pessoa, SENT, EMPE, EU, gr, tra, pt, tr, ci, re } = P, W = 800, H = 600;
   const arco = (a, b, c) => `<path d="M${no(a)}A${R} ${R} 0 0 1 ${no(b)}" fill="none" stroke="${c}" stroke-width="40"/>`, ponta = (a, c) => pt(`M${no(a, R - 46)}L${no(a, R + 46)}L${no(a + 20)}Z`, c);
   const p = { q: -108, inc: 8 }, ela = gr(`scale(${E})`, pende(pessoa({ cor: EU, ...EMPE, ...p, cab: 8, pt: [-22, -58, -44, -14, 24], pf: [26, -60, 32, -8], bf: [-8, 38, 8, 74], bt: [12, 36, 34, 66] }), 14));
   const roda = arco(20, 178, '#F2653F') + ponta(178, '#F2653F') + arco(200, 358, '#F7C848') + ponta(358, '#F7C848');
-  svg('e-ciclo-4', W, H, sil('sp', '#0B1518', 8) + rad('esc', cx, 220, 620, [0, '#FFFFFF'], [.35, '#DCE3D6'], [.7, '#8FA3A2'], [1, '#465C62']) + rad('br', cx, 230, 230, [0, '#FFF1C4', .55], [1, '#F7C848', 0]),
-    sala(W, H, 480, '#6C8F96', '#466A72', '#93B2B2') + mult(W, H, 'esc') + tela(W, H, 'br')
+  svg('e-ciclo-4', W, H, sil('sp', '#0B1518', 8) + rad('esc', cx, 220, 620, [0, '#FFFFFF'], [.35, '#E3D9C6'], [.7, '#8C9C9C'], [1, '#43595E']) + rad('br', cx, 230, 230, [0, '#FFF1C4', .55], [1, '#F7C848', 0]),
+    sala(W, H, 480, '#7FA09A', '#55777A', '#A9C3B8') + mult(W, H, 'esc') + tela(W, H, 'br')
     + `<g filter="url(#sp)" opacity=".5"><ellipse cx="${cx}" cy="540" rx="190" ry="13"/></g>` + `<g filter="url(#sp)" opacity=".28" transform="translate(26 14)">${roda}</g>` + roda
     + gr(`translate(${cx - 4} ${cy + R - 21})`, ela));
 }

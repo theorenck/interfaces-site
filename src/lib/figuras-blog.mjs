@@ -4,7 +4,7 @@ import { versao } from './capas-blog.mjs';
 const A = '#F7C848', img = (n, alt, h = 720) => `<img src="${versao(`/blog/artigos/${n}.webp`)}" alt="${alt}" width="960" height="${h}" loading="lazy">`;
 const passos = [
   ['a tarefa parece <b>enorme</b>', img('ciclo-1', 'Um homem olha para cima, na sombra de uma pilha de pastas que passa do teto')],
-  ['vem a sensação de <b>bloqueio</b>', img('ciclo-2', 'Ele encosta a mão em um muro alto. A mesa e a luz ficam do outro lado')],
+  ['vem a sensação de <b>bloqueio</b>', img('ciclo-2', 'Ele encosta a mão em um muro de tijolos. A mesa e a luz ficam do outro lado')],
   ['a <b>culpa</b> aumenta', img('ciclo-3', 'Ele anda curvado, com uma pedra enorme nas costas')],
   ['e o ciclo se <b>repete</b>', img('ciclo-4', 'Ele caminha dentro de uma roda feita de duas setas')],
 ];
