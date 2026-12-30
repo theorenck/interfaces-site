@@ -1,6 +1,7 @@
 // A segunda cena de cada artigo, 1600 x 900. node cenas-artigos.mjs <pasta>
-import { P, sil, rad, svg, projeta, ilumina, alcanca, cai, mult, tela, poltrona, vaso, monstera, sala, fio, busto, no } from './luz.mjs';
+import { P, pende, mecha, sil, rad, svg, projeta, ilumina, alcanca, cai, mult, tela, poltrona, vaso, monstera, sala, fio, busto, no } from './luz.mjs';
 const { pessoa, SENT, EMPE, EU, CTA, BENTO, LAURA, PAR, DOIS, CINCO, TRES, LUANA, gr, tra, pt, tr, ci, re } = P, W = 1600, H = 900;
+const JU = { pele: '#F0C8A8', pele2: '#D8A57F', cabelo: '#6B4C33', corte: 'ju', roupa: '#7E3145', manga: '#6A2639', calca: '#FFFFFF', calca2: '#ECEADC', calcado: 'sapatilha', sapato: '#7F9F8A', sapato2: '#6C8B77' };
 const ANA = { pele: '#F0C8A8', pele2: '#D8A57F', cabelo: '#D9A441', corte: 'rabo', roupa: '#C1D3BC', manga: '#ABBEA8', calca: '#3E565A', calca2: '#344A4E', calcado: 'tenis', sapato: '#FC7E5B', sapato2: '#F2653F' };
 // a pessoa na cena, com o lado aceso e a sombra saindo da mesma luz
 const poe = (id, pose, luz, o) => { const { x, y, e, vira = 1, parede, longe = 90, op = .5, cor = '#13242A', escuro = '#16242E', forca, extra = '' } = o; return projeta(id, gr(`scale(${e * vira} ${e})`, extra + pessoa(pose)), luz, { x, y, parede, longe, op, cor, borra: 6 }) + gr(`translate(${x} ${y}) scale(${e * vira} ${e})`, extra + ilumina(id + 'l', pessoa(pose), luz, { x, y, e, vira, q: pose.q, inc: pose.inc, escuro, forca })); };
@@ -178,18 +179,21 @@ cena('s-ciclo-emocional', BENTO); cena('s-ciclo-emocional-gui', EU);
 
 /* burnout, releitura: o gráfico de resultados é feito de velas, e quem fez os resultados está ao lado da que apagou */
 {
+const cena = (nome, QUEM, cab, dobra) => {
   const X = [612, 732, 852, 972, 1092], T = [262, 348, 440, 540, 650], L = 90, B = 800, E = 1.95, AX = 1284, AY = 818, CERA = ['#F7C848', '#F9A26C', '#FC7E5B', '#D9626B'], SOMB = ['#D9A02E', '#D97F4F', '#D65C45', '#A9465C'];
   const vela = (i) => { const x = X[i], y = T[i], m = x + L / 2, on = i < 4, c = on ? CERA[i] : '#7C8BA0', s = on ? SOMB[i] : '#5E6E88', p = on ? '#FFF1D2' : '#A9B6C6', h = B - y;
     return re(x, y, L, h, 0, s) + re(x, y, L * .62, h, 0, c) + re(x - 6, y - 6, L + 12, 26, 13, p) + tr(`M${x + 15} ${y + 10}V${y + Math.min(h - 40, 92 + i * 6)}M${x + 37} ${y + 10}V${y + 48}M${x + L - 14} ${y + 10}V${y + Math.min(h - 30, 66)}`, p, 18) + tr(`M${m} ${y - 8}V${y - 28}`, '#1E1F22', 6); };
   const chama = (i) => { const m = X[i] + L / 2, y = T[i] - 58, g = (r, k, f) => `<path d="M${m} ${y - k}L${m + r * .87} ${y - r * .5}A${r} ${r} 0 1 1 ${m - r * .87} ${y - r * .5}Z" fill="${f}" stroke="${f}" stroke-width="4" stroke-linejoin="round"/>`; return g(25, 66, '#FF9A3D') + gr('translate(0 8)', g(13, 34, '#FFF6DE')); };
   // encostada na vela que apagou, uma perna esticada, a outra dobrada, a mão solta no joelho
-  const p = { q: -16, inc: -14 }, pose = { cor: ANA, ...SENT, ...p, cab: 52, pt: [56, -19, 114, -10, -62], pf: [44, -60, 74, -6], bf: alcanca(10, p, [52, -72], 39, 1), bt: alcanca(-8, p, [-2, -8], 39, -1) }, ela = gr(`scale(${E})`, pessoa(pose));
+  const p = { q: -16, inc: -14 }, pose = { cor: QUEM, ...SENT, ...p, cab, pt: [56, -19, 114, -10, -62], pf: [44, -60, 74, -6], bf: alcanca(10, p, [52, -72], 39, 1), bt: alcanca(-8, p, [-2, -8], 39, -1) }, ela = gr(`scale(${E})`, mecha(pende(pessoa(pose), dobra), 40));
   const luzes = [0, 1, 2, 3].map((i) => ci(X[i] + L / 2, T[i] - 60, 170 - i * 14, '#FFB04A')).join('');
-  svg('s-burnout', W, H, sil('sp', '#060B18', 8) + rad('esc', 960, 330, 1150, [0, '#FFFFFF'], [.3, '#D9CFE0'], [.62, '#8E93BC'], [1, '#3E4A78']) + rad('br', 860, 300, 620, [0, '#FFC77A', .42], [.5, '#F2926B', .14], [1, '#F2926B', 0]),
+  svg(nome, W, H, sil('sp', '#060B18', 8) + rad('esc', 960, 330, 1150, [0, '#FFFFFF'], [.3, '#D9CFE0'], [.62, '#8E93BC'], [1, '#3E4A78']) + rad('br', 860, 300, 620, [0, '#FFC77A', .42], [.5, '#F2926B', .14], [1, '#F2926B', 0]),
     sala(W, H, B - 24, '#3E5080', '#2C3862', '#5C6C9C')
     + mult(W, H, 'esc') + tela(W, H, 'br') + `<g filter="url(#b40)" opacity=".4">${luzes}</g>`
     + `<g filter="url(#sp)" opacity=".5">${X.map((x, i) => `<path d="M${x + 4} ${B}H${x + L}L${x + L + 150 - i * 12} ${B + 66}H${x + 74}Z"/>`).join('')}</g>`
     + X.map((_, i) => vela(i)).join('') + [0, 1, 2, 3].map(chama).join('')
     + `<g filter="url(#b4)" opacity=".7">${tr(`M${X[4] + 54} ${T[4] - 40}C${X[4] + 20} ${T[4] - 110} ${X[4] + 96} ${T[4] - 160} ${X[4] + 58} ${T[4] - 240}C${X[4] + 24} ${T[4] - 316} ${X[4] + 98} ${T[4] - 370} ${X[4] + 66} ${T[4] - 460}`, '#AEBBD0', 12)}</g>`
     + `<g filter="url(#sp)" opacity=".6">${gr(`translate(${AX} ${AY - 4}) matrix(1 0 -.42 -.19 0 0)`, ela)}</g>` + gr(`translate(${AX} ${AY})`, ela));
+};
+cena('s-burnout-marina', CINCO, 26, 38); cena('s-burnout-ju', JU, 26, 38);
 }

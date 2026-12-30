@@ -1,7 +1,7 @@
 // Os personagens do site, tirados da cena da Avaliação, para montar ilustrações novas com o mesmo traço.
 import { readFileSync } from 'node:fs';
 const t = readFileSync(new URL('../../src/cenas/avaliacao-neuropsicologica.html', import.meta.url), 'utf8');
-const corpo = t.slice(t.indexOf('const PAL = {'), t.indexOf('const CINCO = {'));
+const corpo = t.slice(t.indexOf('const PAL = {'), t.indexOf('const CINCO = {')).replace("rabo: 'ana' }", "rabo: 'ana', ju: 'ju' }"); // a Ju só existe na cena do CTA
 const cinco = t.slice(t.indexOf('const CINCO = {'), t.indexOf('\n', t.indexOf('const CINCO = {')));
 const nomes = 'PAL,CABECA,pessoa,rosto,EMPE,SENT,SOLTO,SOLTOF,gr,tra,pt,tr,ci,re,el,n,mix,EU,CTA,BENTO,LAURA,PAR,DOIS,TRES,QUATRO,CINCO';
 const P = new Function(corpo + cinco + `\nreturn {${nomes}};`)();
