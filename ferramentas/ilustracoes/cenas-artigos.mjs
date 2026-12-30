@@ -153,13 +153,14 @@ cena('s-ciclo-emocional', BENTO); cena('s-ciclo-emocional-gui', EU);
   const alto = face('M706 734L1116 146L1190 734Z', '#5F78B4') + face('M1116 146L1478 734H1190Z', '#A3BCE4') + face('M1116 146L1012 296L1056 330L1092 300L1136 338Z', '#D5D3E6') + face('M1116 146L1136 338L1170 306L1212 326L1228 328Z', '#FFFFFF');
   const meio = face('M560 734L760 430L842 734Z', '#4F66A2') + face('M760 430L1010 734H842Z', '#8AA5D6') + face('M1020 734L1252 520L1322 734Z', '#4F66A2') + face('M1252 520L1478 734H1322Z', '#8AA5D6');
   const colo = `<path d="M462 748L480 566A62 62 0 0 1 552 511C690 536 800 612 912 748Z" fill="#435893"/>`, dobra = `<path d="M462 748L480 566A62 62 0 0 1 552 511Q572 513 594 519A62 62 0 0 0 524 574L506 748Z" fill="#E6E3EE" stroke="#E6E3EE" stroke-width="2.5"/>`;
-  const tenis = (x) => gr(`translate(${x} 846)`, pt('M-64 0V-30A20 20 0 0 1 -26 -38C-10 -22 20 -20 44 -18A22 22 0 0 1 62 0Z', '#F2653F') + re(-66, -6, 130, 14, 7, '#F7F6EC'));
+  // chinelo visto de frente: só a ponta redonda e a sola, como o calçado de frente da prancha de corpo inteiro
+  const chinelo = (x) => gr(`translate(${x} 846)`, pt('M-45 -5A45 45 0 0 1 45 -5Z', '#F2653F') + re(-46, -11, 92, 13, 6.5, '#F7F6EC'));
   svg('s-procrastinar', W, H, sil('sp', '#1A1030', 9) + rad('esc', sol[0], sol[1], 1500, [0, '#FFFFFF'], [.22, '#FFE3CC'], [.5, '#C79AA6'], [.8, '#7A6594'], [1, '#54497C']) + rad('br', sol[0], sol[1], 620, [0, '#FFF3C9', .8], [.3, '#FFD98F', .35], [1, '#F7A35C', 0]) + rad('es2', sol[0], sol[1], 1400, [0, '#FFFFFF'], [.3, '#F6E9E6'], [.65, '#CDBBD0'], [1, '#8F83AE']) + '<clipPath id="ca"><rect width="1600" height="735"/></clipPath>',
     sala(W, H, 776, '#EE9A80', '#A85F66', '#F6BFA6') + mult(W, H, 'esc') + tela(W, H, 'br') + ci(sol[0], sol[1], 84, '#FFF9E6')
     + `<g filter="url(#sp)" opacity=".55"><path d="M90 850H1500L1250 884H-60Z" fill="#000"/></g>`
     + re(92, 452, 46, 396, 18, '#A8714C') + re(1486, 612, 42, 236, 18, '#C98B5E') + re(112, 742, 1396, 48, 10, '#B98A5E') + re(130, 676, 1360, 74, 24, '#F7F0E6')
     + re(142, 566, 280, 130, 54, '#FFFBF2') + `<g clip-path="url(#ca)">${gr(T, inteira)}</g>` + alto + costura('M842 588L1150 556L1186 564') + costura('M940 434L1140 414L1268 442') + meio + costura('M640 640L800 610L914 650') + costura('M1130 662L1280 636L1392 678') + colo + costura('M600 620C690 634 770 676 826 736') + dobra
-    + re(128, 734, 1366, 46, 14, '#435893') + costura('M150 757H1474') + gr(T, gr(`translate(0 ${EMPE.q})`, bracoF)) + tr('M1116 136V56', '#F7F6EC', 8) + pt('M1118 54L1190 78L1118 102Z', '#F2653F') + tenis(250) + tenis(400) + mult(W, H, 'es2'));
+    + re(128, 734, 1366, 46, 14, '#435893') + costura('M150 757H1474') + gr(T, gr(`translate(0 ${EMPE.q})`, bracoF)) + tr('M1116 136V56', '#F7F6EC', 8) + pt('M1118 54L1190 78L1118 102Z', '#F2653F') + chinelo(232) + chinelo(338) + mult(W, H, 'es2'));
 }
 
 /* autismo, releitura: as portas são todas iguais, e uma tem a forma dela */
