@@ -52,11 +52,11 @@ const { pessoa, SENT, EMPE, EU, gr, tra, pt, tr, ci, re } = P, W = 800, H = 600;
 }
 
 /* o cérebro e a motivação: a linha acende perto do estímulo e vai apagando para trás.
-   O contorno e os sulcos são os do desenho original do post, ampliados por igual e nunca esticados: os gomos têm de continuar redondos. Ele cabe na metade de cima do crânio
+   O contorno e os sulcos são os do desenho original do post, ampliados por igual e nunca esticados (só o gomo de trás perdeu o vinco): os gomos têm de continuar redondos. Ele cabe na metade de cima do crânio
    (o círculo da cabeça, centro 398.5 348 e raio 154, sem contar o cabelo). Só linha, sem preenchimento e na frente de tudo: o contraste vem da sombra macia do topete na testa. */
 {
   const L = 800, luz = [694, 176], W = 7.6, quem = busto(EU, 372, 428, 6.7, 1);
-  const contorno = 'M22 102C2 94 0 66 18 56C14 32 40 16 58 28C70 8 102 8 112 28C136 22 156 42 148 64C164 80 156 106 134 108C128 126 102 130 90 116C78 132 50 130 44 112C36 114 26 110 22 102Z', dobras = 'M58 28C52 42 58 52 70 54M112 28C100 34 98 48 106 58M18 56C28 54 38 60 40 70M148 64C136 62 126 68 124 78M90 116C86 102 92 92 104 88M44 112C44 100 52 94 62 94';
+  const contorno = 'M18 56C14 32 40 16 58 28C70 8 102 8 112 28C136 22 156 42 148 64C164 80 156 106 134 108C128 126 102 130 90 116C78 132 50 130 44 112C30 117 14 111 7 97C0 83 4 65 18 56Z', dobras = 'M58 28C52 42 58 52 70 54M112 28C100 34 98 48 106 58M18 56C28 54 38 60 40 70M148 64C136 62 126 68 124 78M90 116C86 102 92 92 104 88M44 112C44 100 52 94 62 94';
   const molda = (d) => d.replace(/([\d.]+) ([\d.]+)/g, (_, x, y) => `${(398 + (x - 81) * 1.62).toFixed(1)} ${(292 + (y - 69.5) * 1.62).toFixed(1)}`);
   const fio2 = (d, w) => `<path d="${d}" fill="none" stroke="#fff" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`, cheio = molda(contorno);
   const traco = `<mask id="linha" maskUnits="userSpaceOnUse" x="0" y="0" width="${L}" height="${L}"><path d="${cheio}" fill="#000"/>${fio2(cheio + molda(dobras), W)}</mask>`;
