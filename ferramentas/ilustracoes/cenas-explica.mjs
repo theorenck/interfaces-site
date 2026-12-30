@@ -17,8 +17,9 @@ const { pessoa, SENT, EMPE, EU, gr, tra, pt, tr, ci, re } = P, W = 800, H = 600;
 {
   const E = 1.5, X = 236, Y = 540, luz = [640, 214], p = { q: -108, inc: 9 };
   // muro visto de perfil: só aparece a espessura dele, sem face lateral. Fiada sim, fiada não: um tijolo atravessado, depois duas cabeças de tijolo
-  const T = ['#FC7E5B', '#F2653F', '#F77350'], LM = 112, HF = 34; let muro = re(356, 64, LM, 476, 6, '#B9442D');
-  for (let i = 0; i < 14; i++) { const y = 64 + i * HF + 2, h = HF - 4, c = (n) => T[(i * 2 + n) % 3]; muro += i % 2 ? re(358, y, LM / 2 - 4, h, 5, c(0)) + re(358 + LM / 2, y, LM / 2 - 4, h, 5, c(1)) : re(358, y, LM - 4, h, 5, c(0)); }
+  const T = ['#FC7E5B', '#F2653F', '#F77350'], LM = 112, HF = 34, RT = 5; // o rejunte recua o raio do tijolo em todos os lados: quem desenha a borda do muro são os tijolos
+  let muro = re(358 + RT, 68 + RT, LM - 4 - 2 * RT, 14 * HF - 4 - 2 * RT, 0, '#B9442D');
+  for (let i = 0; i < 14; i++) { const y = 68 + i * HF, h = HF - 4, c = (n) => T[(i * 2 + n) % 3]; muro += i % 2 ? re(358, y, LM / 2 - 4, h, RT, c(0)) + re(358 + LM / 2, y, LM / 2 - 4, h, RT, c(1)) : re(358, y, LM - 4, h, RT, c(0)); }
   const ela = gr(`scale(${E})`, pende(pessoa({ cor: EU, ...EMPE, ...p, cab: 8, pt: [-14, -56, -26, -6], pf: [12, -58, 8, -6], bf: alcanca(10, p, [68, -168], 39, 1), bt: [-2, 38, 4, 74] }), 24));
   svg('e-ciclo-2', W, H, sil('sp', '#0B1518', 8) + rad('esc', luz[0], luz[1], 800, [0, '#FFFFFF'], [.35, '#E3D9C6'], [.7, '#8C9C9C'], [1, '#43595E']) + rad('br', luz[0], luz[1], 260, [0, '#FFF1C4', .9], [.45, '#F7C848', .3], [1, '#F7C848', 0]),
     sala(W, H, 480, '#7FA09A', '#55777A', '#A9C3B8')
