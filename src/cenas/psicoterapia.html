@@ -354,13 +354,13 @@ const balao = (x, y, w, h, f) => pt('M' + n(x + h / 2) + ' ' + n(y) + 'H' + n(x 
 const xicara = (f, c) => pt('M-17 -8H15V6A13 13 0 0 1 2 19H-4A13 13 0 0 1 -17 6Z', f) + tr('M15 -3H18A6 6 0 0 1 18 10H14', f, 4.5) + tr('M-8 -15Q-12 -20 -8 -25M4 -15Q0 -20 4 -25', c, 3.4);
 const ARTE = [
 () => fone(-16, 0, 1.05, -6) + balao(4, -15, 34, 21, PAL.CO) + ci(14, -4.5, 2.4, PAL.OV) + ci(21, -4.5, 2.4, PAL.OV) + ci(28, -4.5, 2.4, PAL.OV),
-() => ci(-24, 1, 12, '#4C7A95') + ci(0, -7, 19.5, '#4C7A95') + ci(23, 0, 13, '#4C7A95') + re(-24, -4, 47, 17, 0, '#4C7A95') + gr('translate(0 -6.2) scale(0.7)', tr('M-7 -8A7 7 0 1 1 3 -1.5Q0 0 0 4', PAL.OV, 4.8) + ci(0, 12, 3, PAL.OV)) + ci(-22, 20, 4.2, '#4C7A95') + ci(-31, 26.5, 2.7, '#4C7A95'),
+() => ci(-24, 1, 12, PAL.OV) + ci(0, -7, 19.5, PAL.OV) + ci(23, 0, 13, PAL.OV) + re(-24, -4, 47, 17, 0, PAL.OV) + gr('translate(0 -6.2) scale(0.7)', tr('M-7 -8A7 7 0 1 1 3 -1.5Q0 0 0 4', '#4C7A95', 4.8) + ci(0, 12, 3, '#4C7A95')) + ci(-22, 20, 4.2, PAL.OV) + ci(-31, 26.5, 2.7, PAL.OV),
 (w = 19) => { const h = lim((27 - w) / 8), c = [[0, 27, 0, 31], [-12, 19, -9, 25], [-27, 8, -19, 17], [-27, -6, -19, 6], [-27, -9, -19, -19], [-27, -20, -19, -27], [-20, -25, -15, -31], [-13, -25, -9.5, -31], [-5, -25, -4, -31], [0, -20, 0, -27], [0, -14, 0, -21]].map((p) => [mix(p[0], p[2], h), mix(p[1], p[3], h)]), p = (i, s) => n(s * c[i][0]) + ' ' + n(c[i][1]) + ' ', larg = 47 - w; return pt('M' + p(0, 1) + 'C' + p(1, 1) + p(2, 1) + p(3, 1) + 'L' + p(4, 1) + 'C' + p(5, 1) + p(6, 1) + p(7, 1) + 'C' + p(8, 1) + p(9, 1) + p(10, 1) + 'C' + p(9, -1) + p(8, -1) + p(7, -1) + 'C' + p(6, -1) + p(5, -1) + p(4, -1) + 'L' + p(3, -1) + 'C' + p(2, -1) + p(1, -1) + p(0, 1) + 'Z', PAL.CF) + re(-47, -34, larg, 68, 3, '#76608F') + re(w, -34, larg, 68, 3, '#76608F'); },
-() => fone(-25, 1, 1.05, -6) + [0, 1, 2, 3].map((i) => balao(-5 + (i % 2) * 7, -28 + i * 14.5, 32, 11.5, i % 2 ? PAL.AM : PAL.CO)).join(''),
+() => fone(-25, 1, 1.05, -6) + [0, 1, 2, 3].map((i) => balao(-5 + (i % 2) * 7, -28 + i * 14.5, 32, 11.5, i % 2 ? PAL.AM : PAL.OV)).join(''),
 () => gr('translate(0 5) scale(1.2)', xicara(PAL.SA, '#ABBEA8'))
 ];
 /* moldura igual nos quatro; a coral marca o quadro que mudou */
-const MOLD = [['#8A5A3C', '#F7F6EC'], ['#8A5A3C', '#FBF1D2'], ['#8A5A3C', PAL.BL], ['#8A5A3C', '#E6EFE2'], [PAL.CO, '#FBF1D2']];
+const MOLD = [['#3E565A', PAL.AM], ['#3E565A', '#4C7A95'], ['#3E565A', '#FBD3C2'], ['#3E565A', PAL.CO], [PAL.CO, '#FBF1D2']];
 const quadro = (k, w) => re(-56, -43, 112, 86, 8, MOLD[k][0]) + re(-47, -34, 94, 68, 3, MOLD[k][1]) + ARTE[k](w);
 const NOME = ['O que acontece', 'O que você pensa', 'O que você sente', 'O que você faz', 'Outro jeito'];
 const nome = (k, x, y, tam, o) => o <= 0 ? '' : '<text x="' + n(x) + '" y="' + n(y) + '" text-anchor="middle" font-family="\'Exo 2\', sans-serif" font-size="' + tam + '" font-weight="600" fill="' + PAL.PE + '"' + (o < 1 ? ' opacity="' + n(o * 10) / 10 + '"' : '') + '>' + NOME[k] + '</text>';
