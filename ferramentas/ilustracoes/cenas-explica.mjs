@@ -52,18 +52,15 @@ const { pessoa, SENT, EMPE, EU, gr, tra, pt, tr, ci, re } = P, W = 800, H = 600;
 }
 
 /* o cérebro e a motivação: a linha acende perto do estímulo e vai apagando para trás.
-   Desenhado para o crânio do personagem: o círculo da cabeça (centro C, raio 154), sem contar o cabelo. Os gomos correm por dentro do círculo com folga igual,
-   a base da frente para na linha dos olhos, o cerebelo fecha a nuca. Ele passa na frente de tudo, inclusive da orelha. Só linha, sem preenchimento: o contraste vem da sombra macia que o topete faz na testa. */
+   O contorno e os sulcos são os do desenho original do post, com gomos de tamanhos diferentes e o centro vazio. `molda` curva esse desenho para dentro do crânio
+   (o círculo da cabeça, centro 398.5 348 e raio 154, sem contar o cabelo): o alto acompanha o círculo, a frente para na linha dos olhos e a nuca desce um pouco.
+   O cerebelo fica discreto, atrás. Só linha, sem preenchimento e na frente de tudo: o contraste vem da sombra macia que o topete faz na testa. */
 {
-  const L = 800, luz = [694, 176], C = [398, 304], W = 7.6, quem = busto(EU, 372, 428, 6.7, 1);
-  // gomos [x, y, raio] no sentido do relógio, a partir da nuca
-  const gomos = [[294, 326, 44], [318, 278, 44], [364, 248, 43], [421, 246, 43], [471, 272, 43], [499, 316, 41], [456, 336, 39], [406, 348, 42], [350, 350, 43]], cerebelo = [309, 372, 35];
-  const bola = ([x, y, r], d, c) => `<circle cx="${x}" cy="${y}" r="${r + d}" fill="${c}"/>`;
-  // sulco: sai do encontro de dois gomos vizinhos e segue a borda de um deles para dentro
-  const encontro = ([x0, y0, r0], [x1, y1, r1]) => { const dx = x1 - x0, dy = y1 - y0, d = Math.hypot(dx, dy), a = (r0 * r0 - r1 * r1 + d * d) / (2 * d), h = Math.sqrt(r0 * r0 - a * a), P = [1, -1].map((k) => [x0 + (a * dx - k * h * dy) / d, y0 + (a * dy + k * h * dx) / d]); return P.sort((p, q) => Math.hypot(q[0] - C[0], q[1] - C[1]) - Math.hypot(p[0] - C[0], p[1] - C[1]))[0]; };
-  const sulco = (k, lado, abre) => { const n = (k + 1) % gomos.length, [x, y] = encontro(gomos[k], gomos[n]), [cx, cy, r] = gomos[lado > 0 ? k : n], a = Math.atan2(y - cy, x - cx) + lado * abre; return `M${x.toFixed(1)} ${y.toFixed(1)}A${r} ${r} 0 0 ${lado > 0 ? 1 : 0} ${(cx + r * Math.cos(a)).toFixed(1)} ${(cy + r * Math.sin(a)).toFixed(1)}`; };
-  const dobras = sulco(0, 1, 1.05) + sulco(1, -1, 1.1) + sulco(2, 1, 1.35) + sulco(3, -1, 1) + sulco(4, 1, .85) + sulco(5, -1, 1) + sulco(6, 1, 1) + sulco(7, -1, 1.05) + 'M346 304C358 318 380 318 392 304C402 291 420 291 430 304';
-  const traco = `<mask id="linha" maskUnits="userSpaceOnUse" x="0" y="0" width="${L}" height="${L}">${bola(cerebelo, W / 2, '#fff') + bola(cerebelo, -W / 2, '#000')}${gomos.map((c) => bola(c, W / 2, '#fff')).join('') + gomos.map((c) => bola(c, -W / 2, '#000')).join('')}<ellipse cx="398" cy="300" rx="96" ry="52" fill="#000"/><path d="${dobras}" fill="none" stroke="#fff" stroke-width="${W}" stroke-linecap="round" stroke-linejoin="round"/></mask>`;
+  const L = 800, luz = [694, 176], W = 7.6, quem = busto(EU, 372, 428, 6.7, 1);
+  const contorno = 'M22 102C2 94 0 66 18 56C14 32 40 16 58 28C70 8 102 8 112 28C136 22 156 42 148 64C164 80 156 106 134 108C128 126 102 130 90 116C78 132 50 130 44 112C36 114 26 110 22 102Z', dobras = 'M58 28C52 42 58 52 70 54M112 28C100 34 98 48 106 58M18 56C28 54 38 60 40 70M148 64C136 62 126 68 124 78M90 116C86 102 92 92 104 88M44 112C44 100 52 94 62 94';
+  const molda = (d) => d.replace(/([\d.]+) ([\d.]+)/g, (_, x, y) => { const dx = (x - 81) * 1.76, t = (y - 13) / 112; return `${(398 + dx).toFixed(1)} ${(207 + t * 174 + .0021 * dx * dx * (1 - t) - .07 * dx).toFixed(1)}`; });
+  const fio2 = (d, w) => `<path d="${d}" fill="none" stroke="#fff" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`, cheio = molda(contorno);
+  const traco = `<mask id="linha" maskUnits="userSpaceOnUse" x="0" y="0" width="${L}" height="${L}">${fio2('M276 356C266 388 290 412 318 407C334 404 343 394 345 376', W)}${fio2('M289 384C301 391 316 389 328 381', 4.5)}<path d="${cheio}" fill="#000"/>${fio2(cheio + molda(dobras), W)}</mask>`;
   const linha = `<g mask="url(#linha)"><rect width="${L}" height="${L}" fill="url(#ac)"/></g>`;
   svg('e-cerebro', L, L, sil('sp', '#8A4A14', 13) + sil('pen', '#FFFFFF', 0) + rad('esc', luz[0], luz[1], 950, [0, '#FFFFFF'], [.45, '#F6DDB4'], [1, '#A8653A']) + rad('br', luz[0], luz[1], 330, [0, '#FFF6D8', .85], [.4, '#FFE28A', .3], [1, '#FFE28A', 0])
     + rad('ac', 540, 270, 300, [0, '#FFFBEA'], [.4, '#FFE28A'], [.72, '#FFB070'], [1, '#F2805C']) + rad('pn', 430, 225, 220, [0, '#AE8064'], [.4, '#B98C6E'], [.74, '#EAD6C4'], [1, '#FFFFFF']) + traco,
