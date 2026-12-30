@@ -152,7 +152,7 @@ cena('s-ciclo-emocional', BENTO); cena('s-ciclo-emocional-gui', EU);
   const ma = 'M1015.5 538.0L1020.0 551.3C1052.9 647.8 908 648 908 726C904 814 966 848 1116 850C1306 854 1446 838 1690 852', LM = 92, faixa = (c, x = '') => `<path d="${ma}" fill="none" stroke="${c}" stroke-width="${LM}" ${x}/>`;
   // a primeira carreira: seis malhas em esquadro com a agulha; a primeira e a última acabam rentes aos lados da manta
   const [U, N] = [[-0.9466, 0.3225], [0.3225, 0.9466]], meio = [1010.0, 521.9], noFio = (i) => { const k = 41.5 - i * 16.6; return [meio[0] + U[0] * k, meio[1] + U[1] * k]; };
-  const malhas = [0, 1, 2, 3, 4, 5].map((i) => { const [x, y] = noFio(i), p = (s) => (x + N[0] * s).toFixed(1) + ' ' + (y + N[1] * s).toFixed(1); return tr(`M${p(-8)}L${p(23)}`, i < 3 ? CO[[2, 0, 1][i]] : '#F08D6A', 9); }).join('');
+  const malhas = (quais) => quais.map((i) => { const [x, y] = noFio(i), p = (s) => (x + N[0] * s).toFixed(1) + ' ' + (y + N[1] * s).toFixed(1); return tr(`M${p(-8)}L${p(23)}`, CO[[2, 0, 1][i] ?? 0], 9); }).join('');
   const T = `translate(${X} ${Y}) scale(${-E} ${E})`, corpo = inteira.slice(0, onde[0]) + (onde.length > 1 ? agulha(...A2) : '') + inteira.slice(onde[0]);
   // o braço da frente sai de novo por cima da manta; a agulha dele passa sobre a manga, e a mão fecha por cima
   const bracoF = inteira.slice(corte).match(/^<circle[^>]*><\/circle><path[^>]*><\/path>/)[0];
@@ -162,6 +162,6 @@ cena('s-ciclo-emocional', BENTO); cena('s-ciclo-emocional-gui', EU);
     + `<g filter="url(#sp)" opacity=".34" transform="translate(-12 34)">${nos.map((d) => linha(d, '#000')).join('')}</g>` + `<g filter="url(#sp)" opacity=".45"><ellipse cx="${X + 20}" cy="${Y + 2}" rx="190" ry="12"/></g>`
     + gr(T, poltronaG + corpo)
     + `<g filter="url(#sp)" opacity=".4" transform="translate(8 16)">${faixa('#000')}</g>` + faixa(CO[0]) + faixa(CO[1], 'stroke-dasharray="44 132" stroke-dashoffset="-44"') + faixa(CO[2], 'stroke-dasharray="44 132" stroke-dashoffset="-132"')
-    + gr(T, gr(`translate(0 ${p.q})`, bracoF + agulha(...A1) + bracoF.match(/^<circle[^>]*><\/circle>/)[0]))
-    + mult(W, H, 'esc') + tela(W, H, 'br') + nos.map((d, i) => linha(d, CO[i])).join('') + malhas);
+    + gr(T, gr(`translate(0 ${p.q})`, bracoF + agulha(...A1) + bracoF.match(/^<circle[^>]*><\/circle>/)[0])) + malhas([3, 4, 5]) // debaixo da luz, no mesmo tom da manta
+    + mult(W, H, 'esc') + tela(W, H, 'br') + nos.map((d, i) => linha(d, CO[i])).join('') + malhas([0, 1, 2]));
 }
