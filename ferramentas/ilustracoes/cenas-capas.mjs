@@ -15,7 +15,7 @@ for (const [QUEM, SUF] of [[BENTO, ''], [{ ...BENTO, cabelo: TRES.cabelo, corte:
   svg('ciclo-emocional' + SUF, W, H, sil('sp', '#2C4540', 5) + rad('esc', 900, 120, 1000, [0, '#FFFBEA'], [.35, '#E6DDBE'], [.7, '#9DB3A6'], [1, '#557A78']) + rad('br', 900, 110, 380, [0, '#FFF1C0', .8], [1, '#F7C848', 0]),
     sala(W, H, 500, '#C1D3BC', '#9DB79A', '#E3ECDF')
     + projeta('so', gr(`scale(${E})`, pessoa(pose)) + gr(`translate(${384 - X} ${206 - Y})`, rocha), luz, { x: X, y: Y, parede: 500, longe: 75, op: .5, cor: '#1F3A3A' }) + chao(X - 4, Y, 70, -1, 30)
-    + gr(`translate(${X} ${Y}) scale(${E})`, ilumina('il', pessoa(pose).replace(/#8E938A/g, '#8A979E'), luz, { x: X, y: Y, e: E, q: pose.q, inc: pose.inc, escuro: '#23324A' }) + gr('translate(31 -76)', (re(-26, -8, 52, 36, 6, '#8A5A3C') + re(-26, 4, 52, 4, 0, '#6B4C33') + tr('M-10 -8V-15H10V-8', '#6B4C33', 4) + re(-5, 1, 10, 10, 2, '#F7C848'))))
+    + gr(`translate(${X} ${Y}) scale(${E})`, ilumina('il', pessoa(pose).replaceAll(TRES.cabelo, BENTO.cabelo), luz, { x: X, y: Y, e: E, q: pose.q, inc: pose.inc, escuro: '#23324A' }) + gr('translate(31 -76)', (re(-26, -8, 52, 36, 6, '#8A5A3C') + re(-26, 4, 52, 4, 0, '#6B4C33') + tr('M-10 -8V-15H10V-8', '#6B4C33', 4) + re(-5, 1, 10, 10, 2, '#F7C848'))))
     + gr(pedra, rocha) + mult(W, H, 'esc') + tela(W, H, 'br'));
   recorte('homem-com-pedra-e-pasta' + SUF, W, H, gr(`translate(${X} ${Y}) scale(${E})`, (pessoa(pose)) + gr('translate(31 -76)', (re(-26, -8, 52, 36, 6, '#8A5A3C') + re(-26, 4, 52, 4, 0, '#6B4C33') + tr('M-10 -8V-15H10V-8', '#6B4C33', 4) + re(-5, 1, 10, 10, 2, '#F7C848')))) + gr(pedra, rocha));
 }
