@@ -51,13 +51,24 @@ const { pessoa, SENT, EMPE, EU, gr, tra, pt, tr, ci, re } = P, W = 800, H = 600;
     + gr(`translate(${cx - 4} ${cy + R - 21})`, ela));
 }
 
-/* o cérebro e a motivação: a linha só acende perto do estímulo e vai apagando para trás.
-   O crânio do personagem é o círculo da cabeça (raio 23), sem contar o cabelo. O cérebro fica na metade de cima dele, da testa à nuca, com a base da linha dos olhos até atrás da orelha. Só linha, sem preenchimento. */
+/* o cérebro e a motivação: a linha acende perto do estímulo e vai apagando para trás.
+   Desenhado para o crânio do personagem: o círculo da cabeça (centro C, raio 154), sem contar o cabelo. Os gomos correm por dentro do círculo com folga igual,
+   a base da frente para na linha dos olhos, o cerebelo desce atrás da orelha. Só linha, sem preenchimento: o contraste vem da sombra macia que o topete faz na testa. */
 {
-  const L = 800, luz = [694, 176], T = 'translate(396 292) rotate(-14) scale(1.5) translate(-80 -70)';
-  const contorno = 'M22 102C2 94 0 66 18 56C14 32 40 16 58 28C70 8 102 8 112 28C136 22 156 42 148 64C164 80 156 106 134 108C128 126 102 130 90 116C78 132 50 130 44 112C36 114 26 110 22 102Z', dobras = 'M58 28C52 42 58 52 70 54M112 28C100 34 98 48 106 58M18 56C28 54 38 60 40 70M148 64C136 62 126 68 124 78M90 116C86 102 92 92 104 88M44 112C44 100 52 94 62 94', quem = busto(EU, 372, 428, 6.7, 1);
-  svg('e-cerebro', L, L, sil('sp', '#8A4A14', 13) + rad('esc', luz[0], luz[1], 950, [0, '#FFFFFF'], [.45, '#F6DDB4'], [1, '#A8653A']) + rad('br', luz[0], luz[1], 330, [0, '#FFF6D8', .85], [.4, '#FFE28A', .3], [1, '#FFE28A', 0]) + rad('ac', 196, 40, 205, [0, '#FFFBEA'], [.38, '#FFE28A'], [.66, '#C9825A'], [1, '#8A5648']),
-    re(0, 0, L, L, 0, '#F7C065') + `<g filter="url(#sp)" opacity=".5" transform="translate(-46 26)">${quem}</g>` + quem + mult(L, L, 'esc') + tela(L, L, 'br')
-    + `<clipPath id="orelha"><path clip-rule="evenodd" d="M0 0H800V800H0ZM331.5 375a33.5 33.5 0 1 0 67 0a33.5 33.5 0 1 0 -67 0Z"/></clipPath><g clip-path="url(#orelha)"><g transform="${T}"><g filter="url(#b10)" opacity=".5"><path d="${contorno}${dobras}" fill="none" stroke="url(#ac)" stroke-width="8"/></g><path d="${contorno}${dobras}" fill="none" stroke="url(#ac)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></g>`
+  const L = 800, luz = [694, 176], C = [398.5, 348], RO = 106, RG = 36, W = 7.6, g = Math.PI / 180, quem = busto(EU, 372, 428, 6.7, 1);
+  const noC = (a, r) => [C[0] + r * Math.cos(a * g), C[1] + r * Math.sin(a * g)], ANG = [186, 217, 248, 279, 310, 341];
+  const gomos = [...ANG.map((a) => [...noC(a, RO), RG]), [446, 320, 32], [396, 306, 36], [346, 308, 36]], cerebelo = [303, 374, 29];
+  const bola = ([x, y, r], d, c) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r + d}" fill="${c}"/>`;
+  // sulco: sai do encontro de dois gomos e segue a borda de um deles para dentro
+  const sulco = (k, lado, abre) => { const m = (ANG[k] + ANG[k + 1]) / 2, d = (ANG[k + 1] - ANG[k]) / 2 * g, q = RO * Math.cos(d) + Math.sqrt(RG * RG - (RO * Math.sin(d)) ** 2), [x, y] = noC(m, q), c = gomos[lado > 0 ? k : k + 1], a = Math.atan2(y - c[1], x - c[0]) + lado * abre; return `M${x.toFixed(1)} ${y.toFixed(1)}A${RG} ${RG} 0 0 ${lado > 0 ? 1 : 0} ${(c[0] + RG * Math.cos(a)).toFixed(1)} ${(c[1] + RG * Math.sin(a)).toFixed(1)}`; };
+  const dobras = sulco(0, 1, 1.05) + sulco(1, -1, 1.25) + sulco(2, 1, 1.3) + sulco(3, -1, 1.05) + sulco(4, 1, 1.15) + 'M473 337C466 312 440 303 414 309C396 313 384 306 382 292';
+  const folhas = 'M287 386C297 390 309 390 318 386';
+  const traco = `<mask id="linha" maskUnits="userSpaceOnUse" x="0" y="0" width="${L}" height="${L}">${bola(cerebelo, W / 2, '#fff') + bola(cerebelo, -W / 2, '#000')}<path d="${folhas}" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>${gomos.map((c) => bola(c, W / 2, '#fff')).join('') + gomos.map((c) => bola(c, -W / 2, '#000')).join('')}<ellipse cx="402" cy="288" rx="92" ry="34" fill="#000"/><path d="${dobras}" fill="none" stroke="#fff" stroke-width="${W}" stroke-linecap="round" stroke-linejoin="round"/><circle cx="365" cy="375" r="33.5" fill="#000"/></mask>`;
+  const linha = `<g mask="url(#linha)"><rect width="${L}" height="${L}" fill="url(#ac)"/></g>`;
+  svg('e-cerebro', L, L, sil('sp', '#8A4A14', 13) + sil('pen', '#FFFFFF', 0) + rad('esc', luz[0], luz[1], 950, [0, '#FFFFFF'], [.45, '#F6DDB4'], [1, '#A8653A']) + rad('br', luz[0], luz[1], 330, [0, '#FFF6D8', .85], [.4, '#FFE28A', .3], [1, '#FFE28A', 0])
+    + rad('ac', 540, 270, 300, [0, '#FFFBEA'], [.4, '#FFE28A'], [.72, '#FFB070'], [1, '#F2805C']) + rad('pn', 430, 225, 220, [0, '#AE8064'], [.4, '#B98C6E'], [.74, '#EAD6C4'], [1, '#FFFFFF']) + traco,
+    re(0, 0, L, L, 0, '#F7C065') + `<g filter="url(#sp)" opacity=".5" transform="translate(-46 26)">${quem}</g>` + quem + mult(L, L, 'esc')
+    + `<mask id="so" maskUnits="userSpaceOnUse" x="0" y="0" width="${L}" height="${L}"><g filter="url(#pen)">${quem}</g></mask><rect width="${L}" height="${L}" fill="url(#pn)" mask="url(#so)" style="mix-blend-mode:multiply"/>` + tela(L, L, 'br')
+    + `<g filter="url(#b10)" opacity=".6">${linha}</g>` + linha
     + pt(`M${luz[0]} ${luz[1] - 62}Q${luz[0] + 9} ${luz[1] - 9} ${luz[0] + 62} ${luz[1]}Q${luz[0] + 9} ${luz[1] + 9} ${luz[0]} ${luz[1] + 62}Q${luz[0] - 9} ${luz[1] + 9} ${luz[0] - 62} ${luz[1]}Q${luz[0] - 9} ${luz[1] - 9} ${luz[0]} ${luz[1] - 62}Z`, '#FFFBEA'));
 }
