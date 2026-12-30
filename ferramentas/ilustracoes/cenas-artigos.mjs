@@ -1,5 +1,5 @@
 // A segunda cena de cada artigo, 1600 x 900. node cenas-artigos.mjs <pasta>
-import { P, sil, rad, svg, projeta, ilumina, alcanca, cai, mult, tela, poltrona, vaso, sala, fio, busto, no } from './luz.mjs';
+import { P, sil, rad, svg, projeta, ilumina, alcanca, cai, mult, tela, poltrona, vaso, monstera, sala, fio, busto, no } from './luz.mjs';
 const { pessoa, SENT, EMPE, EU, CTA, BENTO, LAURA, PAR, DOIS, CINCO, TRES, LUANA, gr, tra, pt, tr, ci, re } = P, W = 1600, H = 900;
 const ANA = { pele: '#F0C8A8', pele2: '#D8A57F', cabelo: '#D9A441', corte: 'rabo', roupa: '#C1D3BC', manga: '#ABBEA8', calca: '#3E565A', calca2: '#344A4E', calcado: 'tenis', sapato: '#FC7E5B', sapato2: '#F2653F' };
 // a pessoa na cena, com o lado aceso e a sombra saindo da mesma luz
@@ -160,4 +160,34 @@ cena('s-ciclo-emocional', BENTO); cena('s-ciclo-emocional-gui', EU);
     + re(92, 452, 46, 396, 18, '#A8714C') + re(1486, 612, 42, 236, 18, '#C98B5E') + re(112, 742, 1396, 48, 10, '#B98A5E') + re(130, 676, 1360, 74, 24, '#F7F0E6')
     + re(142, 566, 280, 130, 54, '#FFFBF2') + `<g clip-path="url(#ca)">${gr(T, inteira)}</g>` + alto + costura('M842 588L1150 556L1186 564') + costura('M940 434L1140 414L1268 442') + meio + costura('M640 640L800 610L914 650') + costura('M1130 662L1280 636L1392 678') + colo + costura('M600 620C690 634 770 676 826 736') + dobra
     + re(128, 734, 1366, 46, 14, '#435893') + costura('M150 757H1474') + gr(T, gr(`translate(0 ${EMPE.q})`, bracoF)) + tr('M1116 136V56', '#F7F6EC', 8) + pt('M1118 54L1190 78L1118 102Z', '#F2653F') + tenis(250) + tenis(400) + mult(W, H, 'es2'));
+}
+
+/* autismo, releitura: as portas são todas iguais, e uma tem a forma dela */
+{
+  const E = 2.25, X = 600, Y = 824, BX = 1120, BY = 706, luz = [BX + 60, 470], V = '#C1D3BC', M = '#8FAE97', D = '#5F7F6E';
+  const planta = gr('translate(82 -40) scale(.4)', monstera([[-52, -250, 34, .74, M, D], [84, -262, -50, .76, M, D], [16, -346, -8, .78, V, M], [122, -168, -80, .72, V, M], [46, -178, -24, .8, V, M]]));
+  const pose = { cor: CTA, ...EMPE, fone: '#76608F', pt: [-22, -58, -44, -12, 20], pf: [24, -60, 30, -6], q: -110, inc: 3, bf: [18, 34, 62, 40], bt: [22, 32, 66, 34], frente: planta }, ela = gr(`scale(${E})`, pessoa(pose)), forma = gr(`translate(${BX} ${BY})`, ela);
+  const porta = (x) => re(x - 14, 180, 218, 526, 6, '#8E4A52') + re(x, 194, 190, 512, 0, '#B9666A') + re(x + 26, 226, 138, 186, 6, '#A3565E') + re(x + 26, 446, 138, 222, 6, '#A3565E') + ci(x + 168, 442, 9, '#F7C848');
+  svg('s-tea-adultos', W, H, sil('sp', '#2B0F22', 7) + sil('va', '#FFF6DC', .6) + sil('hl', '#FFE3AE', 34) + sil('ch', '#FFE9BE', 3.5) + rad('esc', luz[0], luz[1], 1250, [0, '#FFFFFF'], [.25, '#FFE6D6'], [.55, '#C99AA6'], [1, '#5C3E66']) + rad('br', luz[0], luz[1], 620, [0, '#FFE3AE', .5], [.45, '#FFC79A', .18], [1, '#FC7E5B', 0]),
+    sala(W, H, 706, '#D9806F', '#9C4B58', '#EFA58E') + porta(-70) + porta(178) + porta(426) + porta(1512)
+    + mult(W, H, 'esc') + tela(W, H, 'br')
+    + `<g filter="url(#hl)" opacity=".9">${forma}</g>` + `<g filter="url(#ch)" opacity=".6">${gr(`translate(${BX} ${BY}) matrix(1 0 .5 -.31 0 0)`, ela)}</g>` + `<g filter="url(#va)">${forma}</g>`
+    + `<g filter="url(#sp)" opacity=".5">${gr(`translate(${X} ${Y - 4}) matrix(1 0 1.2 -.13 0 0)`, ela)}</g>` + gr(`translate(${X} ${Y})`, ela));
+}
+
+/* burnout, releitura: o gráfico de resultados é feito de velas, e quem fez os resultados está ao lado da que apagou */
+{
+  const X = [690, 834, 978, 1122, 1266], T = [262, 348, 440, 540, 660], L = 102, B = 800, E = 1.42, AX = 1406, AY = 812, CERA = ['#F7C848', '#F9A26C', '#FC7E5B', '#D9626B'], SOMB = ['#D9A02E', '#D97F4F', '#D65C45', '#A9465C'];
+  const vela = (i) => { const x = X[i], y = T[i], m = x + L / 2, on = i < 4, c = on ? CERA[i] : '#7C8BA0', s = on ? SOMB[i] : '#5E6E88', p = on ? '#FFF1D2' : '#A9B6C6', h = B - y;
+    return re(x, y, L, h, 0, s) + re(x, y, L * .62, h, 0, c) + re(x - 6, y - 6, L + 12, 26, 13, p) + tr(`M${x + 16} ${y + 10}V${y + Math.min(h - 40, 92 + i * 6)}M${x + 40} ${y + 10}V${y + 48}M${x + 88} ${y + 10}V${y + Math.min(h - 30, 66)}`, p, 20) + tr(`M${m} ${y - 8}V${y - 28}`, '#1E1F22', 6); };
+  const chama = (i) => { const m = X[i] + L / 2, y = T[i] - 58, g = (r, k, f) => `<path d="M${m} ${y - k}L${m + r * .87} ${y - r * .5}A${r} ${r} 0 1 1 ${m - r * .87} ${y - r * .5}Z" fill="${f}" stroke="${f}" stroke-width="4" stroke-linejoin="round"/>`; return g(25, 66, '#FF9A3D') + gr('translate(0 8)', g(13, 34, '#FFF6DE')); };
+  const pose = { cor: ANA, ...SENT, q: -20, pt: [46, -62, 58, -6], pf: [56, -62, 70, -6], inc: 13, cab: 38, bt: [30, 24, 66, 40], bf: [20, 33, 60, 32] }, ela = gr(`scale(${E})`, pessoa(pose));
+  const luzes = [0, 1, 2, 3].map((i) => ci(X[i] + L / 2, T[i] - 60, 170 - i * 14, '#FFB04A')).join('');
+  svg('s-burnout', W, H, sil('sp', '#060B18', 8) + rad('esc', 960, 330, 1150, [0, '#FFFFFF'], [.3, '#D9CFE0'], [.62, '#8E93BC'], [1, '#3E4A78']) + rad('br', 900, 300, 620, [0, '#FFC77A', .42], [.5, '#F2926B', .14], [1, '#F2926B', 0]),
+    sala(W, H, B - 24, '#3E5080', '#2C3862', '#5C6C9C')
+    + mult(W, H, 'esc') + tela(W, H, 'br') + `<g filter="url(#b40)" opacity=".4">${luzes}</g>`
+    + `<g filter="url(#sp)" opacity=".5">${X.map((x, i) => `<path d="M${x + 4} ${B}H${x + L}L${x + L + 150 - i * 12} ${B + 66}H${x + 74}Z"/>`).join('')}</g>`
+    + X.map((_, i) => vela(i)).join('') + [0, 1, 2, 3].map(chama).join('')
+    + `<g filter="url(#b4)" opacity=".7">${tr(`M${X[4] + 54} ${T[4] - 40}C${X[4] + 20} ${T[4] - 110} ${X[4] + 96} ${T[4] - 160} ${X[4] + 58} ${T[4] - 240}C${X[4] + 24} ${T[4] - 316} ${X[4] + 98} ${T[4] - 370} ${X[4] + 66} ${T[4] - 460}`, '#AEBBD0', 12)}</g>`
+    + `<g filter="url(#sp)" opacity=".6">${gr(`translate(${AX} ${AY - 4}) matrix(1 0 -1.1 -.24 0 0)`, ela)}</g>` + gr(`translate(${AX} ${AY})`, ela));
 }
