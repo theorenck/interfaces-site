@@ -21,7 +21,7 @@ for f,n,t in C:
     m.save(q,quality=93);s=pag()
     img(s,q,0,0,1600,900,t) if f in('noite','juntas','porta') else img(s,q,430,40,1130,820,t)
     if f not in('noite','juntas','porta'): tx(s,t,40,360,360,24)
-R=['mulher-reclinada-celular','mulher-no-computador','mulher-em-pe','sombra-com-pedra','busto-tdah','busto-tea','busto-tdah-e-tea','busto-mulher-ruiva','homem-com-pedra-e-pasta','homem-sentado-celular','rapaz-com-mapa','mulher-com-fone','mulher-caminhando','mulher-exausta-na-mesa','pista-infinita','janela-de-navegador']
+R=['mulher-reclinada-celular','mulher-no-computador','mulher-em-pe','busto-tdah','busto-tea','busto-tdah-e-tea','busto-mulher-ruiva','homem-com-pedra-e-pasta','homem-sentado-celular','rapaz-com-mapa','mulher-com-fone','mulher-caminhando','mulher-exausta-na-mesa','pista-infinita','janela-de-navegador']
 for k in range(0,16,4):
     s=pag()
     for j,n in enumerate(R[k:k+4]):

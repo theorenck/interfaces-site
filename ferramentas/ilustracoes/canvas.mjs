@@ -2,7 +2,6 @@
 // node canvas.mjs <pasta> pranchas.json  -> uma prancha .dc.html por cena ou recorte; pranchas.json diz o nome, a medida e a parte de cada uma
 import { readFileSync, writeFileSync } from 'node:fs';
 import P from './personagens.mjs';
-import versoes from './versoes.mjs';
 const aqui = (f) => readFileSync(new URL(f, import.meta.url), 'utf8'), S = process.argv[2], med = JSON.parse(readFileSync(process.argv[3], 'utf8'));
 const site = aqui('../../src/cenas/avaliacao-neuropsicologica.html');
 let gente = site.slice(site.indexOf('const PAL = {'), site.indexOf('const CINCO = {')) + site.slice(site.indexOf('const CINCO = {'), site.indexOf('\n', site.indexOf('const CINCO = {'))) + "\nconst LUANA = { ...QUATRO, corte: 'solto' };";
@@ -18,7 +17,7 @@ const cabecas = (c) => { const q = {}; for (const k in COR) if (new RegExp(`\\b$
 const lista = [];
 for (const d of med) {
   const [ini, b] = d.alvo.reduce(([i, x], n) => [blocos[n][0], x.includes(blocos[n][1]) ? x : (x + '\n' + blocos[n][1]).trim()], ['', '']);
-  const codigo = (b.includes('versoes.') && d.alvo[0] === 'sombra-estudo' ? 'const versoes = ' + JSON.stringify(versoes) + ';\n' : /versoes\./.test(b) ? 'const versoes = {};\n' : '') + ini + '\n' + b, ger = gente.replace(/const CABECA = \{.*?\};\n/, () => cabecas(codigo));
+  const codigo = ini + '\n' + b, ger = gente.replace(/const CABECA = \{.*?\};\n/, () => cabecas(codigo));
   const [x, y, w, h] = d.caixa, props = { ...(d.props || {}), $preview: { width: d.pw || d.w, height: d.ph || d.h } };
   const fonte = `/* QUEM: a pessoa do site, com as cabeças desta cena. É a mesma da R9Avaliacao */
 ${ger}
