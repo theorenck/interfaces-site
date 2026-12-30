@@ -1,6 +1,6 @@
 /* Filma as aberturas de serviço, desenhadas por ilustracoes/cenas-servicos.mjs, e grava em public/img, para cada página:
    abertura-<página>.webp (o fim da cena), abertura-<página>-0.webp (o primeiro quadro) e abertura-<página>.mp4, cada um também em -640.
-   Uso, na raiz do repositório: node ferramentas/abertura-servicos.mjs <pasta de rascunho>. Precisa de ffmpeg, playwright-core e Chrome (variáveis FFMPEG e CHROME, se estiverem fora do lugar comum), porque os filtros de luz dependem do navegador. */
+   Uso, na raiz do repositório: node ferramentas/abertura-servicos.mjs <pasta de rascunho> [páginas]. Sem páginas, refaz as quatro. Precisa de ffmpeg, playwright-core e Chrome (variáveis FFMPEG e CHROME, se estiverem fora do lugar comum), porque os filtros de luz dependem do navegador. */
 import { execFile, execFileSync } from 'node:child_process';
 import { mkdirSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { promisify } from 'node:util';
@@ -8,7 +8,7 @@ import { createRequire } from 'node:module';
 import sharp from 'sharp';
 const { chromium } = createRequire(process.cwd() + '/')(process.env.PLAYWRIGHT || 'playwright-core');
 const QPS = 25, pasta = process.argv[2], roda = promisify(execFile), ffmpeg = process.env.FFMPEG || 'ffmpeg';
-const paginas = ['avaliacao-neuropsicologica', 'psicoterapia', 'psiquiatria', 'tutoria'];
+const paginas = process.argv[3] ? process.argv.slice(3) : ['avaliacao-neuropsicologica', 'psicoterapia', 'psiquiatria', 'tutoria'];
 for (const p of paginas) rmSync(`${pasta}/${p}`, { recursive: true, force: true });
 mkdirSync(pasta, { recursive: true });
 execFileSync('node', ['ferramentas/ilustracoes/cenas-servicos.mjs', pasta, QPS]);

@@ -43,7 +43,7 @@ cenas.psicoterapia = (s, nome) => {
   const mesa = gr(`translate(${X} ${Y + 8 * B}) scale(${B})`, re(-26, -58, 52, 8, 4, '#8A5A3C') + re(-4, -52, 8, 50, 3, '#8A5A3C') + re(-16, -6, 32, 6, 3, '#8A5A3C') + re(-17, -78, 15, 20, 4, PAL.BR) + pt('M12 -58C2 -70 4 -86 10 -92C16 -84 20 -70 14 -58Z', PAL.SA) + pt('M12 -62C16 -74 24 -80 30 -80C28 -70 22 -62 14 -58Z', '#6C8B77') + re(4, -66, 18, 10, 3, PAL.CF));
   const pa = (id, g, x) => acende(id, g, [x, 760], luz, 16, .24, '#1C2A38'), o1 = { x: X - D, y: Y, e: B }, o2 = { x: X + D, y: Y, e: B, vira: -1 }, G = { forca: .36, borda: 9 };
   svg(nome, F, F, RS + CT + suave(),
-    sala(R, '#D1DECC', '#A3B99F', '#E6EFE2') + vago + quadros
+    sala(R, '#D1DECC', '#889F85', '#E6EFE2') + vago + quadros
     + sombra('s1', c1, luz, { ...o1, parede: R, ...LEVE }) + sombra('s2', c2, luz, { ...o2, parede: R, ...LEVE })
     + el(X, Y + 10 * B, 186 * B, 13 * B, PAL.CO) + el(X, Y + 10 * B, 164 * B, 9.5 * B, '#F6A98D') + chaoS([X - D, Y + 20, 260], [X + D, Y + 20, 260], [X, Y + 18, 90, 10])
     + pa('m1', mesa, X) + pa('p1', polt(-1, RX, 0), X - D) + pa('p2', polt(1, AM, 0), X + D)
@@ -61,7 +61,7 @@ cenas.psiquiatria = (s, nome) => {
   const o1 = { x: px(mix(560, 742, v)), y: Y, e: E }, o2 = { x: px(1000), y: Y, e: E, vira: -1 }, G = { forca: .36, borda: 9, escuro: '#3A2430' };
   const porta = re(PX - 18 * z, PT - 18 * z, PL + 36 * z, R - PT + 18 * z, 6, '#F7F6EC') + re(PX, PT, PL, R - PT, 0, '#B98A5E') + gr(tra(PX + PL / 2, py(656 - 416 * .72), 2.1 * z), pt(FOLHA, '#F7F6EC')) + ci(PX + PL - 26 * z, py(656 - 416 * .46), 9 * z, '#F7F6EC');
   svg(nome, F, F, RS + CT + suave('#A08C92'),
-    sala(R, '#FBE7DC', '#F2B79F', '#F7F6EC') + `<g filter="url(#rs)" opacity=".16" transform="translate(0 6)">${re(PX - 18 * z, PT - 18 * z, PL + 36 * z, R - PT + 14 * z, 6, '#000')}</g>` + porta
+    sala(R, '#FBE7DC', '#DC9A82', '#F7F6EC') + `<g filter="url(#rs)" opacity=".16" transform="translate(0 6)">${re(PX - 18 * z, PT - 18 * z, PL + 36 * z, R - PT + 14 * z, 6, '#000')}</g>` + porta
     + sombra('s1', ele, luz, { ...o1, parede: R, ...LEVE, cor: '#4A2630' }) + sombra('s2', ela, luz, { ...o2, parede: R, ...LEVE, cor: '#4A2630' })
     + chaoS([o1.x + 6, Y + 4, 200], [px(1000) - 12, Y + 4, 170]) + gente('g1', ele, luz, { ...o1, ...G }) + gente('g2', ela, luz, { ...o2, ...G })
     + mult(F, F, 'esc') + tela(F, F, 'br'), .5);
@@ -111,7 +111,7 @@ cenas.tutoria = (s, nome) => {
   const cone = gr(tra(px(806), py(660), 1.2 * z), pt('M-7 -52H7L22 0H-22Z', PAL.CF) + pt('M-13.95 -29H13.95L17.42 -17H-17.42Z', PAL.OV) + re(-29, -5, 58, 9, 4, PAL.CF));
   const halter = gr(tra(px(118), py(650), 1.1 * z), re(-34, -5, 68, 10, 5, PAL.PM) + re(-46, -20, 15, 40, 5, PAL.PE) + re(31, -20, 15, 40, 5, PAL.PE));
   svg(nome, F, F, RS + CT + suave('#7E93A2'),
-    sala(R, '#CFE0E6', '#8FB0BD', '#DFEAF1') + rente(quadro, 0, 9, .24)
+    sala(R, '#CFE0E6', '#7396A5', '#DFEAF1') + rente(quadro, 0, 9, .24)
     + projeta('sc', gr(`translate(${-XC} ${-Y})`, cer), luz, { x: XC, y: Y, parede: R, ...LEVE, cor: '#0F1E2B' }) + sombra('s1', bento, luz, { ...ob, parede: R, ...LEVE })
     + el(XC, py(664), 138 * z, 17 * z, PAL.CO) + el(XC, py(662), 118 * z, 12.5 * z, '#F6A98D') + chaoS([XC, Y + 6, 140 + 180 * j - pulo * 4, 14], [XB, Y + 6, 180], [px(806), Y + 4, 100], [px(118), py(672), 130])
     + acende('ha', halter, [px(118), py(650)], luz, 6, .25) + acende('ce', cer, [XC, 700], luz, 15, .2, '#6A2440') + gente('g1', bento, luz, { ...ob, forca: .36, borda: 9 }) + som + acende('co', cone, [px(806), Y], luz, 9, .25, '#4A1A14')
