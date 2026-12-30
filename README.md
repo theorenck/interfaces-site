@@ -14,7 +14,7 @@ npm run enderecos http://127.0.0.1:8787      # confere todos os endereços antig
 - `src/cenas/*.html`: as páginas desenhadas, no formato do protótipo (`x-dc`, `sc-if`, `sc-for`, `{{ }}`). Para atualizar uma página, copie o arquivo de `interfaces-site-preview/public` por cima.
 - `src/lib/compila-cena.mjs`: na construção, transforma cada cena em HTML completo. `src/lib/cena-runtime.js` (3,5 KB) faz a parte viva no navegador, no lugar do React.
 - As cenas com luz da página inicial e do Centro de TDAH Adulto saem de `ferramentas/ilustracoes/cenas-inicio.mjs` e entram nas páginas com `pagina-inicial.mjs`; só as peças com `data-m` se mexem.
-- Avaliação, Psicoterapia, Psiquiatria e Tutoria abrem no formato do CTA: texto, botão primário e ilustração quadrada sobre marfim. As quatro ilustrações saem de `ferramentas/ilustracoes/cenas-servicos.mjs` e viram imagem com `ferramentas/abertura-servicos.mjs`.
+- Avaliação, Psicoterapia, Psiquiatria e Tutoria abrem no formato do CTA: texto, botão primário e ilustração quadrada sobre marfim. As quatro ilustrações saem de `ferramentas/ilustracoes/cenas-servicos.mjs`, com as posições da cena original de cada página, e viram vídeo curto e imagens com `ferramentas/abertura-servicos.mjs`. `src/lib/abertura.js` toca o vídeo uma vez e para no último quadro.
 - `src/lib/arruma.mjs`: ajustes automáticos nas cenas (endereço do CTA, imagens WebP).
 - `src/lib/site.mjs`: título, descrição e dados estruturados de cada página.
 - `src/blog/*.md`: os artigos. O campo `slug` é o endereço, e os oito primeiros vêm do site antigo: não mude.
