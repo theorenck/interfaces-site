@@ -24,8 +24,18 @@ const cenas = {};
 // Tudo passa pela mesma conta, então posições, tamanhos e distâncias entre as peças continuam os da cena original
 const recorte = (z, cx, base) => [(x) => (x - cx) * z + F / 2, (y) => (y - 656) * z + base];
 
-/* Psicoterapia: ela conta, e cada coisa que conta vira um quadro na parede; no fim, a psicoterapeuta acena que sim. Ainda falta um quadro */
-cenas.psicoterapia = (s, nome) => {
+/* o quinto quadro, igual ao da cena de Serviços: o lugar tracejado vira moldura, o contorno de uma lâmpada aparece, ganha corpo de baixo para cima e acende */
+const VIDRO = 'M-6.5 9C-6.5 4 -14 1 -14 -8A14 14 0 0 1 14 -8C14 1 6.5 4 6.5 9Z';
+const lampada = (v) => { const m = sua(v / .26), c = sua((v - .18) / .2), e = sua((v - .32) / .3), l = sua((v - .72) / .1), r = lim((v - .76) / .24), br = r <= 0 ? 0 : 1 + Math.sin(r * Math.PI) * .22 - (1 - r) ** 3, topo = 21 - 46 * e;
+  return (m < 1 ? `<rect x="-46" y="-33" width="92" height="66" rx="7" fill="none" stroke="#5E7A69" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 11" opacity="${1 - m}"/>` : '')
+    + (m > 0 ? `<g opacity="${m}">${rente(re(-46, -33, 92, 66, 7, '#B98A5E') + re(-38, -25, 76, 50, 3, '#CFE0E6') + re(-38, -25, 76, 50, 3, '#FBF1D2', ` opacity="${l}"`), 0, 3.3, .26)}</g>` : '')
+    + gr('translate(0 4.5) scale(.84)', (c > 0 && e < 1 ? `<path d="${VIDRO}" fill="none" stroke="#5B8CA8" stroke-width="2" stroke-linecap="round" stroke-dasharray="3.4 4.4" opacity="${c * (1 - e)}"/>` : '')
+      + (e > 0 ? `<clipPath id="vis"><rect x="-20" y="${topo}" width="40" height="50"/></clipPath><g clip-path="url(#vis)">${re(-6.5, 10, 13, 4.4, 2, '#3E565A') + re(-5.5, 15.4, 11, 3.8, 1.9, '#3E565A') + pt(VIDRO, '#F7F6EC') + pt(VIDRO, '#F7C848', ` opacity="${l}"`)}</g>` : '')
+      + (br > 0 ? [-78, -39, 0, 39, 78].map((a) => gr(`translate(0 -8) rotate(${a})`, tr(`M0 -18.5V${-18.5 - 5 * br * (a ? 1 : .55)}`, '#E2AE2C', 3))).join('') : '')); };
+
+/* Psicoterapia: ela conta, e cada coisa que conta vira um quadro na parede; a psicoterapeuta acena que sim e, no lugar que faltava, uma lâmpada se acende */
+cenas.psicoterapia = (inteiro, nome) => {
+  const s = lim(inteiro / .74), lz = lim((inteiro - .72) / .24), acesa = sua((lz - .72) / .16);
   const z = 1.5, [px, py] = recorte(z, 984, 962), X = px(1010), Y = 962, B = 1.62 * z, R = py(646), luz = DE_CIMA, D = 108 * B, q = 1.42 * z;
   const QD = [[104, 78, PAL.MA, '#CFE0E6', ci(24, -14, 10, PAL.AM) + pt('M-44 31V12Q-22 -14 0 8T44 2V31Z', PAL.SA)],
     [84, 84, PAL.PE, PAL.BL, ci(-13, -8, 9, '#9A6545') + ci(13, -10, 9, '#B98A5E') + pt('M-30 34V22Q-30 6 -13 6T3 22V34Z', PAL.CO) + pt('M-2 34V20Q-2 4 14 4T30 20V34Z', PAL.PM)],
@@ -33,7 +43,7 @@ cenas.psicoterapia = (s, nome) => {
     [78, 86, PAL.CO, '#E6EFE2', re(-19, -4, 38, 34, 2, PAL.OV) + pt('M-26 -2L0 -26L26 -2Z', PAL.CF) + re(-6, 10, 12, 20, 1, PAL.MA)]].map(([w, h, m, p, d]) => re(-w / 2, -h / 2, w, h, 7, m) + re(-w / 2 + 8, -h / 2 + 8, w - 16, h - 16, 3, p) + d);
   const LUG = [[770, 150, -5], [930, 112, 4], [1080, 168, -4], [716, 330, 5]].map(([x, y, g]) => [px(x), py(y), g]), boca = [X - D + 56 * B, Y - 178 * B];
   const quadros = [2, 0, 3, 1].map((k, i) => { const v = sua((s - .04 - i * .18) / .27); if (v <= 0) return ''; const L = LUG[k], g = gr(tra(mix(boca[0], L[0], v), mix(boca[1], L[1], v) - Math.sin(v * Math.PI) * 40 * z, (.12 + .88 * v) * q, mix(-24, L[2], v)), QD[k]); return `<g opacity="${sua(v / .25)}">${rente(g, 0, 7 + 16 * (1 - v), .26)}</g>`; }).join('');
-  const vago = gr(tra(px(1248), py(132), q, 3), '<rect x="-46" y="-33" width="92" height="66" rx="7" fill="none" stroke="#5E7A69" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 11"/>');
+  const vago = gr(tra(px(1248), py(132), q, 3), lampada(lz)), clarao = acesa ? ci(px(1248), py(132), 300, 'url(#cl)', ` opacity="${acesa}"`) : '';
   const viva = sua((s - .28) / .1) * (1 - sua((s - .58) / .1)), g1 = (s - .28) / .25 * 6.283, mx = Math.cos(g1) * 4 * viva, my = Math.sin(g1) * 6 * viva, m2 = Math.sin(g1 + 2.2) * 3.5 * viva;
   const base = { ...SENT, inc: 2 }, c1 = { cor: PAR, ...base, cab: mix(4, -5, sua(s)) + Math.sin(g1 * 1.5) * 2.6 * viva, bf: [24, 31 + my * .15, 45 + mx, 13 + my], bt: [12, 35, 37 - mx * .6, 24 + m2] };
   const sim = (1 - Math.cos(lim((s - .7) / .27) * 12.566)) * 1.6;
@@ -42,8 +52,8 @@ cenas.psicoterapia = (s, nome) => {
   const polt = (l, c, f) => gr(`translate(${X + l * D} ${Y + 8 * B}) scale(${-l * B} ${B})`, poltrona(...c, f)), RX = ['#76608F', '#634E7C'], AM = ['#F7C848', '#E2AE2C'];
   const mesa = gr(`translate(${X} ${Y + 8 * B}) scale(${B})`, re(-26, -58, 52, 8, 4, '#8A5A3C') + re(-4, -52, 8, 50, 3, '#8A5A3C') + re(-16, -6, 32, 6, 3, '#8A5A3C') + re(-17, -78, 15, 20, 4, PAL.BR) + pt('M12 -58C2 -70 4 -86 10 -92C16 -84 20 -70 14 -58Z', PAL.SA) + pt('M12 -62C16 -74 24 -80 30 -80C28 -70 22 -62 14 -58Z', '#6C8B77') + re(4, -66, 18, 10, 3, PAL.CF));
   const pa = (id, g, x) => acende(id, g, [x, 760], luz, 16, .24, '#1C2A38'), o1 = { x: X - D, y: Y, e: B }, o2 = { x: X + D, y: Y, e: B, vira: -1 }, G = { forca: .36, borda: 9 };
-  svg(nome, F, F, RS + CT + suave(),
-    sala(R, '#D1DECC', '#889F85', '#E6EFE2') + vago + quadros
+  svg(nome, F, F, RS + CT + suave() + rad('cl', px(1248), py(132), 300, [0, '#FFE39A', .75], [.35, '#FFE7A8', .42], [.7, '#FFEFC4', .12], [1, '#FFF3D0', 0]),
+    sala(R, '#D1DECC', '#889F85', '#E6EFE2') + clarao + vago + quadros
     + sombra('s1', c1, luz, { ...o1, parede: R, ...LEVE }) + sombra('s2', c2, luz, { ...o2, parede: R, ...LEVE })
     + el(X, Y + 10 * B, 186 * B, 13 * B, PAL.CO) + el(X, Y + 10 * B, 164 * B, 9.5 * B, '#F6A98D') + chaoS([X - D, Y + 20, 260], [X + D, Y + 20, 260], [X, Y + 18, 90, 10])
     + pa('m1', mesa, X) + pa('p1', polt(-1, RX, 0), X - D) + pa('p2', polt(1, AM, 0), X + D)
@@ -51,19 +61,22 @@ cenas.psicoterapia = (s, nome) => {
     + mult(F, F, 'esc') + tela(F, F, 'br'), .5);
 };
 
-/* Psiquiatria: ele chega, ela acena e o convida a entrar */
+/* Psiquiatria: ele chega, ela acena e o convida a entrar. O enquadramento é o da Avaliação */
 cenas.psiquiatria = (s, nome) => {
-  const z = 1.44, [px, py] = recorte(z, 1008, 946), R = py(646), Y = py(662), E = 1.86 * z, PX = px(1120), PL = 214 * z, PT = py(223), luz = DE_CIMA;
+  const R = 900, Y = 986, E = 2.36, PX = 790, PL = 256, PT = 300, luz = DE_CIMA;
   const v = sua((s + .35) / .95), f = v * 12.566, a = 1 - sua((v - .84) / .16), oi = sua((s - .05) / .2) * (1 - sua((s - .72) / .2)), on = Math.sin(s * 34), ap = sua((s - .72) / .22);
   const S1 = Math.sin(f) * a, C1 = Math.max(0, Math.cos(f)) * a, C2 = Math.max(0, -Math.cos(f)) * a;
   const ele = { cor: { ...DOIS, roupa: '#7F9F8A', manga: '#6C8B77', calca: '#D9C49A', calca2: '#C6AF82' }, q: -112, cab: 4 * Math.sin(s * 9) * ap, pf: [12 + S1 * 14, -58, 14 + S1 * 28, -6 - C1 * 9], pt: [-10 - S1 * 14, -58, -14 - S1 * 28, -6 - C2 * 9], bf: [6 - S1 * 12, 38, 14 - S1 * 24, 73], bt: [-8 + S1 * 12, 38, -3 + S1 * 24, 73] };
   const ela = { cor: { ...LAURA, roupa: '#FFFFFF', manga: '#ECEADC' }, q: -112, inc: 3 * oi, cab: -3 + 2 * on * oi, pf: [12, -58, 14, -6], pt: [-10, -58, -14, -6], bf: mix(mix([6, 38, 14, 75], [34, 4, 52 + 8 * on, -34], oi), [26, 26, 52, 6], ap), bt: SOLTO };
-  const o1 = { x: px(mix(560, 742, v)), y: Y, e: E }, o2 = { x: px(1000), y: Y, e: E, vira: -1 }, G = { forca: .36, borda: 9, escuro: '#3A2430' };
-  const porta = re(PX - 18 * z, PT - 18 * z, PL + 36 * z, R - PT + 18 * z, 6, '#F7F6EC') + re(PX, PT, PL, R - PT, 0, '#B98A5E') + gr(tra(PX + PL / 2, py(656 - 416 * .72), 2.1 * z), pt(FOLHA, '#F7F6EC')) + ci(PX + PL - 26 * z, py(656 - 416 * .46), 9 * z, '#F7F6EC');
+  const o1 = { x: mix(70, 344, v), y: Y, e: E }, o2 = { x: 684, y: Y, e: E, vira: -1 }, G = { forca: .36, borda: 9, escuro: '#3A2430' };
+  const porta = re(PX - 22, PT - 22, PL + 44, R - PT + 22, 6, '#F7F6EC') + re(PX, PT, PL, R - PT, 0, '#B98A5E') + gr(`translate(${PX + PL / 2} 470) scale(2.2)`, pt(FOLHA, '#F7F6EC')) + ci(PX + PL - 28, 640, 10, '#F7F6EC');
+  // decoração: dois quadros na parede e um vaso
+  const moldura = (x, y, w, h, m, papel, d) => rente(gr(`translate(${x} ${y})`, re(-w / 2, -h / 2, w, h, 8, m) + `<svg x="${-w / 2 + 13}" y="${-h / 2 + 13}" width="${w - 26}" height="${h - 26}" viewBox="${-w / 2 + 13} ${-h / 2 + 13} ${w - 26} ${h - 26}">${re(-w / 2, -h / 2, w, h, 0, papel) + d}</svg>`), 0, 8, .24);
+  const quadros = moldura(430, 176, 216, 156, '#8A5A3C', '#F7F6EC', ci(44, -18, 25, PAL.AM) + pt('M-120 30Q-70 -34 -18 14T120 6V90H-120Z', '#F2B79F') + pt('M-120 56Q-40 16 24 44T120 34V90H-120Z', '#7E3145')) + moldura(618, 176, 116, 156, '#8A5A3C', '#E6EFE2', gr('translate(0 62) scale(.92)', tr('M0 0V-70', PAL.SA, 5) + pt('M0 -30C-34 -38 -38 -66 -28 -82C-10 -72 -2 -54 0 -30Z', PAL.SA) + pt('M0 -46C30 -52 36 -80 26 -98C8 -88 -2 -70 0 -46Z', '#6C8B77')));
   svg(nome, F, F, RS + CT + suave('#A08C92'),
-    sala(R, '#FBE7DC', '#DC9A82', '#F7F6EC') + `<g filter="url(#rs)" opacity=".16" transform="translate(0 6)">${re(PX - 18 * z, PT - 18 * z, PL + 36 * z, R - PT + 14 * z, 6, '#000')}</g>` + porta
+    sala(R, '#FBE7DC', '#DC9A82', '#F7F6EC') + `<g filter="url(#rs)" opacity=".16" transform="translate(0 6)">${re(PX - 22, PT - 22, PL + 44, R - PT + 18, 6, '#000')}</g>` + porta + quadros
     + sombra('s1', ele, luz, { ...o1, parede: R, ...LEVE, cor: '#4A2630' }) + sombra('s2', ela, luz, { ...o2, parede: R, ...LEVE, cor: '#4A2630' })
-    + chaoS([o1.x + 6, Y + 4, 200], [px(1000) - 12, Y + 4, 170]) + gente('g1', ele, luz, { ...o1, ...G }) + gente('g2', ela, luz, { ...o2, ...G })
+    + chaoS([126, Y + 2, 150], [o1.x + 6, Y + 4, 180], [674, Y + 4, 160]) + acende('va', vaso(126, Y + 4, 3, PAL.CO), [126, 780], luz, 14, .24, '#3A2430') + gente('g1', ele, luz, { ...o1, ...G }) + gente('g2', ela, luz, { ...o2, ...G })
     + mult(F, F, 'esc') + tela(F, F, 'br'), .5);
 };
 
@@ -119,7 +132,7 @@ cenas.tutoria = (s, nome) => {
 };
 
 // duração de cada cena, em segundos
-export const DURA = { 'avaliacao-neuropsicologica': 4.8, psicoterapia: 5.2, psiquiatria: 4.4, tutoria: 5.6 };
+export const DURA = { 'avaliacao-neuropsicologica': 4.8, psicoterapia: 7.2, psiquiatria: 4.4, tutoria: 5.6 };
 const [, , pasta, qps] = process.argv;
 for (const [k, cena] of Object.entries(cenas)) {
   mkdirSync(`${pasta}/${k}`, { recursive: true });
