@@ -1,6 +1,6 @@
 // Capas do índice do blog, 960 x 600, uma cena com pessoa por artigo. node cenas-capas.mjs <pasta>
 // A capa de mitos-tdah-tea junta as cabeças de TDAH e TEA da matéria.
-import { Q, P, sil, rad, svg, recorte, ilumina, projeta, opcoes, mult, tela, vaso, sala, busto, fio } from './luz.mjs';
+import { Q, P, rabo, sil, rad, svg, recorte, ilumina, projeta, opcoes, mult, tela, vaso, sala, busto, fio } from './luz.mjs';
 import './quadro.mjs';
 const { pessoa, SENT, EMPE, EU, CTA, BENTO, LAURA, PAR, DOIS, TRES, gr, tra, pt, tr, ci, re } = P, W = Q.w || 960, H = Q.h || 600;
 const ANA = { pele: '#F0C8A8', pele2: '#D8A57F', cabelo: '#D9A441', corte: 'rabo', roupa: '#C1D3BC', manga: '#ABBEA8', calca: '#3E565A', calca2: '#344A4E', calcado: 'tenis', sapato: '#FC7E5B', sapato2: '#F2653F' };
@@ -98,17 +98,17 @@ for (const [QUEM, SUF, AJ = { d: 0, g: 0, k: 1 }] of [[BENTO, ''], [ARTUR, '-art
   recorte('mulher-com-fone', W, H, gr(`translate(${X} ${Y}) scale(${E})`, (pessoa({ cor: CTA, ...EMPE, fone: '#76608F', cab: 6 }))));
 }
 /* a última luz acesa do escritório */
-{
-  const X = 690, Y = 540, E = 1.72, pose = { cor: ANA, ...SENT, pf: [50, -58, 50, -6], pt: [40, -58, 36, -6], inc: 64, cab: 14, bf: [15, -26, 27, -56], bt: [14, -24, 36, -64] };
+for (const [NOME, CAUDA] of [['burnout', [[28, -39], [41, -33], [48, -15], [50, 8], [55, 37]]]]) {
+  const X = 690, Y = 540, E = 1.72, pose = { cor: ANA, ...SENT, pf: [50, -58, 50, -6], pt: [40, -58, 36, -6], inc: 64, cab: 14, bf: [15, -26, 27, -56], bt: [14, -24, 36, -64] }, ela = rabo(pessoa(pose), pose.inc + pose.cab, CAUDA);
   const fogo = (x, y, r, c, k) => [...Array(k)].map((_, i) => { const a = i / k * 6.283; return `<path d="M${x + Math.cos(a) * r * .35} ${y + Math.sin(a) * r * .35}L${x + Math.cos(a) * r} ${y + Math.sin(a) * r}" stroke="${c}" stroke-width="3.4" stroke-linecap="round"/>`; }).join('');
   const folha = (y, i) => re(150 + (i * 7) % 11, y, 104, 11, 2, i % 3 ? '#93A5B6' : '#7D90A3');
   // a tela só ilumina para onde aponta: a luz abre em fatia, da borda de cima da tela até o tampo da mesa, e atrás dela fica escuro
   const luz = [300, 372, 200], fatia = 'M308 416L286 322L437 -400H1500V668L622 417Z';
-  svg('burnout', W, H, '<filter id="borda" filterUnits="userSpaceOnUse" x="-950" y="-450" width="2500" height="1400"><feGaussianBlur stdDeviation="10"/></filter>' + rad('esc', 300, 372, 780, [0, '#FFFFFF'], [.2, '#D3E4EE'], [.5, '#8FAAC0'], [1, '#4A6080']) + rad('br', 300, 372, 400, [0, '#E6F5FF', .8], [.35, '#B4D8F0', .34], [1, '#9CC8E6', 0]) + '<clipPath id="jan"><rect x="620" y="66" width="264" height="236"/></clipPath>',
+  svg(NOME, W, H, '<filter id="borda" filterUnits="userSpaceOnUse" x="-950" y="-450" width="2500" height="1400"><feGaussianBlur stdDeviation="10"/></filter>' + rad('esc', 300, 372, 780, [0, '#FFFFFF'], [.2, '#D3E4EE'], [.5, '#8FAAC0'], [1, '#4A6080']) + rad('br', 300, 372, 400, [0, '#E6F5FF', .8], [.35, '#B4D8F0', .34], [1, '#9CC8E6', 0]) + '<clipPath id="jan"><rect x="620" y="66" width="264" height="236"/></clipPath>',
     sala(W, H, 508, '#7FA3B8', '#567486', '#A9C3D0') + `<g style="mix-blend-mode:multiply">${re(Q.x, Q.y, W, H, 0, '#3B4C68')}<path d="${fatia}" fill="url(#esc)" filter="url(#borda)"/></g>`
-    + projeta('so', gr(`translate(${-X} -540)`, re(700, 456, 14, 84, 5, '#000') + re(652, 444, 100, 16, 7, '#000') + re(744, 332, 15, 122, 7, '#000') + gr(`translate(${X} ${Y}) scale(${-E} ${E})`, pessoa(pose))), luz, { x: X, y: 540, parede: 508, longe: 45, op: .5, cor: '#0E1A2C' })
+    + projeta('so', gr(`translate(${-X} -540)`, re(700, 456, 14, 84, 5, '#000') + re(652, 444, 100, 16, 7, '#000') + re(744, 332, 15, 122, 7, '#000') + gr(`translate(${X} ${Y}) scale(${-E} ${E})`, ela)), luz, { x: X, y: 540, parede: 508, longe: 45, op: .5, cor: '#0E1A2C' })
     + re(606, 52, 292, 264, 10, '#4A6178') + `<g clip-path="url(#jan)">${re(620, 66, 264, 236, 0, '#1F2C4A')}${fogo(700, 142, 46, '#F7C848', 12)}${fogo(812, 116, 34, '#FC7E5B', 10)}${fogo(790, 202, 24, '#C1D3BC', 9)}${[[620, 252, 46], [666, 226, 38], [704, 262, 52], [756, 240, 44], [800, 256, 40], [840, 230, 50]].map(([x, y, w]) => re(x, y, w, 90, 0, '#141D33')).join('')}${[[630, 264], [676, 240], [690, 256], [768, 254], [852, 246], [866, 262]].map(([x, y]) => re(x, y, 6, 8, 1, '#F7C848')).join('')}</g>` + re(748, 66, 8, 236, 0, '#4A6178')
-    + `<g style="isolation:isolate">${(re(700, 456, 14, 84, 5, '#344A4E') + re(652, 444, 100, 16, 7, '#344A4E') + re(744, 332, 15, 122, 7, '#344A4E'))}${gr(`translate(${X} ${Y}) scale(${-E} ${E})`, ilumina('il', pessoa(pose), [luz[0], luz[1], 130], { x: X, y: Y, e: E, vira: -1, q: -58, inc: pose.inc, escuro: '#1C3352', forca: .75, borda: 9 }))}${(re(110, 417, 512, 18, 8, '#B98A5E') + re(140, 435, 16, 105, 5, '#8A5A3C') + re(574, 435, 16, 105, 5, '#8A5A3C'))}</g>`
+    + `<g style="isolation:isolate">${(re(700, 456, 14, 84, 5, '#344A4E') + re(652, 444, 100, 16, 7, '#344A4E') + re(744, 332, 15, 122, 7, '#344A4E'))}${gr(`translate(${X} ${Y}) scale(${-E} ${E})`, ilumina('il', ela, [luz[0], luz[1], 130], { x: X, y: Y, e: E, vira: -1, q: -58, inc: pose.inc, escuro: '#1C3352', forca: .75, borda: 9 }))}${(re(110, 417, 512, 18, 8, '#B98A5E') + re(140, 435, 16, 105, 5, '#8A5A3C') + re(574, 435, 16, 105, 5, '#8A5A3C'))}</g>`
     + ([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((i) => folha(406 - i * 12, i)).join('')) + gr('translate(0 20)', pt('M296 396L278 306H288L310 396Z', '#6F8799') + pt('M288 308L310 392L312 392L291 307Z', '#EAF6FF') + re(300, 388, 96, 9, 4, '#2C414C')) + `<path d="M-900 436H622L1400 662V900H-900Z" fill="#8492AE" filter="url(#borda)" style="mix-blend-mode:multiply"/><path d="${fatia}" fill="url(#br)" filter="url(#borda)" style="mix-blend-mode:screen"/>`);
-  recorte('mulher-exausta-na-mesa', W, H, gr(`translate(${X} ${Y}) scale(${-E} ${E})`, (pessoa(pose))) + (re(110, 417, 512, 18, 8, '#B98A5E') + re(140, 435, 16, 105, 5, '#8A5A3C') + re(574, 435, 16, 105, 5, '#8A5A3C')));
+  recorte('mulher-exausta-na-mesa', W, H, gr(`translate(${X} ${Y}) scale(${-E} ${E})`, ela) + (re(110, 417, 512, 18, 8, '#B98A5E') + re(140, 435, 16, 105, 5, '#8A5A3C') + re(574, 435, 16, 105, 5, '#8A5A3C')));
 }

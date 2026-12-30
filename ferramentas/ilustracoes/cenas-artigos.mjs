@@ -1,5 +1,5 @@
 // A segunda cena de cada artigo, 1600 x 900. node cenas-artigos.mjs <pasta>
-import { P, pende, mecha, sil, rad, svg, projeta, ilumina, alcanca, cai, mult, tela, poltrona, vaso, monstera, sala, fio, busto, no } from './luz.mjs';
+import { P, pende, mecha, rabo, sil, rad, svg, projeta, ilumina, alcanca, cai, mult, tela, poltrona, vaso, monstera, sala, fio, busto, no } from './luz.mjs';
 const { pessoa, SENT, EMPE, EU, CTA, BENTO, LAURA, PAR, DOIS, CINCO, TRES, LUANA, gr, tra, pt, tr, ci, re } = P, W = 1600, H = 900;
 const JU = { pele: '#F0C8A8', pele2: '#D8A57F', cabelo: '#6B4C33', corte: 'ju', roupa: '#7E3145', manga: '#6A2639', calca: '#FFFFFF', calca2: '#ECEADC', calcado: 'sapatilha', sapato: '#7F9F8A', sapato2: '#6C8B77' };
 const ANA = { pele: '#F0C8A8', pele2: '#D8A57F', cabelo: '#D9A441', corte: 'rabo', roupa: '#C1D3BC', manga: '#ABBEA8', calca: '#3E565A', calca2: '#344A4E', calcado: 'tenis', sapato: '#FC7E5B', sapato2: '#F2653F' };
@@ -166,13 +166,13 @@ cena('s-ciclo-emocional', BENTO); cena('s-ciclo-emocional-gui', EU);
 
 /* burnout, releitura: o gráfico de resultados é feito de velas, e quem fez os resultados está ao lado da que apagou */
 {
-const cena = (nome, QUEM, cab, dobra) => {
+const cena = (nome, QUEM, cab, dobra, cauda) => {
   const X = [612, 732, 852, 972, 1092], T = [262, 348, 440, 540, 650], L = 90, B = 800, E = 1.95, AX = 1284, AY = 818, CERA = ['#F7C848', '#F9A26C', '#FC7E5B', '#D9626B'], SOMB = ['#D9A02E', '#D97F4F', '#D65C45', '#A9465C'];
   const vela = (i) => { const x = X[i], y = T[i], m = x + L / 2, on = i < 4, c = on ? CERA[i] : '#7C8BA0', s = on ? SOMB[i] : '#5E6E88', p = on ? '#FFF1D2' : '#A9B6C6', h = B - y;
     return re(x, y, L, h, 0, s) + re(x, y, L * .62, h, 0, c) + re(x - 6, y - 6, L + 12, 26, 13, p) + tr(`M${x + 15} ${y + 10}V${y + Math.min(h - 40, 92 + i * 6)}M${x + 37} ${y + 10}V${y + 48}M${x + L - 14} ${y + 10}V${y + Math.min(h - 30, 66)}`, p, 18) + tr(`M${m} ${y - 8}V${y - 28}`, '#1E1F22', 6); };
   const chama = (i) => { const m = X[i] + L / 2, y = T[i] - 58, g = (r, k, f) => `<path d="M${m} ${y - k}L${m + r * .87} ${y - r * .5}A${r} ${r} 0 1 1 ${m - r * .87} ${y - r * .5}Z" fill="${f}" stroke="${f}" stroke-width="4" stroke-linejoin="round"/>`; return g(25, 66, '#FF9A3D') + gr('translate(0 8)', g(13, 34, '#FFF6DE')); };
   // encostada na vela que apagou, uma perna esticada, a outra dobrada, a mão solta no joelho
-  const p = { q: -16, inc: -14 }, pose = { cor: QUEM, ...SENT, ...p, cab, pt: [56, -19, 114, -10, -62], pf: [44, -60, 74, -6], bf: alcanca(10, p, [52, -72], 39, 1), bt: alcanca(-8, p, [-2, -8], 39, -1) }, ela = gr(`scale(${E})`, mecha(pende(pessoa(pose), dobra), p.inc + dobra + cab));
+  const p = { q: -16, inc: -14 }, pose = { cor: QUEM, ...SENT, ...p, cab, pt: [56, -19, 114, -10, -62], pf: [44, -60, 74, -6], bf: alcanca(10, p, [52, -72], 39, 1), bt: alcanca(-8, p, [-2, -8], 39, -1) }, ela = gr(`scale(${E})`, (cauda ? (s, g) => rabo(s, g, cauda) : mecha)(pende(pessoa(pose), dobra), p.inc + dobra + cab));
   const luzes = [0, 1, 2, 3].map((i) => ci(X[i] + L / 2, T[i] - 60, 170 - i * 14, '#FFB04A')).join('');
   svg(nome, W, H, sil('sp', '#060B18', 8) + rad('esc', 960, 330, 1150, [0, '#FFFFFF'], [.3, '#D9CFE0'], [.62, '#8E93BC'], [1, '#3E4A78']) + rad('br', 860, 300, 620, [0, '#FFC77A', .42], [.5, '#F2926B', .14], [1, '#F2926B', 0]),
     sala(W, H, B - 24, '#3E5080', '#2C3862', '#5C6C9C')
@@ -183,6 +183,7 @@ const cena = (nome, QUEM, cab, dobra) => {
     + `<g filter="url(#sp)" opacity=".6">${gr(`translate(${AX} ${AY - 4}) matrix(1 0 -.42 -.19 0 0)`, ela)}</g>` + gr(`translate(${AX} ${AY})`, ela));
 };
 cena('s-burnout-marina', CINCO, 26, 38); cena('s-burnout-ju', JU, 26, 38);
+cena('s-burnout-ana', ANA, 26, 38, [[-3, -43], [-20, -45], [-36, -30], [-43, -6], [-45, 16], [-50, 38]]);
 }
 /* o abajur: a luz da capa da procrastinação. O tapete sai por um lado da página, volta pelo outro e termina debaixo dos pés de quem puxa. Na versão -artur, o corte e a barba são do Artur e a cor do cabelo é a do Bento */
 for (const [QUEM, SUF] of [[BENTO, ''], [{ ...BENTO, cabelo: TRES.cabelo, corte: TRES.corte }, '-artur'], [{ ...BENTO, cabelo: TRES.cabelo, corte: TRES.corte, roupa: BENTO.roupa, manga: BENTO.manga, calca: BENTO.calca, calca2: BENTO.calca2 }, '-azulbege'], [{ ...BENTO, cabelo: TRES.cabelo, corte: TRES.corte, roupa: PAR.roupa, manga: PAR.manga, calca: PAR.calca, calca2: PAR.calca2 }, '-amarelo'], [{ ...BENTO, cabelo: TRES.cabelo, corte: TRES.corte, roupa: DOIS.roupa, manga: DOIS.manga, calca: DOIS.calca, calca2: DOIS.calca2 }, '-salvia'], [{ ...BENTO, cabelo: TRES.cabelo, corte: TRES.corte, roupa: LUANA.roupa, manga: LUANA.manga, calca: LUANA.calca, calca2: LUANA.calca2 }, '-rosa'], [{ ...BENTO, cabelo: TRES.cabelo, corte: TRES.corte, roupa: '#76608F', manga: '#634E7C', calca: BENTO.calca, calca2: BENTO.calca2 }, '-roxo'], [{ ...BENTO, cabelo: TRES.cabelo, corte: TRES.corte, roupa: LAURA.roupa, manga: LAURA.manga, calca: '#F3E3BE', calca2: '#D9C49A' }, '-vinho'], [{ ...BENTO, cabelo: TRES.cabelo, corte: TRES.corte, roupa: EU.roupa, manga: EU.manga, calca: EU.calca, calca2: EU.calca2 }, '-petroleo'], [{ ...BENTO, cabelo: TRES.cabelo, corte: TRES.corte, roupa: '#F3E3BE', manga: '#D9C49A', calca: LAURA.calca, calca2: LAURA.calca2 }, '-creme']]) {

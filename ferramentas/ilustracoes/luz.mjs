@@ -66,4 +66,17 @@ const mecha = (s, giro, desce = 24) => s.replace(/(<path d=")M24 -7\.5C[^"]+/, (
   const t = giro * Math.PI / 180, R = 31, L = 19.5, k = (x, y) => `${(x * Math.cos(t) + y * Math.sin(t)).toFixed(2)} ${(-x * Math.sin(t) + y * Math.cos(t) - 1).toFixed(2)}`;
   return `${a}M24 -7.5C25.7 -7.5 26.5 -8.5 26.4 -10.3C25.7 -24.3 15 -32 0 -32A${R} ${R} 0 0 0 ${k(-R, 0)}L${k(-R, desce)}A${L / 2} ${L / 2} 0 0 0 ${k(L - R, desce)}L${k(L - R, 2)}C${k(L - R, -3)} -10.3 3 -9.5 0C-8.3 -5.5 -5.5 -7.5 0 -7.5Z`;
 });
-export { Q, P, pende, mecha, sil, contra, rad, svg, recorte, cai, alcanca, ilumina, projeta, opcoes, mult, tela, poltrona, vaso, monstera, sala, no, pontos, busto, fio };
+// rabo: o rabo de cavalo da Ana sai do elástico, que gira com a cabeça, e daí em diante obedece à gravidade: contorna o cabelo e cai a prumo.
+// `eixo` é a linha do meio dele depois do elástico, já na vertical da cena, contada do centro da cabeça; a largura abre depois do elástico e afina na ponta
+const rabo = (s, giro, eixo) => s.replace(/<path d="M-58\.72 -12\.41[^"]+"/, () => {
+  const t = giro * Math.PI / 180, C = Math.cos(t), S = Math.sin(t), v = [[-22.5 * C + 24.5 * S, -22.5 * S - 24.5 * C], ...eixo], N = 16, c = [];
+  const em = (i) => v[Math.max(0, Math.min(v.length - 1, i))];
+  for (let i = 0; i < v.length - 1; i++) for (let j = 0; j < N; j++) { const u = j / N, [a, b, d, e] = [em(i - 1), em(i), em(i + 1), em(i + 2)]; c.push([0, 1].map((k) => .5 * (2 * b[k] + (d[k] - a[k]) * u + (2 * a[k] - 5 * b[k] + 4 * d[k] - e[k]) * u * u + (3 * b[k] - a[k] - 3 * d[k] + e[k]) * u ** 3))); }
+  c.push(v.at(-1));
+  for (let k = 0; k < 90; k++) for (let i = 1; i < c.length - 1; i++) c[i] = [0, 1].map((j) => (c[i - 1][j] + 2 * c[i][j] + c[i + 1][j]) / 4);
+  const l = [0]; for (let i = 1; i < c.length; i++) l.push(l[i - 1] + Math.hypot(c[i][0] - c[i - 1][0], c[i][1] - c[i - 1][1]));
+  const larg = (u) => u < .62 ? 3 + 7 * Math.sin(u / .62 * Math.PI / 2) : .4 + 9.6 * Math.sqrt(1 - ((u - .62) / .38) ** 1.7), A = [], B = [];
+  c.forEach(([x, y], i) => { const a = c[Math.max(0, i - 1)], b = c[Math.min(c.length - 1, i + 1)], h = Math.hypot(b[0] - a[0], b[1] - a[1]), w = larg(l[i] / l.at(-1)), nx = -(b[1] - a[1]) / h * w, ny = (b[0] - a[0]) / h * w; A.push([x + nx, y + ny]); B.unshift([x - nx, y - ny]); });
+  return `<path d="M${[...A, ...B].map(([x, y]) => `${(x * C + y * S).toFixed(2)} ${(-x * S + y * C).toFixed(2)}`).join('L')}Z" stroke="#C49A4E" stroke-width="3" stroke-linejoin="round"`;
+});
+export { Q, P, pende, mecha, rabo, sil, contra, rad, svg, recorte, cai, alcanca, ilumina, projeta, opcoes, mult, tela, poltrona, vaso, monstera, sala, no, pontos, busto, fio };
