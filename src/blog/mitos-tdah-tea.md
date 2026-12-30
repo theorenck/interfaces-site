@@ -26,7 +26,7 @@ A seguir, vamos desmembrar os mitos mais comuns sobre esses dois diagnósticos, 
 
 ## 1 - “Se a pessoa é inteligente, organizada ou produtiva, então não pode ter TDAH nem TEA”
 
-Essa ideia é uma das mais comuns e uma das que mais atrasam o diagnóstico. Tanto o TDAH quanto o TEA não são definidos por capacidade intelectual. São transtornos do funcionamento, não da inteligência. Muitas pessoas neurodivergentes desenvolvem estratégias altamente funcionais para “compensar” suas dificuldades. Compensar não é o mesmo que não ter.
+Essa ideia é uma das mais comuns e uma das que mais atrasam o diagnóstico. Tanto o TDAH quanto o TEA não são definidos por capacidade intelectual. São transtornos do funcionamento, não da inteligência. Muitas pessoas neurodivergentes desenvolvem estratégias altamente funcionais para “compensar” suas dificuldades. Compensar as dificuldades não faz o transtorno desaparecer.
 
 Se o esforço para fazer o básico custa caro demais, se tudo exige controle constante, se há um sofrimento oculto para funcionar, então alguma coisa precisa ser olhada. O diagnóstico olha para o funcionamento real e para o quanto ele impacta a vida da pessoa, e não para a “performance externa”.
 
