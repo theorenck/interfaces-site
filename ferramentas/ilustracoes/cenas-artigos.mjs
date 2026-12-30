@@ -185,7 +185,7 @@ const cena = (nome, QUEM, cab, dobra) => {
     return re(x, y, L, h, 0, s) + re(x, y, L * .62, h, 0, c) + re(x - 6, y - 6, L + 12, 26, 13, p) + tr(`M${x + 15} ${y + 10}V${y + Math.min(h - 40, 92 + i * 6)}M${x + 37} ${y + 10}V${y + 48}M${x + L - 14} ${y + 10}V${y + Math.min(h - 30, 66)}`, p, 18) + tr(`M${m} ${y - 8}V${y - 28}`, '#1E1F22', 6); };
   const chama = (i) => { const m = X[i] + L / 2, y = T[i] - 58, g = (r, k, f) => `<path d="M${m} ${y - k}L${m + r * .87} ${y - r * .5}A${r} ${r} 0 1 1 ${m - r * .87} ${y - r * .5}Z" fill="${f}" stroke="${f}" stroke-width="4" stroke-linejoin="round"/>`; return g(25, 66, '#FF9A3D') + gr('translate(0 8)', g(13, 34, '#FFF6DE')); };
   // encostada na vela que apagou, uma perna esticada, a outra dobrada, a mão solta no joelho
-  const p = { q: -16, inc: -14 }, pose = { cor: QUEM, ...SENT, ...p, cab, pt: [56, -19, 114, -10, -62], pf: [44, -60, 74, -6], bf: alcanca(10, p, [52, -72], 39, 1), bt: alcanca(-8, p, [-2, -8], 39, -1) }, ela = gr(`scale(${E})`, mecha(pende(pessoa(pose), dobra), 40));
+  const p = { q: -16, inc: -14 }, pose = { cor: QUEM, ...SENT, ...p, cab, pt: [56, -19, 114, -10, -62], pf: [44, -60, 74, -6], bf: alcanca(10, p, [52, -72], 39, 1), bt: alcanca(-8, p, [-2, -8], 39, -1) }, ela = gr(`scale(${E})`, mecha(pende(pessoa(pose), dobra), p.inc + dobra + cab));
   const luzes = [0, 1, 2, 3].map((i) => ci(X[i] + L / 2, T[i] - 60, 170 - i * 14, '#FFB04A')).join('');
   svg(nome, W, H, sil('sp', '#060B18', 8) + rad('esc', 960, 330, 1150, [0, '#FFFFFF'], [.3, '#D9CFE0'], [.62, '#8E93BC'], [1, '#3E4A78']) + rad('br', 860, 300, 620, [0, '#FFC77A', .42], [.5, '#F2926B', .14], [1, '#F2926B', 0]),
     sala(W, H, B - 24, '#3E5080', '#2C3862', '#5C6C9C')

@@ -58,6 +58,10 @@ const busto = (c, x, y, s, v, o = {}) => gr(`translate(${x} ${y}) scale(${s * v}
 const fio = (d, c, w) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w * 2}" stroke-linecap="round" opacity=".45" filter="url(#b10)"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
 // pende: o pescoço dobra na base, onde entra na gola (4, -99), e leva a cabeça junto. A ponta dele é redonda, então a junta não aparece
 const pende = (s, ang) => { const i = s.indexOf('<rect x="-5" y="-114" width="18" height="24"'), j = s.indexOf('<g', i); let k = j, f = 0; for (const m of s.slice(j).matchAll(/<(\/?)g\b[^>]*>/g)) { f += m[1] ? -1 : 1; if (!f) { k = j + m.index + m[0].length; break; } } return s.slice(0, i) + `<g transform="rotate(${ang} 4 -99)">` + s.slice(i, k) + '</g>' + s.slice(k); };
-// mecha: com a cabeça baixa, o cabelo comprido da Clara, da Marina e da Ju cai a partir da nuca, em vez de girar duro com ela
-const mecha = (s, ang) => s.replace(/(<path d=")(M24 -7\.5C[^"]+)/, (_, a, d) => a + d.replace(/(-?[\d.]+) (-?[\d.]+)/g, (m, x, y) => { x = +x; y = +y; if (x > -4 || y < -1.5) return m; const k = Math.min(1, (y + 1.5) / 16), t = -ang * k * Math.PI / 180, u = x + 19, v = y + 1; return `${(u * Math.cos(t) - v * Math.sin(t) - 19).toFixed(1)} ${(u * Math.sin(t) + v * Math.cos(t) - 1).toFixed(1)}`; }));
+// mecha: com a cabeça baixa, o cabelo comprido da Clara, da Marina e da Ju cai a prumo em vez de girar duro com ela. `giro` é a inclinação total da cabeça
+// (inc + dobra + cab). A franja fica presa à cabeça; atrás, o contorno segue o círculo do cabelo (raio 31) até o ponto mais recuado e desce reto, por trás da orelha
+const mecha = (s, giro, desce = 24) => s.replace(/(<path d=")M24 -7\.5C[^"]+/, (_, a) => {
+  const t = giro * Math.PI / 180, R = 31, L = 19.5, k = (x, y) => `${(x * Math.cos(t) + y * Math.sin(t)).toFixed(2)} ${(-x * Math.sin(t) + y * Math.cos(t) - 1).toFixed(2)}`;
+  return `${a}M24 -7.5C25.7 -7.5 26.5 -8.5 26.4 -10.3C25.7 -24.3 15 -32 0 -32A${R} ${R} 0 0 0 ${k(-R, 0)}L${k(-R, desce)}A${L / 2} ${L / 2} 0 0 0 ${k(L - R, desce)}L${k(L - R, 2)}C${k(L - R, -3)} -10.3 3 -9.5 0C-8.3 -5.5 -5.5 -7.5 0 -7.5Z`;
+});
 export { Q, P, pende, mecha, sil, contra, rad, svg, recorte, cai, alcanca, ilumina, projeta, opcoes, mult, tela, poltrona, vaso, monstera, sala, no, pontos, busto, fio };
