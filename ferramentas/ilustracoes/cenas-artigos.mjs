@@ -228,7 +228,8 @@ for (const [QUEM, SUF] of [[BENTO, ''], [{ ...BENTO, cabelo: TRES.cabelo, corte:
   const baixo = curva([[[1044, 411.5], [972, 410], [ponta[0] + 40, ponta[1] - 63], ponta]]);
   const lt = (v, d) => v < 0 ? lado(baixo, d) : toco.map((q, i) => { const m = nor(toco, i), k = v * Math.max(3.5 * (d ? 0 : 1), (LG - d) * gira(i)); return f(q[0] + m[0] * k) + ' ' + f(q[1] + m[1] * k); }), formaT = 'M' + lt(-1, 0).join('L') + 'L' + lt(1, 0).reverse().join('L') + 'Z';
   const PESP = Math.round(N * .42), fitaT = pt(formaT, 'url(#to2)') + [1, -1].map((v) => `<path d="M${lt(v, 11).slice(PESP).reverse().join('L')}" fill="none" stroke="#F2653F" stroke-width="5" stroke-dasharray="17 13"/>`).join(''), fita = pt(faixa(solta), '#FFF6E6') + borda(solta) + marcas;
-  const mao = FR ? [-40, -226] : [-47, -224], pose = { cor: CTA, ...EMPE, fone: '#76608F', cab: 14, ...(FR ? { bf: alcanca(10, p, mao, 39, 1), bt: [6, 38, 20, 74] } : { bf: [3, 38, 12, 75], bt: alcanca(-8, p, mao, 39, 1) }) }, M = [X + mao[0] * E, Y + mao[1] * E];
+  // a blusa é a verde do Gui (#3E565A), compensada: a luz coral desta parede deixaria a cor dele cinza
+  const mao = FR ? [-40, -226] : [-47, -224], pose = { cor: { ...CTA, roupa: '#386F6D', manga: '#2E5E5D' }, ...EMPE, fone: '#76608F', cab: 14, ...(FR ? { bf: alcanca(10, p, mao, 39, 1), bt: [6, 38, 20, 74] } : { bf: [3, 38, 12, 75], bt: alcanca(-8, p, mao, 39, 1) }) }, M = [X + mao[0] * E, Y + mao[1] * E];
   const BR = FR ? pose.bf : pose.bt, osso = (x, y) => f(X + ((FR ? 10 : -8) + x) * E) + ' ' + f(Y + (p.q - 76 + y) * E);
   // a tesoura: as duas lâminas passam por cima e por baixo da etiqueta, bem no corte
   const G = Math.atan2(CORTE[1] - M[1], CORTE[0] - M[0]) * 180 / Math.PI, argola = (y, r) => `<ellipse cx="-8" cy="${y}" rx="37" ry="25" fill="none" stroke="#F7C848" stroke-width="16" transform="rotate(${r} -8 ${y})"/>`;
@@ -252,19 +253,20 @@ for (const [QUEM, SUF] of [[BENTO, ''], [{ ...BENTO, cabelo: TRES.cabelo, corte:
   const A = Array.from({ length: K + 1 }, (_, i) => [CX - R * Math.cos(i / K * Math.PI), BY + 36 * Math.sin(i / K * Math.PI)]), mi = (a, b, t) => a + (b - a) * t, desce = ([x, y]) => `${f(mi(AP[0], x, .6))} ${f(mi(AP[1], y, .44))}`;
   let lona = '', franja = '', luzes = ''; for (let i = 0; i < K; i++) { const [a, b] = [A[i], A[i + 1]], m = (a[0] + b[0]) / 2, k = i % 2, r = Math.abs(b[0] - a[0]) / 2; lona += pt(`M${AP}Q${desce(a)} ${a.map(f).join(' ')}L${b.map(f).join(' ')}Q${desce(b)} ${AP}Z`, k ? '#FBE7DC' : '#F2653F'); franja += pt(`M${a.map(f).join(' ')}L${b.map(f).join(' ')}V${f(b[1] + 30)}A${f(r)} ${f(Math.min(r, 40))} 0 0 1 ${f(a[0])} ${f(a[1] + 30)}Z`, k ? '#FC7E5B' : '#F7F6EC'); luzes += ci(f(a[0]), f(a[1] + 8), 9, '#FFF6D8') + ci(f(m), f((a[1] + b[1]) / 2 + 30 + Math.min(r, 40) + 8), 7, '#FFF6D8'); }
   luzes += ci(CX + R, BY + 8, 9, '#FFF6D8');
-  // a segunda figura é a mesma, sem a perna de trás: entre uma e outra passa o cavalo
+  // a segunda figura é a mesma, sem a perna de trás: entre uma e outra passam a barra e o cavalo. A barra some atrás do cavalo e sai por baixo da barriga até o chão
   const p = { q, inc: 3 }, VX = X + 45 * E, mao = [45, -172], base = { cor: LAURA, ...SENT, ...p, cab: 9, pf: [34, -56, 22, -6], bf: alcanca(10, p, mao, 39, 1), bt: alcanca(-8, p, [45, -154], 39, 1) }, inteira = pessoa({ ...base, pt: [44, -60, 46, -6] }), frente = pessoa({ ...base, pt: base.pf });
   const veste = (id, s) => gr(`translate(${X} ${Y}) scale(${E})`, ilumina(id, s, luz, { x: X, y: Y, e: E, q, inc: 3, escuro: '#2A1030', forca: .5 }));
   const sombra = (x, r, y = Y + 2) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${f(r * .1)}" fill="#2A1030" opacity=".55" filter="url(#b10)"/>`, roda = [0, 1, 2].map((i) => `<ellipse cx="${CX}" cy="${790 + i * 13}" rx="${650 + i * 62}" ry="${62 + i * 13}" fill="none" stroke="#FFD98F" stroke-width="${6 - i}" opacity="${f(.6 - i * .15)}" stroke-dasharray="${460 + i * 90} ${150 + i * 70}" stroke-linecap="round"/>`).join('');
-  svg('s-carrossel', W, H, rad('esc', CX, 420, 1050, [0, '#FFFFFF'], [.42, '#F3D3CB'], [.7, '#9A6E98'], [1, '#3A2A5C']) + rad('br', CX, 400, 640, [0, '#FFE9A8', .6], [.45, '#FFB870', .26], [1, '#FC7E5B', 0]),
+  svg('s-carrossel', W, H, '<linearGradient id="pil" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#432450"/><stop offset=".5" stop-color="#57305F"/><stop offset="1" stop-color="#3A1F48"/></linearGradient><linearGradient id="pic" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#6E4376"/><stop offset="1" stop-color="#4C2A58"/></linearGradient>' + rad('esc', CX, 420, 1050, [0, '#FFFFFF'], [.42, '#F3D3CB'], [.7, '#9A6E98'], [1, '#3A2A5C']) + rad('br', CX, 400, 640, [0, '#FFE9A8', .6], [.45, '#FFB870', .26], [1, '#FC7E5B', 0]),
     re(0, 0, W, H, 0, '#8E5A86') + re(0, 742, W, 158, 0, '#6E4470') + roda
     + `<path d="M${CX - R} 768A${R} 62 0 0 0 ${CX + R} 768V806A${R} 62 0 0 1 ${CX - R} 806Z" fill="#7E3145"/><ellipse cx="${CX}" cy="768" rx="${R}" ry="62" fill="#E0785F"/>`
-    + re(CX - 88, 200, 176, 548, 0, '#C9583F') + [-58, 0, 58].map((k) => re(CX + k - 20, 330, 40, 372, 20, '#E98468')).join('') + pt(`M${CX - 88} 730H${CX + 88}V748A88 12 0 0 1 ${CX - 88} 748Z`, '#A9423A')
     + sombra(548, 80, 742) + sombra(1074, 80, 742) + vara(548, 230, 738, 8, '#D9A65A', '#B87F45') + cav(542, 566, .58, ['#C9808A', '#A8637A', '#8A4A70', '#8A4A70']) + vara(1074, 230, 738, 8, '#D9A65A', '#B87F45') + cav(1068, 536, .58, ['#C9808A', '#A8637A', '#8A4A70', '#8A4A70'])
     + sombra(330, 128, 786) + vara(330, 230, 784) + cav(322, 606, .94, ['#F7F6EC', '#D9CDBE', '#5B8CA8', '#5B8CA8']) + sombra(1286, 128, 786) + vara(1286, 230, 784) + cav(1278, 566, .94, ['#F6D9B8', '#D9B08A', '#76608F', '#76608F'])
     + mult(W, H, 'esc') + tela(W, H, 'br')
-    + sombra(X + 40, 190) + veste('l1', inteira) + cav(X + 24, Y + q * E + 44, .96, ['#F7F6EC', '#D9CDBE', '#F7C848', '#F2653F']) + vara(VX, 230, Y + (q + 22) * E) + vara(VX, Y - 34, Y + 6) + veste('l2', frente)
-    + lona + franja + `<g filter="url(#b10)" opacity=".9">${luzes.replace(/r="(\d)"/g, (_, r) => `r="${r * 2}"`)}</g>` + luzes + re(CX - 5, -10, 10, 30, 0, '#F7C848'));
+    // o pilar entra depois da luz e fica escuro de propósito: é ele que destaca o rosto dela
+    + pt(`M${CX - 88} 200H${CX + 88}V748A88 12 0 0 1 ${CX - 88} 748Z`, 'url(#pil)') + [-58, 0, 58].map((k) => re(CX + k - 20, 330, 40, 372, 20, 'url(#pic)')).join('')
+    + sombra(X + 40, 190) + veste('l1', inteira) + vara(VX, 230, Y + 1) + cav(X + 24, Y + q * E + 44, .96, ['#F7F6EC', '#D9CDBE', '#F7C848', '#F2653F']) + veste('l2', frente)
+    + lona + franja + `<g filter="url(#b10)" opacity=".9">${luzes.replace(/r="(\d)"/g, (_, r) => `r="${r * 2}"`)}</g>` + luzes);
 }
 /* altas habilidades, releitura: gavetas todas iguais, e uma que não cabe em si. A luz sai da gaveta e faz a sombra dele no móvel */
 {
