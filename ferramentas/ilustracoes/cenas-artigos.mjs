@@ -1,0 +1,90 @@
+// A segunda cena de cada artigo, 1600 x 900. node cenas-artigos.mjs <pasta>
+import { P, sil, rad, svg, projeta, ilumina, alcanca, cai, mult, tela, poltrona, vaso, sala, fio, busto } from './luz.mjs';
+const { pessoa, SENT, EMPE, EU, CTA, BENTO, LAURA, PAR, DOIS, CINCO, TRES, LUANA, gr, tra, pt, tr, ci, re } = P, W = 1600, H = 900;
+const ANA = { pele: '#F0C8A8', pele2: '#D8A57F', cabelo: '#D9A441', corte: 'rabo', roupa: '#C1D3BC', manga: '#ABBEA8', calca: '#3E565A', calca2: '#344A4E', calcado: 'tenis', sapato: '#FC7E5B', sapato2: '#F2653F' };
+// a pessoa na cena, com o lado aceso e a sombra saindo da mesma luz
+const poe = (id, pose, luz, o) => { const { x, y, e, vira = 1, parede, longe = 90, op = .5, cor = '#13242A', escuro = '#16242E', forca, extra = '' } = o; return projeta(id, gr(`scale(${e * vira} ${e})`, extra + pessoa(pose)), luz, { x, y, parede, longe, op, cor, borra: 6 }) + gr(`translate(${x} ${y}) scale(${e * vira} ${e})`, extra + ilumina(id + 'l', pessoa(pose), luz, { x, y, e, vira, q: pose.q, inc: pose.inc, escuro, forca })); };
+
+/* puxando o próprio tapete */
+{
+  const luz = [190, 150, 420], X = 960, Y = 806, E = 3.1, p = { q: -88, inc: 52 }, F = [118, -62];
+  const pose = { cor: BENTO, ...EMPE, ...p, cab: -14, pt: [2, -46, -34, -6], pf: [38, -50, 22, -6], bf: alcanca(10, p, F, 39, -1), bt: alcanca(-8, p, [F[0] - 6, F[1] + 2], 39, -1) };
+  const m = [X + F[0] * E, Y + F[1] * E], tapete = `M${X - 330} ${Y + 4}H${X + 120}C${X + 210} ${Y + 4} ${m[0] + 60} ${Y - 20} ${m[0] + 40} ${m[1] + 60}C${m[0] + 34} ${m[1] + 30} ${m[0] + 20} ${m[1] + 10} ${m[0]} ${m[1] - 14}`;
+  const faixa = (c, w, d = '') => `<path d="${tapete}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" ${d}/>`;
+  svg('a-ciclo-emocional', W, H, sil('sp', '#2C4540', 8) + rad('esc', luz[0], luz[1], 1500, [0, '#FFFBEA'], [.35, '#E6DDBE'], [.7, '#9DB3A6'], [1, '#557A78']) + rad('br', luz[0], luz[1], 620, [0, '#FFF1C0', .8], [1, '#F7C848', 0]),
+    sala(W, H, 736, '#C1D3BC', '#9DB79A', '#E3ECDF')
+    + projeta('ta', gr(`translate(${-X} ${-Y})`, faixa('#000', 20)), luz, { x: X, y: Y, parede: 736, longe: 110, op: .4, cor: '#1F3A3A', borra: 6 })
+    + `<g filter="url(#sp)" opacity=".4"><ellipse cx="${X - 90}" cy="${Y + 20}" rx="270" ry="14"/></g>`
+    + faixa('#E4603F', 24) + faixa('#F7C848', 6, 'stroke-dasharray="30 26"') + [0, 1, 2, 3].map((i) => re(X - 352, Y - 6 + i * 6, 24, 3, 1.5, '#F7C848')).join('')
+    + poe('p', pose, luz, { x: X, y: Y - 8, e: E, parede: 736, longe: 110, op: .42, cor: '#1F3A3A', escuro: '#23324A', forca: .42 })
+    + mult(W, H, 'esc') + tela(W, H, 'br'));
+}
+/* as mesmas janelas, agora em ordem */
+{
+  const luz = [1010, 420, 260], X = 760, Y = 830, E = 2.9;
+  const jan = (x, y, s, cor, o = 1) => `<g transform="translate(${x} ${y}) scale(${s})" opacity="${o}">${re(-95, -64, 190, 128, 11, '#F7F6EC')}${pt('M-84 -64H84A11 11 0 0 1 95 -53V-37H-95V-53A11 11 0 0 1 -84 -64Z', cor)}${ci(-80, -50, 4, '#F7F6EC')}${ci(-66, -50, 4, '#F7F6EC')}${re(-78, -20, 66, 64, 6, '#D9DCCB')}${re(4, -18, 74, 9, 4, '#BFC4B2')}${re(4, 2, 58, 9, 4, '#BFC4B2')}${re(4, 22, 68, 9, 4, '#BFC4B2')}</g>`;
+  const pose = { cor: PAR, ...SENT, pf: [50, -58, 50, -6], pt: [40, -58, 36, -6], inc: 2, cab: -4, bf: [12, 36, 58, 30], bt: [16, 34, 62, 28] }, cadeira = re(-26, -50, 52, 9, 4, '#8A5A3C') + re(-30, -128, 9, 84, 4.5, '#8A5A3C') + re(-22, -44, 6, 44, 3, '#7A4A30') + re(16, -44, 6, 44, 3, '#7A4A30');
+  const cores = ['#243336', '#F2653F', '#6B8F7A', '#5B8CA8', '#F7C848', '#76608F'];
+  svg('a-viver-com-tdah', W, H, sil('sp', '#4A1420', 9) + rad('esc', 1010, 420, 1250, [0, '#FFFFFF'], [.4, '#F6CDB4'], [1, '#8A3A3A']) + rad('br', 1010, 420, 420, [0, '#FFF3C9', .55], [1, '#F7C848', 0]),
+    sala(W, H, 762, '#FC7E5B', '#D9593A', '#FBE7DC')
+    + `<g filter="url(#sp)" opacity=".3" transform="translate(14 18)">${cores.map((c, i) => re(986 + (i % 3) * 200 - 82, 170 + (i > 2 ? 146 : 0) - 55, 164, 110, 10, '#000')).join('')}</g>` + cores.map((c, i) => jan(986 + (i % 3) * 200, 170 + (i > 2 ? 146 : 0), .86, c, i === 4 ? 1 : .86)).join('')
+    + poe('p', pose, luz, { x: X, y: Y, e: E, parede: 762, longe: 90, op: .42, cor: '#4A1420', escuro: '#5A2430', extra: cadeira, forca: .55 })
+    + re(884, 552, 470, 24, 12, '#B98A5E') + re(924, 576, 20, 254, 6, '#8A5A3C') + re(1294, 576, 20, 254, 6, '#8A5A3C') + re(934, 540, 112, 12, 4, '#243336') + pt('M1044 544L1076 436H1088L1056 552Z', '#3E565A') + vaso(1260, 552, .74, '#F7C848')
+    + mult(W, H, 'esc') + tela(W, H, 'br'));
+}
+/* fora do circuito */
+{
+  const luz = [1660, 210, 420], X = 1000, Y = 800, E = 2.5, oito = 'M470 726C370 616 60 594 60 726S370 836 470 726S880 594 880 726S570 836 470 726Z';
+  const pose = { cor: LAURA, ...EMPE, pt: [-24, -56, -40, -8, 16], pf: [22, -60, 34, -6], q: -110, inc: 6, cab: -8, bf: [10, 38, 30, 68], bt: [-14, 36, -22, 70] };
+  svg('a-terapia-do-esquema', W, H, rad('esc', 1660, 210, 1700, [0, '#FFFDF2'], [.4, '#F9E3A4'], [.75, '#DDA05A'], [1, '#8A5038']) + rad('br', 1660, 210, 900, [0, '#FFFDF2', .85], [.5, '#FFF1C0', .3], [1, '#F7C848', 0]),
+    re(0, 0, W, H, 0, '#F7C848') + re(0, 590, W, 310, 0, '#EDB83A')
+    + `<g opacity=".8"><path d="${oito}" fill="none" stroke="#243336" stroke-width="76"/><path d="${oito}" fill="none" stroke="#F7F6EC" stroke-width="5" stroke-dasharray="24 26"/></g>`
+    + `<path d="M900 816C1060 850 1280 836 1640 742" fill="none" stroke="#F7F6EC" stroke-width="12" stroke-linecap="round" stroke-dasharray="2 34"/>`
+    + `<g transform="translate(${X} ${Y}) skewX(62) scale(1 -.3)" opacity=".34" filter="url(#so)">${gr(`scale(${E})`, pessoa(pose))}</g>`.replace(' filter="url(#so)"', '').replace('opacity=".34"', 'opacity="0"')
+    + `<ellipse cx="${X - 70}" cy="${Y + 4}" rx="150" ry="13" fill="#5A3420" opacity=".4" filter="url(#b10)"/>`
+    + gr(`translate(${X} ${Y}) scale(${E})`, ilumina('l', pessoa(pose), luz, { x: X, y: Y, e: E, q: pose.q, inc: pose.inc, escuro: '#4A2A20' }))
+    + mult(W, H, 'esc') + tela(W, H, 'br'));
+}
+/* maior do que o molde */
+{
+  const B = [['curto', EU, 1], ['longo', PAR, 1], ['ondas', LAURA, 1]], caixa = (x) => re(x - 104, 196, 208, 252, 10, '#28434A') + re(x - 92, 208, 184, 228, 5, '#5B7A7C');
+  const rota = 'M1130 330C1060 250 1120 130 1220 170S1300 60 1400 96S1430 230 1520 180', rota2 = 'M1180 300C1200 220 1290 300 1350 250S1460 330 1540 290', rota3 = 'M1100 300C1000 280 980 170 1040 120S960 40 900 80';
+  const pontas = [[1220, 170, 9], [1400, 96, 11], [1520, 180, 9], [1350, 250, 8], [1540, 290, 10], [1040, 120, 9], [900, 80, 8]];
+  svg('a-altas-habilidades', W, H, sil('sp', '#0C1517', 12) + rad('esc', 1160, 330, 1200, [0, '#FFF8E6'], [.35, '#C3CDBE'], [.7, '#62808A'], [1, '#2C414C']) + rad('br', 1160, 260, 520, [0, '#FFE9A8', .6], [.4, '#F7C848', .2], [1, '#F7C848', 0]) + [0, 1, 2].map((i) => `<clipPath id="c${i}"><rect x="${168 + i * 232 - 92}" y="208" width="184" height="228" rx="5"/></clipPath>`).join('') + '<clipPath id="fora"><path d="M700 0H1600V388H1316V758H1004V388H700Z"/></clipPath>',
+    re(0, 0, W, H, 0, '#6C8B8E') + B.map(([, c], i) => caixa(168 + i * 232) + `<g clip-path="url(#c${i})">${gr(`translate(${168 + i * 232 - 6} 330) scale(1.75)`, pessoa({ cor: { ...c, roupa: '#8FA6A3', manga: '#7D9693', cabelo: '#4F6669', pele: '#B7C4BB', pele2: '#A3B2AA', barba: undefined }, y: 226 }))}</g>`).join('')
+    + mult(W, H, 'esc')
+    + `<rect x="984" y="368" width="376" height="410" rx="12" fill="#0C1517" opacity=".4" filter="url(#b10)" transform="translate(-16 18)"/>` + re(984, 368, 352, 410, 12, '#28434A') + re(1004, 388, 312, 370, 6, '#4E6B6E')
+    + `<g clip-path="url(#fora)">${`<g filter="url(#sp)" opacity=".5" transform="translate(-22 24)">${busto(DOIS, 1160, 470, 4.4, 1)}</g>` + busto(DOIS, 1160, 470, 4.4, 1)}</g>`
+    + tela(W, H, 'br') + [rota, rota2, rota3].map((r) => fio(r, '#FFE08A', 5)).join('') + pontas.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r * 2.4}" fill="#FFE08A" opacity=".45" filter="url(#b10)"/>${ci(x, y, r, '#F7F6EC')}`).join(''));
+}
+/* a conversa */
+{
+  const luz = [800, 250, 300], Y = 800, E = 2.75;
+  const a = { cor: { ...EU }, ...SENT, pt: [40, -58, 44, -6], pf: [52, -58, 60, -6], inc: 4, cab: 2, bf: [14, 34, 44, 44], bt: [8, 36, 34, 52] }, b = { cor: CINCO, ...SENT, inc: -4, cab: -2, pt: [40, -58, 38, -6], pf: [52, -58, 54, -6], bf: [16, 32, 50, 14], bt: [10, 36, 38, 46] };
+  const quem = (id, x, v, pose, c, c2) => projeta(id, gr(`scale(${E * v} ${E})`, poltrona('#000', '#000', 0) + gr('translate(0 0)', pessoa(pose))), luz, { x, y: Y, parede: 730, longe: 70, op: .45, cor: '#122024', borra: 6 }) + gr(`translate(${x} ${Y}) scale(${E * v} ${E})`, poltrona(c, c2, 0) + ilumina(id + 'l', pessoa(pose), luz, { x, y: Y, e: E, vira: v, q: -58, inc: pose.inc, escuro: '#10181C' }));
+  svg('a-procrastinar', W, H, rad('esc', 800, 250, 1150, [0, '#FFF6E0'], [.3, '#F0CDA0'], [.65, '#8F8F8C'], [1, '#2C3E48']) + rad('br', 800, 250, 480, [0, '#FFE9A8', .85], [.4, '#F7C848', .28], [1, '#F7C848', 0]),
+    sala(W, H, 730, '#5B7A7C', '#45595D', '#7F9F8A')
+    + `<ellipse cx="800" cy="${Y + 6}" rx="620" ry="42" fill="#FC7E5B"/><ellipse cx="800" cy="${Y + 6}" rx="560" ry="31" fill="#F6A98D"/>`
+    + quem('a', 500, 1, a, '#6C8B77', '#587561') + quem('b', 1110, -1, b, '#E8704E', '#C95536')
+    + re(794, 0, 12, 170, 0, '#243336') + pt('M746 166H854L904 268H696Z', '#F7C848')
+    + mult(W, H, 'esc') + tela(W, H, 'br'));
+}
+/* cada um do seu jeito */
+{
+  const gente = [[150, 2.5, DOIS, 1, { bf: [14, 34, 46, 16], bt: [18, 32, 52, 10] }, '#F7C848'], [410, 2.62, PAR, 1, {}, '#C1D3BC'], [670, 2.7, TRES, -1, { bf: [10, 36, 34, 60] }, '#B7D3E2'], [940, 2.66, CTA, 1, { fone: '#76608F', cab: 6 }, '#FFE3C8'], [1200, 2.55, LUANA, -1, { bf: [16, 26, 46, 2], bt: [14, 32, 42, 18] }, '#D9CBE8'], [1450, 2.7, BENTO, -1, {}, '#FBD3C2']];
+  svg('a-tea-adultos', W, H, rad('esc', 800, 420, 1200, [0, '#FFFFFF'], [.5, '#F2CDB8'], [1, '#8A4A5E']) + gente.map(([x, , , , , c], i) => `<radialGradient id="h${i}" gradientUnits="userSpaceOnUse" cx="${x}" cy="440" r="300"><stop offset="0" stop-color="${c}" stop-opacity=".95"/><stop offset=".5" stop-color="${c}" stop-opacity=".5"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`).join(''),
+    sala(W, H, 730, '#E9A08C', '#C97F78', '#FBE7DC') + mult(W, H, 'esc')
+    + gente.map(([x], i) => `<rect x="${x - 300}" y="140" width="600" height="600" fill="url(#h${i})"/>`).join('')
+    + gente.map(([x, e, c, v, p, luz]) => `<ellipse cx="${x}" cy="792" rx="118" ry="17" fill="${luz}"/><ellipse cx="${x}" cy="795" rx="70" ry="9" fill="#7A3A48" opacity=".5" filter="url(#b4)"/>${gr(`translate(${x} 792) scale(${e * v * .92} ${e * .92})`, pessoa({ cor: c, ...EMPE, ...p }))}`).join(''));
+}
+/* o prédio inteiro */
+{
+  const S = .8, janela = (x, y, on, quem, v = 1) => { const id = `j${x}-${y}`; return `<clipPath id="${id}"><rect x="${x}" y="${y}" width="190" height="150"/></clipPath>` + re(x - 8, y - 8, 206, 166, 4, '#1B2840') + re(x, y, 190, 150, 0, on ? '#F6CE84' : '#2B3D5C') + (quem ? `<g clip-path="url(#${id})">${re(x, y + 124, 190, 26, 0, on ? '#D99A5A' : '#22324E')}${gr(`translate(${x + (v > 0 ? 62 : 128)} ${y + 177}) scale(${S * v} ${S})`, pessoa({ cor: quem, ...SENT, inc: on ? 6 : 4, cab: 4, bf: [12, 36, 56, 32], bt: [16, 34, 60, 30] }))}${re(v > 0 ? x + 90 : x - 10, y + 92, 112, 7, 3, '#8A5A3C')}${pt(v > 0 ? `M${x + 128} ${y + 91}L${x + 141} ${y + 58}H${x + 146}L${x + 134} ${y + 91}Z` : `M${x + 62} ${y + 91}L${x + 49} ${y + 58}H${x + 44}L${x + 56} ${y + 91}Z`, '#243336')}</g>` : '') + (on ? `<rect x="${x - 40}" y="${y - 40}" width="270" height="230" fill="#F7C848" opacity=".16" filter="url(#b40)"/>` : ''); };
+  const col = [820, 1070, 1320], lin = [60, 270, 480], G = [[LAURA, 1], null, [EU, -1], null, [ANA, 1], null, [DOIS, -1], null, [LUANA, 1]];
+  svg('a-burnout', W, H, rad('esc', 1160, 340, 1300, [0, '#FFFFFF'], [.5, '#B9C6DA'], [1, '#56688A']) + '<linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F2C4A"/><stop offset="1" stop-color="#41557A"/></linearGradient>',
+    re(0, 0, W, H, 0, 'url(#ceu)') + [[90, 90], [700, 250], [520, 480], [330, 330], [660, 60], [120, 400]].map(([x, y]) => ci(x, y, 2.6, '#F7F6EC')).join('')
+    + [[0, 610, 150], [130, 560, 120], [230, 650, 170], [380, 590, 130], [490, 660, 180], [640, 620, 130]].map(([x, y, w]) => re(x, y, w, 300, 0, '#1A2540')).join('') + [[40, 660], [90, 710], [170, 610], [290, 700], [420, 640], [450, 700], [560, 720]].map(([x, y]) => re(x, y, 11, 15, 1, '#F7C848')).join('')
+    + re(760, -10, 820, 800, 0, '#30456A') + re(760, -10, 14, 800, 0, '#3D5580') + re(0, 786, W, 120, 0, '#18223A')
+    + G.map((g, i) => janela(col[i % 3], lin[i / 3 | 0], !!g, g && g[0], g ? g[1] : 1)).join('') + re(1106, 690, 120, 98, 4, '#1B2840') + re(1114, 698, 104, 90, 0, '#5B7391')
+    + mult(W, H, 'esc'));
+}

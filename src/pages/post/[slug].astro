@@ -7,6 +7,13 @@ import { SITE, CLINICA, apelido } from '../../lib/site.mjs';
 import { EQUIPE } from '../../lib/equipe.mjs';
 import { capa as capaDe, versao } from '../../lib/capas-blog.mjs';
 import Mitos from '../../materias/mitos-tdah-tea.astro';
+import Ciclo from '../../materias/ciclo-emocional.astro';
+import Viver from '../../materias/viver-com-tdah.astro';
+import Esquema from '../../materias/terapia-do-esquema.astro';
+import Altas from '../../materias/altas-habilidades.astro';
+import Procrastinar from '../../materias/procrastinar.astro';
+import Tea from '../../materias/tea-adultos.astro';
+import Burnout from '../../materias/burnout.astro';
 import { artigo } from '../../lib/artigo.mjs';
 export async function getStaticPaths() {
   const todos = (await getCollection('blog')).sort((a, b) => b.data.data.localeCompare(a.data.data));
@@ -21,7 +28,7 @@ const partilha = existsSync(`public/blog/${post.id}.jpg`) ? versao(`/blog/${post
 const corte = d.titulo.length > 70 && d.titulo.match(/^(.{12,}?(?::|\?))\s+(.+)$/);
 const nome = corte ? corte[1].replace(/:$/, '') : d.titulo, apoio = corte ? corte[2].charAt(0).toUpperCase() + corte[2].slice(1) : '';
 // artigos com direção de arte própria; os outros usam a página de leitura
-const Materia = { 'mitos-tdah-tea': Mitos }[post.id];
+const Materia = { 'mitos-tdah-tea': Mitos, 'ciclo-emocional': Ciclo, 'viver-com-tdah': Viver, 'terapia-do-esquema': Esquema, 'altas-habilidades': Altas, procrastinar: Procrastinar, 'tea-adultos': Tea, burnout: Burnout }[post.id];
 const html = Materia ? '' : artigo(post.rendered.html);
 const foto = (q) => q.foto.replace('.jpg', '.webp');
 // quem assina: da equipe, o perfil leva à página dela; de fora, só o nome; sem assinatura, a clínica
@@ -80,7 +87,7 @@ const css = `
 @container (max-width:560px){.texto{font-size:19px}.ciclo ol{gap:42px 28px}.ciclo li span{font-size:17px}.ciclo .s1{right:-30px;top:36px}.ciclo .s3{left:-30px;top:36px}.cerebro{grid-template-columns:1fr}.cerebro>svg{max-width:170px}.assina{align-items:flex-start;gap:18px}.assina img,.assina .sigla{width:84px;height:84px}.assina .sigla{font-size:32px}.assina.casa{flex-direction:column}.assina .roda img{width:64px;height:64px}.texto h2.mito{gap:0 16px}.texto h2.mito span{width:48px;height:48px;font-size:25px}}`;
 ---
 <Texto titulo={curto + ' | Interfaces'} descricao={d.descricao} rota={rota} dados={dados} tipo="article" imagem={partilha} largo css={css}>
-{Materia ? <Materia data={d.data} dia={dia(d.data)} minutos={minutos(post)} assina={assina} perfil={perfil} /> : <article>
+{Materia ? <Materia tema={d.tema} nome={nome} apoio={apoio} data={d.data} dia={dia(d.data)} minutos={minutos(post)} assina={assina} perfil={perfil} /> : <article>
 <header class="abre"><div><div>
 <p class="tema"><a href="/blog">Blog</a>, {d.tema}</p>
 <h1 class={nome.length > 44 ? 'longo' : undefined}>{nome}</h1>

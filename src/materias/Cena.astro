@@ -1,0 +1,6 @@
+---
+// A segunda cena do artigo, com uma frase do texto por cima
+import { versao } from '../lib/capas-blog.mjs';
+const { id, alt, classe = '', h } = Astro.props, f = (n) => versao(`/blog/artigos/${id}-2${n}.webp`), T = h ? 'h2' : 'p';
+---
+<header class={'ce ' + classe}><picture><source media="(max-width:860px)" srcset={f('-cel')} /><img src={f('')} alt={alt} width="1600" height="900" loading="lazy" /></picture>{Astro.slots.has('default') && <T class="tt"><slot /></T>}</header>

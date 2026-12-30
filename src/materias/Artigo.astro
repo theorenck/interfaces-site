@@ -1,0 +1,13 @@
+---
+// A moldura das matérias: cores do artigo, abertura com a cena larga e o título em cima. O texto entra no meio.
+import { css } from './materia.css.mjs';
+import { versao } from '../lib/capas-blog.mjs';
+const { id, fundo, acento, tema, nome, apoio, data, dia, minutos, assina, perfil } = Astro.props;
+const f = (n) => versao(`/blog/artigos/${id}${n}.webp`);
+---
+<style is:inline set:html={css}></style>
+<article class="mt" style={`--f:${fundo};--a:${acento}`}>
+<header class="ab lg"><picture><source media="(max-width:860px)" srcset={f('-cel')} /><img src={f('')} alt="" width="1600" height="900" fetchpriority="high" /></picture>
+<div><p class="tm"><a href="/blog">Blog</a>, {tema}</p><h1>{nome}</h1>{apoio && <p class="ap">{apoio}</p>}<p class="po">Por {perfil ? <a href={perfil}>{assina}</a> : <b>{assina}</b>}<br /><time datetime={data}>{dia}</time>, {minutos} min de leitura</p></div></header>
+<slot />
+</article>

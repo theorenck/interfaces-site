@@ -8,12 +8,12 @@ const site = aqui('../../src/cenas/avaliacao-neuropsicologica.html');
 let gente = site.slice(site.indexOf('const PAL = {'), site.indexOf('const CINCO = {')) + site.slice(site.indexOf('const CINCO = {'), site.indexOf('\n', site.indexOf('const CINCO = {'))) + "\nconst LUANA = { ...QUATRO, corte: 'solto' };";
 const luz = aqui('./luz.mjs').split('\n').filter((l) => !/^(import|export|const \{ pessoa)/.test(l)).join('\n');
 const blocos = {}; // nome do desenho -> o trecho do arquivo que o faz
-for (const f of ['cenas-mitos.mjs', 'cenas-capas.mjs']) {
+for (const f of ['cenas-mitos.mjs', 'cenas-capas.mjs', 'cenas-artigos.mjs']) {
   const t = aqui('./' + f), ini = t.slice(0, t.indexOf('\n/*')).split('\n').filter((l) => !/^(import|\/\/)/.test(l)).join('\n').replace(/const \{ pessoa.*?\} = P(, |;)/, (m, x) => (x === ', ' ? 'const ' : ''));
   for (const b of t.slice(t.indexOf('\n/*')).split(/\n(?=\/\*)/)) for (const m of b.matchAll(/(svg|recorte)\('([\w-]+)'/g)) blocos[(m[1] === 'recorte' ? 'r-' : '') + m[2]] = [ini, b.trim()];
 }
 const DE = { curto: ['gui', 'teo'], longo: ['marina', 'clara'], solto: ['luana'], coque: ['helena'], topete: ['bento'], ondas: ['laura', 'lauraE'], cacho: ['davi'], rabo: ['ana', 'anaE'], grisalho: ['artur'] };
-const COR = { LUANA: 'solto', EU: 'curto', CINCO: 'longo', PAR: 'longo', CTA: 'coque', BENTO: 'topete', LAURA: 'ondas', DOIS: 'cacho', ANA: 'rabo' };
+const COR = { LUANA: 'solto', EU: 'curto', CINCO: 'longo', PAR: 'longo', CTA: 'coque', BENTO: 'topete', LAURA: 'ondas', DOIS: 'cacho', ANA: 'rabo', TRES: 'grisalho' };
 const cabecas = (c) => { const q = {}; for (const k in COR) if (new RegExp(`\\b${k}\\b`).test(c)) for (const n of DE[COR[k]]) if (P.CABECA[n]) q[n] = P.CABECA[n]; return 'const CABECA = ' + JSON.stringify(q).replaceAll('</', '<\\/') + ';\n'; };
 const lista = [];
 for (const d of med) {
