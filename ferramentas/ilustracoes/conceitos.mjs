@@ -1,5 +1,5 @@
 // Conceitos em desenho livre: primeiro a ideia, sem as regras do personagem. A releitura no nosso estilo vem depois. node conceitos.mjs <pasta>
-import { rad, svg, sil, no } from './luz.mjs';
+import { P, alcanca, rad, svg, sil, no } from './luz.mjs';
 const lin = (id, x1, y1, x2, y2, ...p) => `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}">${p.map(([o, c, a = 1]) => `<stop offset="${o}" stop-color="${c}" stop-opacity="${a}"/>`).join('')}</linearGradient>`;
 const d = (p, f, x = '') => `<path d="${p}" fill="${f}" ${x}/>`, t = (p, c, w, x = '') => `<path d="${p}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`;
 const c = (x, y, r, f, z = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${z}/>`, g = (tr, s, x = '') => `<g transform="${tr}" ${x}>${s}</g>`, tudo = (f) => `<rect width="1600" height="900" fill="${f}"/>`;
@@ -384,3 +384,57 @@ const bez = (p, k) => [0, 1].map((i) => { const u = 1 - k; return u * u * u * p[
     + g('translate(1090 750) matrix(1 0 .95 -.2 0 0) scale(1.05)', buraco, 'opacity=".55" filter="url(#b10)"')
     + d('M640 872C500 868 180 860 -40 838V880H640Z', '#170A1C', 'opacity=".55" filter="url(#b10)"') + g('translate(690 868)', ela()), .45);
 }
+
+/* tapete, rodada livre: três jeitos de alguém tirar o próprio chão */
+{
+  const { pessoa, EMPE, SENT, BENTO } = P, hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)), mix = (a, b, k) => '#' + hex(a).map((v, i) => Math.round(v + (hex(b)[i] - v) * Math.max(0, Math.min(1, k))).toString(16).padStart(2, '0')).join('');
+  const curva = (...cs) => { const r = []; cs.forEach(([p, n]) => { for (let i = r.length ? 1 : 0; i <= n; i++) r.push(bez(p, i / n)); }); return r; };
+  // tecido: a borda da frente (pontos) arrastada por fundo(i); luzDe(i) de 0 a 1; as listras correm no comprimento e os losangos marcam a trama
+  const tecido = (B, fundo, luzDe, escuro = '#5A1F33', passo = 0) => {
+    const em = (i, v) => { const f = fundo(i); return [B[i][0] + f[0] * v, B[i][1] + f[1] * v]; }, S = [0]; B.slice(1).forEach((q, i) => S.push(S[i] + Math.hypot(q[0] - B[i][0], q[1] - B[i][1])));
+    const L = [[0, 1, '#F2653F'], [.07, .15, '#F7C848'], [.2, .23, '#FBE7DC'], [.77, .8, '#FBE7DC'], [.85, .93, '#F7C848']], fatias = [];
+    for (let i = 0; i < B.length - 1; i++) { let s = ''; const k = luzDe(i); for (const [a, z, cor] of L) { const f = mix(escuro, cor, k); s += d('M' + [em(i, a), em(i + 1, a), em(i + 1, z), em(i, z)].map((q) => q.map(F).join(' ')).join('L') + 'Z', f, `stroke="${f}" stroke-width="1.2"`); }
+      fatias.push(s); }
+    const noS = (v, w) => { let i = S.findIndex((q) => q >= v); if (i < 1) i = 1; const k = (v - S[i - 1]) / (S[i] - S[i - 1]), a = em(i - 1, w), z = em(i, w); return [[misto(a[0], z[0], k), misto(a[1], z[1], k)], i]; };
+    if (passo) for (let v = passo * .62, n = 0; v < S.at(-1) - passo * .4; v += passo, n++) { const forma = (m, h, cor) => { const q = [], M = 8; for (const [a, z] of [[[-1, 0], [0, -1]], [[0, -1], [1, 0]], [[1, 0], [0, 1]], [[0, 1], [-1, 0]]]) for (let u = 0; u < M; u++) q.push(noS(v + misto(a[0], z[0], u / M) * m, .5 + misto(a[1], z[1], u / M) * h)[0].map(F).join(' ')); return d('M' + q.join('L') + 'Z', cor); }, i = Math.min(fatias.length - 1, noS(v + passo * .3, .5)[1]), k = luzDe(noS(v, .5)[1] - 1); fatias[i] += forma(passo * .33, .2, mix(escuro, n % 2 ? '#F7C848' : '#FBE7DC', k)) + forma(passo * .15, .09, mix(escuro, '#A93A34', k)); }
+    return { fatias, em, borda: (c2, w) => t('M' + B.map((q) => q.map(F).join(' ')).join('L'), c2, w), franja: (i, dir, n = 11, w = 4) => t(Array.from({ length: n }, (_, k) => { const [x, y] = em(i, (k + .5) / n); return `M${F(x)} ${F(y)}l${dir[0]} ${F(dir[1] + (k % 3) * 2)}`; }).join(''), '#FBE7DC', w) };
+  };
+  const novelo = (x, y, r) => c(x, y, r, 'url(#nv)') + `<g clip-path="url(#cn)">${[-.9, -.6, -.3, 0, .3, .6, .9].map((k) => t(`M${x - r} ${y + k * r}Q${x} ${y + k * r - r * .7} ${x + r} ${y + k * r}`, '#FFB08E', 2.4, 'opacity=".7"')).join('')}${[-.5, -.1, .3, .7].map((k) => t(`M${x + k * r} ${y - r}Q${x + k * r + r * .8} ${y} ${x + k * r} ${y + r}`, '#A93A34', 2.4, 'opacity=".6"')).join('')}</g>`;
+
+  /* A: o tapete voador. Ele puxa o fio e enrola um novelo, tranquilo, e o tapete vai acabando atrás dele */
+  { const r = sorte(91); let est = ''; for (let i = 0; i < 90; i++) { const x = r() * 1600, y = r() * 560; if (Math.hypot(x - 1090, y - 360) < 330 || (x < 580 && y > 60 && y < 420)) { r(); continue; } est += c(F(x), F(y), F(1 + r() * 2), '#FFF1C8', `opacity="${F(.35 + r() * .6)}"`); }
+    const B = curva([[[948, 640], [980, 648], [1020, 646], [1060, 636]], 14], [[[1060, 636], [1160, 622], [1230, 580], [1300, 610]], 24], [[[1300, 610], [1350, 632], [1392, 610], [1404, 560]], 16]), T = tecido(B, () => [-74, -84], (i) => .95 - .55 * Math.abs((B[Math.min(i + 1, B.length - 1)][1] - B[i][1]) / 9), '#5A1F33', 74), n = B.length - 1;
+    const X = 1112, Y = 584, E = 1.82, p = { q: -26, inc: 6 }, M = [70, -74], pose = { cor: BENTO, ...SENT, ...p, cab: 16, pt: [38, -56, 56, -6], pf: [48, -58, 74, -6], bf: alcanca(10, p, M, 39, 1), bt: alcanca(-8, p, [M[0] - 4, M[1] - 8], 39, 1) }, bola = [X + 92 * E, Y - 92 * E];
+    // as carreiras que já se soltaram: o fio sai em zigue-zague da beira e dá uma volta inteira no céu até o novelo
+    let zig = `M${T.em(0, 0).map(F).join(' ')}`; for (let k = 1; k <= 9; k++) { const [x, y] = T.em(0, k / 9); zig += `Q${F(x - 34)} ${F(y + (k % 2 ? 10 : -4))} ${F(x)} ${F(y)}`; }
+    const fio = `M948 640C740 650 660 700 600 650C530 590 610 520 660 570C720 640 560 760 470 700C400 650 470 590 520 620`, volta = `M874 556C700 560 560 330 760 236C850 190 900 280 840 310C780 336 760 230 860 176C1010 96 1270 150 1310 290C1326 350 1310 390 ${F(bola[0] + 14)} ${F(bola[1] - 22)}`;
+    const nuv = (y, cor, s0, op = 1) => { const q = sorte(s0); let s = ''; for (let x = -60; x < 1700; x += 62) s += c(x, F(y + q() * 40), F(56 + q() * 46), cor); return `<g opacity="${op}">${s}<rect y="${y + 20}" width="1600" height="400" fill="${cor}"/></g>`; };
+    svg('c6-voador', 1600, 900, rad('ce', 1090, 360, 1250, [0, '#4F8C98'], [.3, '#2F6478'], [.62, '#22405E'], [1, '#1B2440']) + rad('lu', 1040, 300, 330, [0, '#FFFBE6'], [.7, '#FFE9AE'], [1, '#F9CF7A']) + rad('ha', 1090, 360, 560, [.4, '#FFE3A0', .55], [1, '#FFE3A0', 0]) + rad('nv', bola[0] - 10, bola[1] - 14, 60, [0, '#FF9A72'], [.6, '#F2653F'], [1, '#A93A34']) + `<clipPath id="cn"><circle cx="${bola[0]}" cy="${bola[1]}" r="37"/></clipPath>`,
+      tudo('url(#ce)') + est + c(1090, 360, 560, 'url(#ha)') + c(1090, 360, 262, 'url(#lu)') + c(1010, 180, 30, '#F3C877', 'opacity=".3"') + c(980, 440, 48, '#F3C877', 'opacity=".28"') + c(1010, 250, 20, '#F3C877', 'opacity=".3"')
+      + nuv(795, '#6B5A8E', 5, .7) + nuv(842, '#B0657F', 17, .75) + nuv(890, '#E58A66', 29, .9)
+      + t(volta, '#F2653F', 5) + t(Array.from({ length: 10 }, (_, k) => { const v = (k + .5) / 10, [x, y] = T.em(0, v), w = 150 + ((k * 53) % 90); return `M${F(x)} ${F(y)}C${F(x - w * .35)} ${F(y - 8)} ${F(x - w * .6)} ${F(y + 26 + (k % 3) * 8)} ${F(x - w)} ${F(y + 6 + (k % 4) * 9)}`; }).join(''), '#FBE7DC', 3, 'opacity=".9"') + T.fatias.join('') + T.borda('#8E2F2A', 8) + t(zig, '#F2653F', 5) + T.franja(n, [6, -22])
+      + d(`M${X - 60} ${Y + 4}H${X + 170}L${X + 150} ${Y + 14}H${X - 40}Z`, '#5A1F33', 'opacity=".45" filter="url(#b4)"') + g(`translate(${X} ${Y}) scale(${E})`, pessoa(pose)) + novelo(bola[0], bola[1], 37), .45); }
+
+  /* B: a ponte. O tapete é o que segura ele no meio do abismo, e ele recolhe a ponta do outro lado */
+  { const X = 905, Y = 566, E = 1.4, p = { q: -76, inc: -26 }, M = [54, -116], pose = { cor: BENTO, ...EMPE, ...p, cab: 18, pt: [28, -48, 40, -6, 0], pf: [42, -56, 76, -8, -8], bf: alcanca(10, p, M, 39, 1), bt: alcanca(-8, p, [M[0] + 8, M[1] - 10], 39, 1) }, mao = [X + (M[0] + 2) * E, Y + (M[1] + 2) * E];
+    const B = curva([[[120, 478], [220, 478], [330, 478], [452, 480]], 20], [[[452, 480], [520, 484], [560, 540], [700, 566]], 22], [[[700, 566], [820, 588], [930, 584], [1030, 566]], 24], [[[1030, 566], [1130, 550], [1230, 540], [1226, 440]], 26], [[[1226, 440], [1222, 350], [1110, 350], mao], 26]), T = tecido(B, (i) => { const m = Math.max(0, (i - 92) / 26); return [44 - 30 * m, -40 + 14 * m]; }, (i) => { const a = B[i], b2 = B[i + 1], dx = b2[0] - a[0], dy = b2[1] - a[1], l = Math.hypot(dx, dy); return dx < 0 ? .62 : .66 + .32 * (dx / l); }, '#4A1D38', 60);
+    const paredao = (q, f, x = '') => d(q, f, x), esq = 'M-20 440H468L452 560L486 640L440 760L470 920H-20Z', dir = 'M1620 440H1322L1340 540L1304 660L1346 770L1318 920H1620Z';
+    svg('c6-ponte', 1600, 900, lin('ce', 0, 0, 0, 900, [0, '#7E4A78'], [.24, '#D0657A'], [.46, '#F79A6A'], [.62, '#FFD28A'], [1, '#FFE9B4']) + rad('so', 1090, 400, 420, [0, '#FFF6D0', .95], [.3, '#FFE3A0', .6], [1, '#FFD28A', 0]) + lin('ro', 0, 440, 0, 900, [0, '#5C2B52'], [.5, '#43204A'], [1, '#2C1838']) + lin('lz', 440, 0, 300, 0, [0, '#B4566B', .9], [1, '#5C2B52', 0]) + lin('lr', 1322, 0, 1440, 0, [0, '#B4566B', .9], [1, '#5C2B52', 0]) + lin('ne', 0, 560, 0, 900, [0, '#F79A6A', 0], [1, '#8A4470', .95]),
+      tudo('url(#ce)') + c(1090, 400, 420, 'url(#so)') + c(1090, 400, 92, '#FFFBE6')
+      + d('M560 900L590 560H760L800 900ZM1180 900L1200 610H1290L1330 900Z', '#E58A72', 'opacity=".55"') + d('M430 900L470 640H620L650 700L690 900ZM820 900L850 720H980L1010 900Z', '#C2657A', 'opacity=".6"') + '<rect y="560" width="1600" height="340" fill="url(#ne)"/>'
+      + paredao(esq, 'url(#ro)') + paredao('M468 440L452 560L486 640L440 760L470 920H330L352 700L318 560L340 440Z', 'url(#lz)') + paredao(dir, 'url(#ro)') + paredao('M1322 440L1340 540L1304 660L1346 770L1318 920H1420L1400 700L1436 560L1416 440Z', 'url(#lr)')
+      + d('M-20 440H468L462 486H-20Z', '#D9796F') + d('M1322 440H1620V486H1331Z', '#D9796F')
+      + d('M110 486H456V494H130Z', '#4A1D38', 'opacity=".5" filter="url(#b4)"')
+      + T.franja(0, [-20, 0]) + T.fatias.join('') + T.borda('#8E2F2A', 7) + g(`translate(${X} ${Y}) scale(${E})`, pessoa(pose)), .45); }
+
+  /* C: a argola. O tapete dá a volta inteira no sol, e a ponta que ele puxa é a do chão em que pisa */
+  { const cx = 1080, cy = 432, R = 372, X = 1040, Y = 754, E = 1.42, p = { q: -76, inc: -30 }, M = [54, -110], pose = { cor: BENTO, ...EMPE, ...p, cab: 18, pt: [30, -48, 44, -6, 0], pf: [44, -58, 82, -14, -16], bf: alcanca(10, p, M, 39, 1), bt: alcanca(-8, p, [M[0] + 9, M[1] - 11], 39, 1) }, mao = [X + (M[0] + 1) * E, Y + (M[1] - 2) * E];
+    const B = []; for (let a = 84; a <= 84 + 318; a += 2) B.push([cx + R * Math.cos(a * Math.PI / 180), cy + R * Math.sin(a * Math.PI / 180)]); const f0 = B.at(-1), nA = B.length; for (let i = 1; i <= 26; i++) B.push(bez([f0, [f0[0] - 70, f0[1] + 78], [mao[0] + 90, mao[1] + 170], [mao[0] - 6, mao[1] + 6]], i / 26));
+    const VP = [cx, cy + 40], fundo = (i) => { const k = .34 * (1 - .5 * Math.max(0, (i - nA + 14) / 40)); return [(VP[0] - B[i][0]) * k, (VP[1] - B[i][1]) * k]; };
+    const T = tecido(B, (i) => { const f = fundo(i), z = Math.max(0, (i - nA + 14) / 40), m = z * z * (3 - 2 * z); return [f[0] * (1 - m) + 34 * m, f[1] * (1 - m) - 16 * m]; }, (i) => { const y = (B[i][1] - (cy - R)) / (2 * R); return .5 + .5 * y; }, '#5A1F33', 96);
+    svg('c6-argola', 1600, 900, rad('ce', cx, cy + 60, 1300, [0, '#FFF3C4'], [.16, '#FFDD92'], [.32, '#F9AE6E'], [.52, '#DE6F63'], [.76, '#8A3F62'], [1, '#43254F']) + lin('ar', 0, 690, 0, 900, [0, '#C9604C'], [1, '#5A2446']) + rad('bri', cx, 700, 700, [0, '#FFE3A0', .8], [1, '#FFE3A0', 0]),
+      tudo('url(#ce)') + c(cx, cy + 40, 118, '#FFFDF0') + d('M0 716C300 690 640 712 900 706C1200 700 1400 684 1600 704V900H0Z', 'url(#ar)') + d('M0 716C300 690 640 712 900 706C1200 700 1400 684 1600 704V900H0Z', 'url(#bri)')
+      + `<ellipse cx="${cx + 10}" cy="812" rx="330" ry="20" fill="#43204A" opacity=".6" filter="url(#b10)"/>` + d(`M${cx - 250} 812C${cx - 330} 850 ${cx - 420} 890 ${cx - 480} 930H${cx + 480}C${cx + 420} 890 ${cx + 330} 850 ${cx + 250} 812Z`, '#43204A', 'opacity=".28" filter="url(#b10)"')
+      + T.franja(0, [16, 0]) + T.fatias.join('') + T.borda('#7A2433', 10) + d(`M${X - 10} ${Y - 4}H${X + 90}V${Y + 8}H${X - 10}Z`, '#5A1F33', 'opacity=".5" filter="url(#b4)"') + g(`translate(${X} ${Y}) scale(${E})`, pessoa(pose)), .45); }
+}
+/* fim do tapete */
