@@ -219,3 +219,29 @@ cena('s-burnout-marina', CINCO, 26, 38); cena('s-burnout-ju', JU, 26, 38);
     + mult(W, H, 'esc') + tela(W, H, 'br') + `<g filter="url(#sp)" opacity=".4">${gr(`translate(${X + 6} ${Y + 14})`, gr(`scale(${E})`, re(A, F0, 370, 9, 0, '#000')))}</g>` + gr(`translate(${X} ${Y})`, tudo));
 }
 /* fim do tapete */
+/* o tapete dá a volta na cena: a ponta que o Bento puxa é a outra ponta do tapete em que ele pisa */
+{
+  const luz = [330, 120, 380], X = 998, Y = 796, E = 2.3, p = { q: -78, inc: -30 }, M = [54, -108], D = [30, -34];
+  const pose = { cor: BENTO, ...EMPE, ...p, cab: 16, pt: [32, -50, 58, -8, -14], pf: [44, -66, 84, -40, -34], bf: alcanca(10, p, M, 39, 1), bt: alcanca(-8, p, [M[0] + 12, M[1] - 14], 39, 1) };
+  const f = (v) => v.toFixed(1), q = (l) => 'M' + l.map(([x, y]) => `${f(x)} ${f(y)}`).join('L'), soma = ([x, y]) => [x + D[0], y + D[1]];
+  // a borda da frente é uma linha só: sai debaixo dos pés, vai para a esquerda, sobe, passa por cima, desce e volta pelo chão até as mãos
+  const ESQ = -146, DIR = 214, TETO = -284, CHAO = 16, R = 60, PONTA = 80, linha = [[PONTA, CHAO]];
+  const canto = (cx, cy, g) => { for (let i = 0; i <= 24; i++) { const t = (g + i * 90 / 24) * Math.PI / 180; linha.push([cx + R * Math.cos(t), cy + R * Math.sin(t)]); } };
+  canto(ESQ + R, CHAO - R, 90); canto(ESQ + R, TETO + R, 180); canto(DIR - R, TETO + R, 270); canto(DIR - R, CHAO - R, 0);
+  const u0 = linha.at(-1), u3 = [M[0] - 5, M[1] - 10], u1 = [134, CHAO], u2 = [118, -16];
+  for (let i = 1; i <= 40; i++) { const t = i / 40, u = 1 - t; linha.push([0, 1].map((k) => u ** 3 * u0[k] + 3 * u * u * t * u1[k] + 3 * u * t * t * u2[k] + t ** 3 * u3[k])); }
+  const S = [0]; linha.slice(1).forEach((v, i) => S.push(S[i] + Math.hypot(v[0] - linha[i][0], v[1] - linha[i][1]))); const FIM = S.at(-1);
+  const em = (s) => { let i = S.findIndex((v) => v >= s); if (i < 1) i = 1; const t = (s - S[i - 1]) / (S[i] - S[i - 1]); return [0, 1].map((k) => linha[i - 1][k] + (linha[i][k] - linha[i - 1][k]) * t); };
+  const faixa = (a, b, c) => { const l = [em(a), ...linha.filter((_, i) => S[i] > a && S[i] < b), em(b)]; return pt(q([...l, ...l.map(soma).reverse()]) + 'Z', c); };
+  // o lado de dentro da volta é o direito do tapete; em cima e à direita aparece o avesso. A troca é onde a borda corre na mesma direção de D
+  const lado = (k) => Math.sign((linha[k][0] - linha[k - 1][0]) * D[1] - (linha[k][1] - linha[k - 1][1]) * D[0]), V = []; for (let k = 2; k < linha.length; k++) if (lado(k) !== lado(k - 1)) V.push(S[k - 1]);
+  const [A, B] = V, pinta = (a, b, avesso) => { let s = faixa(a, b, avesso ? '#C94E30' : '#F2653F'); for (let k = 0; k < 14; k++) { const o = 14 + k * (FIM - 60) / 11; if (o > FIM - 20 || V.some((v) => o - 26 < v && v < o + 50)) continue; for (const [i, j, c, d] of [[0, 14, '#F7C848', '#D9A02E'], [23, 29, '#F7F6EC', '#DDD6C2']]) { const x = Math.max(a, o + i), y = Math.min(b, o + j); if (y > x) s += faixa(x, y, avesso ? d : c); } } return s; };
+  const fios = (s, dx, dy) => tr(Array.from({ length: 7 }, (_, i) => { const t = (i + .5) / 7, [x, y] = em(s); return `M${f(x + D[0] * t)} ${f(y + D[1] * t)}l${dx} ${dy}`; }).join(''), '#F7F6EC', 2.6);
+  const tapete = fios(0, 12, 0) + fios(FIM, -7, -9) + pinta(0, A) + pinta(B, FIM) + pinta(A, B, 1), borda = `<path d="${q(linha)}" fill="none" stroke="#B9442D" stroke-width="4.5" stroke-linejoin="round"/>`;
+  const quem = pessoa(pose), g = (c) => gr(`scale(${E})`, c);
+  svg('s-ciclo-emocional-volta', W, H, sil('sp', '#2C4540', 9) + sil('ct', '', 2.4) + rad('esc', luz[0], luz[1], 1500, [0, '#FFFFFF'], [.35, '#EFE6CC'], [.7, '#A9BBA9'], [1, '#5E807C']) + rad('br', luz[0], luz[1], 700, [0, '#FFF1C0', .75], [1, '#F7C848', 0]),
+    sala(W, H, 716, '#C1D3BC', '#9DB79A', '#E3ECDF') + projeta('so', g(tapete + quem), luz, { x: X, y: Y, parede: 716, longe: 70, op: .38, cor: '#2C4F4A', borra: 6 })
+    + mult(W, H, 'esc') + tela(W, H, 'br') + `<g filter="url(#sp)" opacity=".4">${gr(`translate(${X + 6} ${Y + 12})`, g(re(ESQ + 34, CHAO, PONTA - ESQ - 34, 8, 0, '#000') + re(138, CHAO, 34, 8, 0, '#000')))}</g>`
+    + gr(`translate(${X} ${Y})`, g(tapete + `<g filter="url(#ct)" opacity=".4">${re(42, -3, 44, 9, 4.5, '#7A2B1E')}</g>` + borda + quem)));
+}
+/* fim da volta */
