@@ -53,17 +53,17 @@ const { pessoa, SENT, EMPE, EU, gr, tra, pt, tr, ci, re } = P, W = 800, H = 600;
 
 /* o cérebro e a motivação: a linha acende perto do estímulo e vai apagando para trás.
    Desenhado para o crânio do personagem: o círculo da cabeça (centro C, raio 154), sem contar o cabelo. Os gomos correm por dentro do círculo com folga igual,
-   a base da frente para na linha dos olhos, o cerebelo desce atrás da orelha. Só linha, sem preenchimento: o contraste vem da sombra macia que o topete faz na testa. */
+   a base da frente para na linha dos olhos, o cerebelo fecha a nuca. Ele passa na frente de tudo, inclusive da orelha. Só linha, sem preenchimento: o contraste vem da sombra macia que o topete faz na testa. */
 {
-  const L = 800, luz = [694, 176], C = [398.5, 348], RO = 106, RG = 36, W = 7.6, g = Math.PI / 180, quem = busto(EU, 372, 428, 6.7, 1);
-  const noC = (a, r) => [C[0] + r * Math.cos(a * g), C[1] + r * Math.sin(a * g)], ANG = [186, 217, 248, 279, 310, 341];
-  const gomos = [...ANG.map((a) => [...noC(a, RO), RG]), [446, 320, 32], [396, 306, 36], [346, 308, 36]], cerebelo = [303, 374, 29];
-  const bola = ([x, y, r], d, c) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r + d}" fill="${c}"/>`;
-  // sulco: sai do encontro de dois gomos e segue a borda de um deles para dentro
-  const sulco = (k, lado, abre) => { const m = (ANG[k] + ANG[k + 1]) / 2, d = (ANG[k + 1] - ANG[k]) / 2 * g, q = RO * Math.cos(d) + Math.sqrt(RG * RG - (RO * Math.sin(d)) ** 2), [x, y] = noC(m, q), c = gomos[lado > 0 ? k : k + 1], a = Math.atan2(y - c[1], x - c[0]) + lado * abre; return `M${x.toFixed(1)} ${y.toFixed(1)}A${RG} ${RG} 0 0 ${lado > 0 ? 1 : 0} ${(c[0] + RG * Math.cos(a)).toFixed(1)} ${(c[1] + RG * Math.sin(a)).toFixed(1)}`; };
-  const dobras = sulco(0, 1, 1.05) + sulco(1, -1, 1.25) + sulco(2, 1, 1.3) + sulco(3, -1, 1.05) + sulco(4, 1, 1.15) + 'M473 337C466 312 440 303 414 309C396 313 384 306 382 292';
-  const folhas = 'M287 386C297 390 309 390 318 386';
-  const traco = `<mask id="linha" maskUnits="userSpaceOnUse" x="0" y="0" width="${L}" height="${L}">${bola(cerebelo, W / 2, '#fff') + bola(cerebelo, -W / 2, '#000')}<path d="${folhas}" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>${gomos.map((c) => bola(c, W / 2, '#fff')).join('') + gomos.map((c) => bola(c, -W / 2, '#000')).join('')}<ellipse cx="402" cy="288" rx="92" ry="34" fill="#000"/><path d="${dobras}" fill="none" stroke="#fff" stroke-width="${W}" stroke-linecap="round" stroke-linejoin="round"/><circle cx="365" cy="375" r="33.5" fill="#000"/></mask>`;
+  const L = 800, luz = [694, 176], C = [398, 304], W = 7.6, quem = busto(EU, 372, 428, 6.7, 1);
+  // gomos [x, y, raio] no sentido do relógio, a partir da nuca
+  const gomos = [[294, 326, 44], [318, 278, 44], [364, 248, 43], [421, 246, 43], [471, 272, 43], [499, 316, 41], [456, 336, 39], [406, 348, 42], [350, 350, 43]], cerebelo = [309, 372, 35];
+  const bola = ([x, y, r], d, c) => `<circle cx="${x}" cy="${y}" r="${r + d}" fill="${c}"/>`;
+  // sulco: sai do encontro de dois gomos vizinhos e segue a borda de um deles para dentro
+  const encontro = ([x0, y0, r0], [x1, y1, r1]) => { const dx = x1 - x0, dy = y1 - y0, d = Math.hypot(dx, dy), a = (r0 * r0 - r1 * r1 + d * d) / (2 * d), h = Math.sqrt(r0 * r0 - a * a), P = [1, -1].map((k) => [x0 + (a * dx - k * h * dy) / d, y0 + (a * dy + k * h * dx) / d]); return P.sort((p, q) => Math.hypot(q[0] - C[0], q[1] - C[1]) - Math.hypot(p[0] - C[0], p[1] - C[1]))[0]; };
+  const sulco = (k, lado, abre) => { const n = (k + 1) % gomos.length, [x, y] = encontro(gomos[k], gomos[n]), [cx, cy, r] = gomos[lado > 0 ? k : n], a = Math.atan2(y - cy, x - cx) + lado * abre; return `M${x.toFixed(1)} ${y.toFixed(1)}A${r} ${r} 0 0 ${lado > 0 ? 1 : 0} ${(cx + r * Math.cos(a)).toFixed(1)} ${(cy + r * Math.sin(a)).toFixed(1)}`; };
+  const dobras = sulco(0, 1, 1.05) + sulco(1, -1, 1.1) + sulco(2, 1, 1.35) + sulco(3, -1, 1) + sulco(4, 1, .85) + sulco(5, -1, 1) + sulco(6, 1, 1) + sulco(7, -1, 1.05) + 'M346 304C358 318 380 318 392 304C402 291 420 291 430 304';
+  const traco = `<mask id="linha" maskUnits="userSpaceOnUse" x="0" y="0" width="${L}" height="${L}">${bola(cerebelo, W / 2, '#fff') + bola(cerebelo, -W / 2, '#000')}${gomos.map((c) => bola(c, W / 2, '#fff')).join('') + gomos.map((c) => bola(c, -W / 2, '#000')).join('')}<ellipse cx="398" cy="300" rx="96" ry="52" fill="#000"/><path d="${dobras}" fill="none" stroke="#fff" stroke-width="${W}" stroke-linecap="round" stroke-linejoin="round"/></mask>`;
   const linha = `<g mask="url(#linha)"><rect width="${L}" height="${L}" fill="url(#ac)"/></g>`;
   svg('e-cerebro', L, L, sil('sp', '#8A4A14', 13) + sil('pen', '#FFFFFF', 0) + rad('esc', luz[0], luz[1], 950, [0, '#FFFFFF'], [.45, '#F6DDB4'], [1, '#A8653A']) + rad('br', luz[0], luz[1], 330, [0, '#FFF6D8', .85], [.4, '#FFE28A', .3], [1, '#FFE28A', 0])
     + rad('ac', 540, 270, 300, [0, '#FFFBEA'], [.4, '#FFE28A'], [.72, '#FFB070'], [1, '#F2805C']) + rad('pn', 430, 225, 220, [0, '#AE8064'], [.4, '#B98C6E'], [.74, '#EAD6C4'], [1, '#FFFFFF']) + traco,
