@@ -439,3 +439,29 @@ const bez = (p, k) => [0, 1].map((i) => { const u = 1 - k; return u * u * u * p[
       + T.franja(0, [16, 0]) + T.fatias.join('') + T.borda('#7A2433', 10) + d(`M${X - 10} ${Y - 4}H${X + 90}V${Y + 8}H${X - 10}Z`, '#5A1F33', 'opacity=".5" filter="url(#b4)"') + g(`translate(${X} ${Y}) scale(${E})`, pessoa(pose)), .45); }
 }
 /* fim do tapete */
+
+/* tapete, gesto de caricatura: fundo vazio, cabeça grande, corpo agachado de quem está adorando a ideia. O tapete sai por um lado da página e volta pelo outro */
+{
+  const X = 1232, Y = 812, E = 2.95, p = { q: -56, inc: 32 }, D = [-58, -84], ink = '#243336', r = sorte(77);
+  const M = [116, -94], pose = { cor: BENTO, ...EMPE, ...p, cab: -24, pt: [40, -60, 32, -8, 0], pf: [62, -64, 76, -6, 0], bf: alcanca(10, p, M, 39, 1), bt: alcanca(-8, p, [M[0] + 16, M[1] - 27], 47, 1) };
+  // exagero sem deformar: a cabeça, as mãos e os sapatos crescem inteiros
+  const cresce = (s, k) => { const i = s.indexOf('<rect x="-5" y="-114" width="18" height="24"'), j = s.indexOf('<g', i); let z = j, f = 0; for (const m of s.slice(j).matchAll(/<(\/?)g\b[^>]*>/g)) { f += m[1] ? -1 : 1; if (!f) { z = j + m.index + m[0].length; break; } } return s.slice(0, i) + `<g transform="translate(4 -96) scale(${k}) translate(-4 96)">` + s.slice(i, z) + '</g>' + s.slice(z); };
+  const exagera = (s) => cresce(s, 1.42).replace(/(<circle cx="[-\d.]+" cy="[-\d.]+" r=")10(" fill="#F0C8A8")/g, '$113.5$2').replace(/<g transform="translate\((-?[\d.]+) (-?[\d.]+)\)( rotate\([^)]*\))?"><path d="M-13\.5 -4\.5/g, (m, x, y, g = '') => `<g transform="translate(${x} ${y})${g} scale(1.22)"><path d="M-13.5 -4.5`);
+  const mao = [X - M[0] * E, Y + M[1] * E];
+  const lin1 = []; const junta = (q, n) => { for (let i = lin1.length ? 1 : 0; i <= n; i++) lin1.push(bez(q, i / n)); };
+  junta([[-60, 826], [20, 826], [40, 800], [96, 800]], 14); junta([[96, 800], [152, 800], [160, 828], [226, 828]], 14); junta([[226, 828], [290, 828], [300, 786], [364, 786]], 14); junta([[364, 786], [430, 786], [420, 832], [510, 828]], 16); junta([[510, 828], [640, 822], [640, 640], [mao[0] + 4, mao[1] + 6]], 40);
+  const lin2 = []; for (const [q, n] of [[[[932, 830], [1040, 830], [1180, 830], [1262, 830]], 20], [[[1262, 830], [1318, 830], [1316, 776], [1372, 776]], 14], [[[1372, 776], [1428, 776], [1424, 828], [1486, 828]], 14], [[[1486, 828], [1540, 828], [1550, 804], [1680, 806]], 14]]) for (let i = lin2.length ? 1 : 0; i <= n; i++) lin2.push(bez(q, i / n));
+  const em = (B, i, v) => [B[i][0] + D[0] * v, B[i][1] + D[1] * v], pl = (l) => l.map((q) => q.map(F).join(' ')).join('L');
+  const tapete = (B) => { let s = ''; for (let i = 0; i < B.length - 1; i++) { const dy = (B[i + 1][1] - B[i][1]) / Math.hypot(B[i + 1][0] - B[i][0], B[i + 1][1] - B[i][1]), k = Math.max(0, dy) * .5 + Math.max(0, -dy) * .06, f = '#' + [[238, 122], [92, 32], [62, 40]].map(([m, n]) => Math.round(m + (n - m) * k).toString(16).padStart(2, '0')).join(''); s += d('M' + pl([em(B, i, 0), em(B, i + 1, 0), em(B, i + 1, 1), em(B, i, 1)]) + 'Z', f, `stroke="${f}" stroke-width="1.5"`); }
+    // o pelo: risquinhos claros e escuros, e a beira felpuda
+    let claro = '', escuro = '', beira = ''; for (let n = 0; n < B.length * 15; n++) { const i = Math.floor(r() * (B.length - 1)), [x, y] = em(B, i, .04 + r() * .92), z = `M${F(x + r() * 14)} ${F(y)}l${F(-2 + r() * 4)} ${F(-5 - r() * 5)}`; if (n % 2) claro += z; else escuro += z; }
+    for (let i = 0; i < B.length - 1; i++) for (let n = 0; n < 3; n++) { const k = n / 3, x = misto(B[i][0], B[i + 1][0], k), y = misto(B[i][1], B[i + 1][1], k); beira += `M${F(x)} ${F(y + 2)}l${F(-2 + r() * 4)} ${F(5 + r() * 5)}`; }
+    const l = (v, w) => t('M' + pl(B.map((_, i) => em(B, i, v))), '#FBE7DC', w);
+    return t('M' + pl(B.map(([x, y]) => [x, y + 9])), '#B9A27C', 15) + s + t(claro, '#FF9A78', 2.6, 'opacity=".75"') + t(escuro, '#B93A2E', 2.6, 'opacity=".55"') + l(.13, 6) + l(.87, 5) + t(beira, '#D9482F', 4); };
+  const franja = (B, i, dx) => t(Array.from({ length: 10 }, (_, k) => { const [x, y] = em(B, i, .03 + k * .105); return `M${F(x)} ${F(y)}q${dx * .6} ${F(-3 + r() * 6)} ${dx} ${F(4 + r() * 8)}`; }).join(''), '#F7C848', 6.5);
+  const treme = ['M556 604q-40 34 -50 84', 'M590 640q-22 22 -28 48', 'M700 790q36 -12 58 -46', 'M730 814q48 -16 76 -60', 'M1290 716q36 -30 82 -24', 'M1316 678q30 -14 58 -8', 'M1420 470q22 34 18 76', 'M1454 460q28 42 22 96', 'M44 672q40 -24 88 -8', 'M286 656q40 -28 92 -10', 'M306 624q26 -12 54 -4'].join('');
+  for (const [nome, fundo, sombra] of [['c7-caricatura', '#F8F2E0', '#E4D8B8'], ['c7-caricatura-amarelo', '#F9D36B', '#E9B544']])
+    svg(nome, 1600, 900, sil('nada', '', 1), tudo(fundo) + d('M-20 838H610C700 838 800 846 838 854C800 862 700 868 610 868H-20Z', sombra) + d('M1620 838H930C900 838 880 852 912 862C930 868 960 868 1000 868H1620Z', sombra)
+      + tapete(lin1) + franja(lin2, 0, -30) + tapete(lin2) + franja(lin1, lin1.length - 1, 30) + g(`translate(${X} ${Y}) scale(${-E} ${E})`, exagera(pessoa(pose))) + t(treme, ink, 5), .35);
+}
+/* fim da caricatura */
