@@ -52,12 +52,12 @@ const { pessoa, SENT, EMPE, EU, gr, tra, pt, tr, ci, re } = P, W = 800, H = 600;
 }
 
 /* o cérebro e a motivação: a linha só acende perto do estímulo e vai apagando para trás.
-   A caixa craniana do personagem vai da nuca à testa e do alto da cabeça (menos o volume do cabelo) até a linha dos olhos, no topo da orelha: o cérebro preenche essa área inteira. */
+   O crânio do personagem é o círculo da cabeça (raio 23), sem contar o cabelo. O cérebro fica na metade de cima dele, da testa à nuca, com a base da linha dos olhos até atrás da orelha. Só linha, sem preenchimento. */
 {
-  const L = 800, luz = [694, 176], T = 'translate(392 246) rotate(-5) scale(1.76) translate(-80 -70)';
+  const L = 800, luz = [694, 176], T = 'translate(396 292) rotate(-14) scale(1.5) translate(-80 -70)';
   const contorno = 'M22 102C2 94 0 66 18 56C14 32 40 16 58 28C70 8 102 8 112 28C136 22 156 42 148 64C164 80 156 106 134 108C128 126 102 130 90 116C78 132 50 130 44 112C36 114 26 110 22 102Z', dobras = 'M58 28C52 42 58 52 70 54M112 28C100 34 98 48 106 58M18 56C28 54 38 60 40 70M148 64C136 62 126 68 124 78M90 116C86 102 92 92 104 88M44 112C44 100 52 94 62 94', quem = busto(EU, 372, 428, 6.7, 1);
   svg('e-cerebro', L, L, sil('sp', '#8A4A14', 13) + rad('esc', luz[0], luz[1], 950, [0, '#FFFFFF'], [.45, '#F6DDB4'], [1, '#A8653A']) + rad('br', luz[0], luz[1], 330, [0, '#FFF6D8', .85], [.4, '#FFE28A', .3], [1, '#FFE28A', 0]) + rad('ac', 196, 40, 205, [0, '#FFFBEA'], [.38, '#FFE28A'], [.66, '#C9825A'], [1, '#8A5648']),
     re(0, 0, L, L, 0, '#F7C065') + `<g filter="url(#sp)" opacity=".5" transform="translate(-46 26)">${quem}</g>` + quem + mult(L, L, 'esc') + tela(L, L, 'br')
-    + `<path transform="${T}" d="${contorno}" fill="#5A2F22" opacity=".26"/><g transform="${T}"><g filter="url(#b10)" opacity=".5"><path d="${contorno}${dobras}" fill="none" stroke="url(#ac)" stroke-width="8"/></g><path d="${contorno}${dobras}" fill="none" stroke="url(#ac)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>` + `<circle cx="365" cy="375" r="33.5" fill="#B98753"/>`
+    + `<clipPath id="orelha"><path clip-rule="evenodd" d="M0 0H800V800H0ZM331.5 375a33.5 33.5 0 1 0 67 0a33.5 33.5 0 1 0 -67 0Z"/></clipPath><g clip-path="url(#orelha)"><g transform="${T}"><g filter="url(#b10)" opacity=".5"><path d="${contorno}${dobras}" fill="none" stroke="url(#ac)" stroke-width="8"/></g><path d="${contorno}${dobras}" fill="none" stroke="url(#ac)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></g>`
     + pt(`M${luz[0]} ${luz[1] - 62}Q${luz[0] + 9} ${luz[1] - 9} ${luz[0] + 62} ${luz[1]}Q${luz[0] + 9} ${luz[1] + 9} ${luz[0]} ${luz[1] + 62}Q${luz[0] - 9} ${luz[1] + 9} ${luz[0] - 62} ${luz[1]}Q${luz[0] - 9} ${luz[1] - 9} ${luz[0]} ${luz[1] - 62}Z`, '#FFFBEA'));
 }
