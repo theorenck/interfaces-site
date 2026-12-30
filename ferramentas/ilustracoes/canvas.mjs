@@ -7,7 +7,7 @@ const site = aqui('../../src/cenas/avaliacao-neuropsicologica.html');
 let gente = site.slice(site.indexOf('const PAL = {'), site.indexOf('const CINCO = {')) + site.slice(site.indexOf('const CINCO = {'), site.indexOf('\n', site.indexOf('const CINCO = {'))) + "\nconst LUANA = { ...QUATRO, corte: 'solto' };";
 const luz = aqui('./luz.mjs').split('\n').filter((l) => !/^(import|export|const \{ pessoa)/.test(l)).join('\n');
 const blocos = {}; // nome do desenho -> o trecho do arquivo que o faz
-for (const f of ['cenas-mitos.mjs', 'cenas-capas.mjs', 'cenas-artigos.mjs']) {
+for (const f of ['cenas-mitos.mjs', 'cenas-capas.mjs', 'cenas-artigos.mjs', 'conceitos.mjs']) {
   const t = aqui('./' + f), ini = t.slice(0, t.indexOf('\n/*')).split('\n').filter((l) => !/^(import|\/\/)/.test(l)).join('\n').replace(/const \{ pessoa.*?\} = P(, |;)/, (m, x) => (x === ', ' ? 'const ' : ''));
   for (const b of t.slice(t.indexOf('\n/*')).split(/\n(?=\/\*)/)) for (const m of b.matchAll(/(svg|recorte)\('([\w-]+)'/g)) blocos[(m[1] === 'recorte' ? 'r-' : '') + m[2]] = [ini, b.trim()];
 }

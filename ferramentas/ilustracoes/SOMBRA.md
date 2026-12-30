@@ -50,3 +50,11 @@ Na cena, 5 unidades são 1 cm. No desenho da pessoa, 1 unidade são 0,55 cm.
 - `node canvas.mjs <pasta> pranchas.json` gera as pranchas do canvas.
 
 Os estudos que levaram até aqui saíram do canvas e do código. Se precisar deles, estão no histórico do git até o commit `c865bae`.
+
+## Antes do estilo, o conceito
+
+Decidido com o Theo no mesmo dia: a ideia nasce em desenho livre, em `conceitos.mjs`, sem as regras do personagem. Só depois de escolhida ela é relida no nosso estilo. A primeira tentativa da segunda leva (`cenas-artigos.mjs`) começou pelas regras e ficou sem força.
+
+O que as primeiras ilustrações tinham, e o conceito precisa ter: uma ideia só, escala exagerada, uma luz dominante, muito espaço vazio e silhueta forte.
+
+Na releitura, a pessoa é uma peça só: nenhuma sombra marca a junção de duas partes, como a do pé com a perna.
