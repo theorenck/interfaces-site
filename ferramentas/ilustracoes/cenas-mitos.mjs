@@ -39,10 +39,11 @@ const { pessoa, CABECA, SENT, EMPE, LUANA, EU, CINCO, gr, tra, pt, tr, ci, re, e
   const membro = { comprimento: [bracos, bracos], largura: opcoes.largura ?? 1, mao: opcoes.mao ?? 1.1 }, partes = { bracoF: membro, bracoT: membro };
   const luzBaixa = { x: 1340, y: 962, vira: -1, aumenta: 2.85, estica: opcoes.estica ?? 1, inclina: opcoes.inclina ?? 0, borra: opcoes.desfoque ?? 3.6, opaca: .9, alto: 860, cor: '#6A2F35' };
   const luzes = defsSombra(luzBaixa) + sil('ch', '#3A1A22', 6) + rad('esc', 420, 620, 1350, [0, '#FFF9EC'], [.3, '#FFE2BC'], [.62, '#E39A78'], [1, '#8A4350']) + rad('br', 356, 640, 520, [0, '#FFF3C9', .75], [.35, '#FFD98F', .3], [1, '#F7C848', 0]);
-  const cena = (quem, membros, peso, l) => sala(1600, 1120, 964, '#F8D9B4', '#C97F5E', '#FBE7DC')
-    + sombra(quem, membros, peso, l)
+  const sentada = (re(-26, -50, 52, 9, 4, '#8A5A3C') + re(-30, -128, 9, 84, 4.5, '#8A5A3C') + re(-22, -44, 6, 44, 3, '#7A4A30') + re(16, -44, 6, 44, 3, '#7A4A30') + pessoa(pose));
+  const cena = (quem, membros, peso, l, outra) => sala(1600, 1120, 964, '#F8D9B4', '#C97F5E', '#FBE7DC')
+    + (outra || sombra(quem, membros, peso, l))
     + `<g filter="url(#ch)" opacity=".45"><ellipse cx="560" cy="1040" rx="360" ry="20"/></g>`
-    + gr('translate(640 1036) scale(-2.75 2.75)', (re(-26, -50, 52, 9, 4, '#8A5A3C') + re(-30, -128, 9, 84, 4.5, '#8A5A3C') + re(-22, -44, 6, 44, 3, '#7A4A30') + re(16, -44, 6, 44, 3, '#7A4A30') + pessoa(pose)))
+    + gr('translate(640 1036) scale(-2.75 2.75)', sentada)
     + (re(110, 776, 470, 24, 12, '#B98A5E') + re(150, 800, 20, 236, 6, '#8A5A3C') + re(520, 800, 20, 236, 6, '#8A5A3C')
       + re(164, 752, 104, 13, 3, '#FC7E5B') + re(170, 764, 98, 13, 3, '#F7F6EC') + re(172, 740, 88, 13, 3, '#7F9F8A')
       + tr('M214 738V548L268 486', '#243336', 11) + pt('M246 452L322 510L286 556L206 500Z', '#243336') + re(330, 764, 112, 11, 4, '#243336') + pt('M334 768L302 660H314L346 766Z', '#3E565A'))
@@ -63,9 +64,16 @@ const { pessoa, CABECA, SENT, EMPE, LUANA, EU, CINCO, gr, tra, pt, tr, ci, re, e
     [{ q: -62, pt: [-6, -15, -52, -29, 70], pf: [50, -56, 46, -6], inc: 38, cab: 6, F: [142, -210], T: [-37, -218], osso: 76, lado: 1, cai: 0 }, larga, 'translate(46 -262) scale(-.5 .42)', 2.95, 1330],
   ].map(([p, w, onde, aumenta, x]) => [cai(pessoa({ ...EMPE, ...p, cor: LUANA, bf: alcanca(10, p, p.F, p.osso, p.lado), bt: alcanca(-8, p, p.T, p.osso, -1) }), p.cai), gr(onde, w), aumenta, x]), mao = { bracoF: { mao: 1.1 }, bracoT: { mao: 1.1 } };
   const graoE = '<rect width="1600" height="1120" filter="url(#grao)" opacity=".5" style="mix-blend-mode:soft-light"/>', deOnde = { ...luzBaixa, aumenta: 3.1, x: 1330 };
-  svg('sombra-estudo', 1744, 1312, luzes + '<filter id="preto" x="-20%" y="-20%" width="140%" height="140%"><feFlood flood-color="#243336"/><feComposite in2="SourceAlpha" operator="in"/></filter>',
+  // só o tronco: a postura da 3 sem os braços, para ver onde a pedra apoia sozinha
+  const tronco = pessoa({ ...EMPE, ...original, cor: LUANA }).replace(/(<circle cx="[-\d.]+" cy="[-\d.]+" r="10" fill="#\w+"><\/circle>)?<path d="M[-\d. ]+L[-\d. ]+L[-\d. ]+" fill="none" stroke="#\w+" stroke-width="21"[^>]*><\/path>/g, '');
+  // a sombra natural: ela sentada, na cadeira, vista da lâmpada; no chão até o rodapé e depois na parede
+  const natural = projeta('nat', gr('scale(-2.75 2.75)', sentada), [304, 536, 260], { x: 640, y: 1036, parede: 964, longe: 150, op: .8, cor: '#6A2F35', borra: 4 });
+  svg('sombra-estudo', 1744, 1848, luzes + '<filter id="preto" x="-20%" y="-20%" width="140%" height="140%"><feFlood flood-color="#243336"/><feComposite in2="SourceAlpha" operator="in"/></filter>',
     tela3(0, 0, versoes.fora) + tela3(1, 0, versoes.primeira) + tela3(2, 0, cena(pessoa({ ...EMPE, ...original, cor: LUANA }), {}, gr('translate(51 -267) rotate(4) scale(-.458 .374)', larga), deOnde) + graoE)
-    + poses.map(([q, w, aumenta, x], i) => tela3(i, 536, cena(q, mao, w, { ...luzBaixa, aumenta, x }) + graoE) + gr(`translate(${i * 592 + 280 + (i === 1 ? -10 : 30)} 1300) scale(-.68 .68)`, `<g filter="url(#preto)">${w}${molda(q, mao)}</g>`)).join(''), 0);
+    + poses.map(([q, w, aumenta, x], i) => tela3(i, 536, cena(q, mao, w, { ...luzBaixa, aumenta, x }) + graoE) + gr(`translate(${i * 592 + 280 + (i === 1 ? -10 : 30)} 1300) scale(-.68 .68)`, `<g filter="url(#preto)">${w}${molda(q, mao)}</g>`)).join('')
+    + tela3(0, 1456, cena(tronco, {}, gr('translate(68 -252) rotate(8) scale(-.458 .374)', larga), { ...deOnde, aumenta: 3 }) + graoE)
+    + tela3(1, 1456, cena(tronco, {}, gr('translate(22 -252) rotate(-10) scale(-.5 .44)', rocha), { ...deOnde, aumenta: 2.95, x: 1290 }) + graoE)
+    + tela3(2, 1456, cena('', {}, '', luzBaixa, natural) + graoE), 0);
   // as cinco etapas, lado a lado
   svg('sombra-passos', 1728, 500, defsSombra(luzBaixa), [1, 2, 3, 4, 5].map((n) => `<svg x="${(n - 1) * 350.5}" y="0" width="326" height="500" viewBox="836 -60 730 1120">${re(0, -200, 2000, 1400, 0, '#F3B98C') + re(0, 964, 2000, 400, 0, '#C97F5E') + re(0, 954, 2000, 12, 0, '#FBE7DC') + sombra(curvada, partes, pedra, luzBaixa, n)}</svg>`).join(''), 0);
 }
