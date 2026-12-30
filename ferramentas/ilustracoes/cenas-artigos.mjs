@@ -210,10 +210,10 @@ for (const [QUEM, SUF] of [[BENTO, ''], [{ ...BENTO, cabelo: TRES.cabelo, corte:
     + mult(W, H, 'esc') + tela(W, H, 'br') + `<path d="${cupula}" fill="#F7C848" opacity=".6" filter="url(#b40)"/>` + luminaria, .55);
 }
 /* fim do abajur */
-/* autismo, releitura: ela corta a etiqueta que sai de dentro da camiseta, na nuca. Quem corta é o braço de trás: ele sobe por trás da cabeça e a mão aparece na nuca. A luminária fica na frente dela; a sombra das duas cai na parede de trás */
+/* autismo, releitura: ela corta a etiqueta que sai de dentro da camiseta, na nuca. Quem corta é o braço de trás: ele sobe por trás da cabeça e a mão aparece na nuca. A luminária fica na frente dela, cortada pela borda do quadro; a sombra das duas cai na parede de trás */
 {
   const FR = 0, SUF = '';
-  const E = 4.3, X = 1040, Y = 1300, luz = [1452, 250, 420], p = { q: EMPE.q, inc: 0 }, N = 160, LG = 58, f = (v) => v.toFixed(1), CORTE = [806, 508];
+  const E = 4.3, X = 1040, Y = 1300, luz = [1552, 236, 420], p = { q: EMPE.q, inc: 0 }, N = 160, LG = 58, f = (v) => v.toFixed(1), CORTE = [806, 508];
   const curva = (cam) => { const r = []; for (const [a, b, c, d] of cam) for (let i = r.length ? 1 : 0; i <= N; i++) { const t = i / N, u = 1 - t; r.push([0, 1].map((k) => u ** 3 * a[k] + 3 * u * u * t * b[k] + 3 * u * t * t * c[k] + t ** 3 * d[k])); } return r; };
   const nor = (L, i) => { const a = L[Math.max(0, i - 1)], b = L[Math.min(L.length - 1, i + 1)], h = Math.hypot(b[0] - a[0], b[1] - a[1]); return [-(b[1] - a[1]) / h, (b[0] - a[0]) / h]; };
   const lado = (L, k) => L.map((q, i) => { const m = nor(L, i); return f(q[0] + m[0] * k) + ' ' + f(q[1] + m[1] * k); }), faixa = (L, a = -LG, b = LG) => 'M' + lado(L, a).join('L') + 'L' + lado(L, b).reverse().join('L') + 'Z';
@@ -235,7 +235,7 @@ for (const [QUEM, SUF] of [[BENTO, ''], [{ ...BENTO, cabelo: TRES.cabelo, corte:
   const lamina = (r, c) => gr(`translate(96 0) rotate(${r})`, pt('M-34 -10L176 -9A9 9 0 0 1 178 8L-34 10Z', c)), tesoura = gr(`translate(${M.map(f)}) rotate(${f(G)})`, lamina(-15, '#8FA9AA') + lamina(15, '#DDE7E4') + tr('M24 -22L96 0L24 22', '#F7C848', 16) + argola(-28, 24) + argola(28, -24) + ci(96, 0, 9, '#243336'));
   const ela = pessoa(pose), corpo = (id, s) => gr(`translate(${X} ${Y}) scale(${E})`, ilumina(id, s, luz, { x: X, y: Y, e: E, q: p.q, inc: 0, escuro: '#3A1430', forca: .6, borda: 7 }));
   const vulto = gr(`scale(${E})`, ela) + gr(`translate(${-X} ${-Y})`, pt(formaT, '#000') + pt(faixa(solta), '#000') + tesoura);
-  svg('s-etiqueta' + SUF, W, H, '<linearGradient id="to2" gradientUnits="userSpaceOnUse" x1="1010" y1="400" x2="870" y2="450"><stop offset="0" stop-color="#D9A08A"/><stop offset=".45" stop-color="#F0CDB6"/><stop offset="1" stop-color="#FFF6E6"/></linearGradient>' + sil('sp', '#2B0F22', 8) + rad('esc', luz[0], luz[1], 1500, [0, '#FFFFFF'], [.3, '#FFE3CF'], [.62, '#C893A2'], [1, '#5C3E66']) + rad('br', luz[0], luz[1], 560, [0, '#FFE9A8', .85], [.35, '#FFC98A', .3], [1, '#FC7E5B', 0]) + rad('cu', luz[0], luz[1], 190, [0, '#FFF3BE'], [.55, '#FBD86E'], [1, '#F2B93C']),
+  svg('s-etiqueta' + SUF, W, H, '<linearGradient id="to2" gradientUnits="userSpaceOnUse" x1="1010" y1="400" x2="870" y2="450"><stop offset="0" stop-color="#D9A08A"/><stop offset=".45" stop-color="#F0CDB6"/><stop offset="1" stop-color="#FFF6E6"/></linearGradient>' + sil('sp', '#2B0F22', 8) + rad('esc', luz[0], luz[1], 1640, [0, '#FFFFFF'], [.3, '#FFE3CF'], [.62, '#C893A2'], [1, '#5C3E66']) + rad('br', luz[0], luz[1], 600, [0, '#FFE9A8', .85], [.35, '#FFC98A', .3], [1, '#FC7E5B', 0]) + rad('cu', luz[0], luz[1], 190, [0, '#FFF3BE'], [.55, '#FBD86E'], [1, '#F2B93C']),
     re(0, 0, W, H, 0, '#E08A74') + projeta('so', vulto, luz, { x: X, y: Y, parede: 1240, longe: 95, op: .5, cor: '#4A1C3A', borra: 7 })
     + fita
     // a etiqueta passa por cima do ombro e na frente do braço de trás; o pescoço cobre o começo dela. A mão fecha por cima da tesoura
