@@ -197,3 +197,25 @@ const cena = (nome, QUEM, cab, dobra) => {
 };
 cena('s-burnout-marina', CINCO, 26, 38); cena('s-burnout-ju', JU, 26, 38);
 }
+/* puxando o próprio tapete: releitura. O Bento está em cima do tapete que ele mesmo puxa: corpo para trás, braços e tapete esticados na mesma linha, os pés já escapando */
+{
+  const luz = [330, 120, 380], X = 1000, Y = 800, E = 2.95, p = { q: -78, inc: -30 }, M = [50, -112], D = [30, -34];
+  const pose = { cor: BENTO, ...EMPE, ...p, cab: 16, pt: [32, -50, 58, -8, -14], pf: [44, -66, 84, -40, -34], bf: alcanca(10, p, M, 39, 1), bt: alcanca(-8, p, [M[0] + 12, M[1] - 14], 39, 1) };
+  const f = (v) => v.toFixed(1), q = (a) => 'M' + a.map(([x, y]) => `${f(x)} ${f(y)}`).join('L'), soma = ([x, y]) => [x + D[0], y + D[1]];
+  // a borda da frente do tapete é uma linha só: corre no chão, dobra e sobe esticada até as mãos. O tapete é essa linha arrastada para o fundo (D)
+  const A = -250, F0 = 16, C0 = [92, F0], C1 = [138, F0], C2 = [130, -6], C3 = [112, -31], TOPO = [M[0] - 7, M[1] - 13], linha = [[A, F0], C0];
+  for (let i = 1; i <= 30; i++) { const t = i / 30, u = 1 - t; linha.push([0, 1].map((k) => u ** 3 * C0[k] + 3 * u * u * t * C1[k] + 3 * u * t * t * C2[k] + t ** 3 * C3[k])); } linha.push(TOPO);
+  const S = [0]; linha.slice(1).forEach((v, i) => S.push(S[i] + Math.hypot(v[0] - linha[i][0], v[1] - linha[i][1]))); const FIM = S.at(-1);
+  const em = (s) => { let i = S.findIndex((v) => v >= s); if (i < 1) i = 1; const t = (s - S[i - 1]) / (S[i] - S[i - 1]); return [0, 1].map((k) => linha[i - 1][k] + (linha[i][k] - linha[i - 1][k]) * t); };
+  const corte = (a, b) => [em(a), ...linha.filter((_, i) => S[i] > a && S[i] < b), em(b)], faixa = (a, b, c) => { const l = corte(a, b); return pt(q([...l, ...l.map(soma).reverse()]) + 'Z', c); };
+  // até onde se vê o direito: o ponto em que a borda corre na mesma direção de D. Dali para cima é o avesso
+  let V = 0; for (let k = 2; k < linha.length; k++) if (!V && (linha[k][0] - linha[k - 1][0]) * D[1] - (linha[k][1] - linha[k - 1][1]) * D[0] > 0) V = S[k - 1];
+  const fios = (s, dx, dy) => Array.from({ length: 7 }, (_, i) => { const t = (i + .5) / 7, [x, y] = em(s); return `M${f(x + D[0] * t)} ${f(y + D[1] * t)}l${dx} ${dy}`; }).join('');
+  const chao = tr(fios(0, -13, 0), '#F7F6EC', 2.6) + faixa(0, V, '#F2653F') + faixa(16, 30, '#F7C848') + faixa(40, 46, '#F7F6EC') + faixa(160, 174, '#F7C848') + faixa(184, 190, '#F7F6EC') + faixa(304, 318, '#F7C848') + faixa(328, 334, '#F7F6EC');
+  const sobe = tr(fios(FIM, -6.5, -9), '#F7F6EC', 2.6) + faixa(V, FIM, '#C94E30') + faixa(FIM - 30, FIM - 16, '#D9A02E') + faixa(FIM - 46, FIM - 40, '#DDD6C2'), borda = `<path d="${q(linha)}" fill="none" stroke="#B9442D" stroke-width="4.5" stroke-linejoin="round"/>`;
+  const quem = pessoa(pose), tudo = gr(`scale(${E})`, sobe + chao + `<g filter="url(#ct)" opacity=".4">${re(44, -3, 74, 9, 4.5, '#7A2B1E')}</g>` + borda + quem);
+  svg('s-ciclo-emocional-tapete', W, H, sil('sp', '#2C4540', 9) + sil('ct', '', 2.4) + rad('esc', luz[0], luz[1], 1500, [0, '#FFFFFF'], [.35, '#EFE6CC'], [.7, '#A9BBA9'], [1, '#5E807C']) + rad('br', luz[0], luz[1], 700, [0, '#FFF1C0', .75], [1, '#F7C848', 0]),
+    sala(W, H, 716, '#C1D3BC', '#9DB79A', '#E3ECDF') + projeta('so', gr(`scale(${E})`, sobe + quem), luz, { x: X, y: Y, parede: 716, longe: 120, op: .42, cor: '#2C4F4A', borra: 6 })
+    + mult(W, H, 'esc') + tela(W, H, 'br') + `<g filter="url(#sp)" opacity=".4">${gr(`translate(${X + 6} ${Y + 14})`, gr(`scale(${E})`, re(A, F0, 370, 9, 0, '#000')))}</g>` + gr(`translate(${X} ${Y})`, tudo));
+}
+/* fim do tapete */
