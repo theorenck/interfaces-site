@@ -91,9 +91,10 @@ const poe = (id, pose, luz, o) => { const { x, y, e, vira = 1, parede, longe = 9
 
 /* ciclo emocional, releitura: o dia está bonito, quem chove é o próprio guarda-chuva */
 {
+const cena = (nome, QUEM) => {
   const X = 990, Y = 806, E = 1.86, R = 296, B = 330, sorte = ((s) => () => (s = (s * 16807) % 2147483647) / 2147483647)(77);
   // a haste fica onde a mão alcança, sem esticar o braço
-  const p = { q: -88, inc: 5 }, mao = [30, -146], pose = { cor: BENTO, ...EMPE, ...p, cab: 16, pt: [-8, -46, -10, -6], pf: [8, -46, 10, -6], bf: alcanca(10, p, mao, 39, 1), bt: [-4, 38, 2, 74] }, XP = X + mao[0] * E; // a haste é o centro do guarda-chuva; a pessoa fica atrás dela
+  const p = { q: -88, inc: 5 }, mao = [30, -146], pose = { cor: QUEM, ...EMPE, ...p, cab: 16, pt: [-8, -46, -10, -6], pf: [8, -46, 10, -6], bf: alcanca(10, p, mao, 39, 1), bt: [-4, 38, 2, 74] }, XP = X + mao[0] * E; // a haste é o centro do guarda-chuva; a pessoa fica atrás dela
   const chao = Y + 6, coluna = `M${X - R + 26} ${B - 60}H${X + R - 26}L${X + R - 6} ${chao}A${R - 6} 30 0 0 1 ${X - R + 6} ${chao}Z`;
   let chuva = '', roda = ''; for (let i = 0; i < 34; i++) for (let j = 0; j < 5; j++) { const x = X - R + 40 + i * (2 * R - 80) / 33, y = B + 12 + j * 98 + sorte() * 84, l = 22 + sorte() * 26; if (y + l < chao + 12 && !(Math.abs(x - X - 22) < 34 && y < 470 && y + l > 372)) chuva += tr(`M${x.toFixed(1)} ${y.toFixed(1)}v${l.toFixed(1)}`, sorte() > .45 ? '#E3F0F2' : '#A9D0DC', 4.5); }
   for (let i = 0; i < 13; i++) roda += `<ellipse cx="${(X - 230 + i * 38).toFixed(1)}" cy="${(chao + (sorte() - .5) * 30).toFixed(1)}" rx="${(12 + sorte() * 12).toFixed(1)}" ry="4" fill="none" stroke="#E3F0F2" stroke-width="3" opacity=".7"/>`;
@@ -101,10 +102,12 @@ const poe = (id, pose, luz, o) => { const { x, y, e, vira = 1, parede, longe = 9
   const G = [0, 1, 2, 3, 4, 5, 6].map((i) => X - R + i * R / 3), topo = B - 226, gomo = (i, cor) => { const a = G[i], b = G[i + 1], k = (v) => ((v - X) / R); return `<path d="M${X} ${topo}Q${(X + k(a) * R * .98).toFixed(1)} ${topo + 40} ${a.toFixed(1)} ${B}A${(R / 5).toFixed(1)} ${(R / 5).toFixed(1)} 0 0 1 ${b.toFixed(1)} ${B}Q${(X + k(b) * R * .98).toFixed(1)} ${topo + 40} ${X} ${topo}Z" fill="${cor}"/>`; };
   const azul = ['#4F86A5', '#417591', '#36657F', '#2C566D', '#24485C', '#1C3A4B'];
   const inteiro = pessoa(pose), figura = gr(`translate(${XP} ${Y}) scale(${-E} ${E})`, inteiro);
-  svg('s-ciclo-emocional', W, H, sil('sp', '#5E2A35', 12) + rad('esc', 300, 240, 1500, [0, '#FFFFFF'], [.3, '#FFE9C4'], [.65, '#F0AE84'], [1, '#A8566A']) + rad('br', 300, 240, 560, [0, '#FFF6D8', .95], [.3, '#FFE9A8', .45], [1, '#F7C848', 0]) + `<linearGradient id="ag" gradientUnits="userSpaceOnUse" x1="0" y1="${B}" x2="0" y2="${chao}"><stop offset="0" stop-color="#16303D"/><stop offset=".55" stop-color="#2F5F77"/><stop offset="1" stop-color="#6FA3B8"/></linearGradient><clipPath id="cl"><path d="${coluna}"/></clipPath>`,
+  svg(nome, W, H, sil('sp', '#5E2A35', 12) + rad('esc', 300, 240, 1500, [0, '#FFFFFF'], [.3, '#FFE9C4'], [.65, '#F0AE84'], [1, '#A8566A']) + rad('br', 300, 240, 560, [0, '#FFF6D8', .95], [.3, '#FFE9A8', .45], [1, '#F7C848', 0]) + `<linearGradient id="ag" gradientUnits="userSpaceOnUse" x1="0" y1="${B}" x2="0" y2="${chao}"><stop offset="0" stop-color="#16303D"/><stop offset=".55" stop-color="#2F5F77"/><stop offset="1" stop-color="#6FA3B8"/></linearGradient><clipPath id="cl"><path d="${coluna}"/></clipPath>`,
     re(0, 0, W, H, 0, '#FBD07A') + ci(300, 240, 92, '#FFFBEA') + ci(1330, 1500, 830, '#F4B45E') + ci(250, 1720, 1010, '#EFA552') + re(0, 748, W, 152, 0, '#E5924A')
     + `<g filter="url(#sp)" opacity=".42"><path d="M${X - 60} ${chao + 6}L${X + 250} ${chao - 6}L1640 858V940H1240Z" fill="#000"/></g>` + mult(W, H, 'esc') + tela(W, H, 'br')
     + `<ellipse cx="${X}" cy="${chao}" rx="${R + 14}" ry="36" fill="#4F86A5"/>` + `<ellipse cx="${X}" cy="${chao}" rx="${R - 6}" ry="29" fill="#8FBBCB"/>`
-    + `<path d="${coluna}" fill="url(#ag)" opacity=".93"/>` + roda + tr(`M${X} ${topo}V${Y + mao[1] * E + 34}`, '#EBD3A8', 9) + figura + `<g opacity=".15" clip-path="url(#cl)"><rect x="${X - R}" y="${B - 60}" width="${R * 2}" height="600" fill="url(#ag)"/></g>` + `<g clip-path="url(#cl)" opacity=".9">${chuva}</g>`
+    + `<path d="${coluna}" fill="url(#ag)" opacity=".93"/>` + roda + (QUEM === EU ? `<g clip-path="url(#cl)"><ellipse cx="${XP - 10}" cy="590" rx="130" ry="200" fill="#9CC6D4" opacity=".62" filter="url(#b40)"/></g>` : '') + tr(`M${X} ${topo}V${Y + mao[1] * E + 34}`, '#EBD3A8', 9) + figura + `<g opacity=".15" clip-path="url(#cl)"><rect x="${X - R}" y="${B - 60}" width="${R * 2}" height="600" fill="url(#ag)"/></g>` + `<g clip-path="url(#cl)" opacity=".9">${chuva}</g>`
     + azul.map((c, i) => gomo(i, c)).join('') + tr(`M${X} ${topo + 4}V${topo - 26}`, '#EBD3A8', 9));
+};
+cena('s-ciclo-emocional', BENTO); cena('s-ciclo-emocional-gui', EU);
 }

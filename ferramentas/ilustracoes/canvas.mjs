@@ -9,7 +9,7 @@ const luz = aqui('./luz.mjs').split('\n').filter((l) => !/^(import|export|const 
 const blocos = {}; // nome do desenho -> o trecho do arquivo que o faz
 for (const f of ['cenas-mitos.mjs', 'cenas-capas.mjs', 'cenas-artigos.mjs', 'conceitos.mjs']) {
   const t = aqui('./' + f), ini = t.slice(0, t.indexOf('\n/*')).split('\n').filter((l) => !/^(import|\/\/)/.test(l)).join('\n').replace(/const \{ pessoa.*?\} = P(, |;)/, (m, x) => (x === ', ' ? 'const ' : ''));
-  for (const b of t.slice(t.indexOf('\n/*')).split(/\n(?=\/\*)/)) for (const m of b.matchAll(/(svg|recorte)\('([\w-]+)'/g)) blocos[(m[1] === 'recorte' ? 'r-' : '') + m[2]] = [ini, b.trim()];
+  for (const b of t.slice(t.indexOf('\n/*')).split(/\n(?=\/\*)/)) for (const m of b.matchAll(/(svg|recorte|cena)\('([\w-]+)'/g)) blocos[(m[1] === 'recorte' ? 'r-' : '') + m[2]] = [ini, b.trim()];
 }
 const DE = { curto: ['gui', 'teo'], longo: ['marina', 'clara'], solto: ['luana'], coque: ['helena'], topete: ['bento'], ondas: ['laura', 'lauraE'], cacho: ['davi'], rabo: ['ana', 'anaE'], grisalho: ['artur'] };
 const COR = { LUANA: 'solto', EU: 'curto', CINCO: 'longo', PAR: 'longo', CTA: 'coque', BENTO: 'topete', LAURA: 'ondas', DOIS: 'cacho', ANA: 'rabo', TRES: 'grisalho' };
