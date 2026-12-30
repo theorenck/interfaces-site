@@ -334,3 +334,53 @@ const bez = (p, k) => [0, 1].map((i) => { const u = 1 - k; return u * u * u * p[
     + d('M560 256H1010C1000 420 1020 640 990 790C980 850 600 856 580 800C548 660 580 420 560 256Z', 'url(#bu)') + d('M640 256H1000L900 836H620Z', 'url(#luz)', 'opacity=".5" filter="url(#b10)"') + d('M560 256C580 420 548 660 580 800C586 818 610 830 640 836C606 700 640 420 600 256Z', '#1E0F2B', 'opacity=".45"') + `<ellipse cx="700" cy="836" rx="130" ry="11" fill="#120A20" opacity=".6" filter="url(#b4)"/>`
     + t(fio4, '#FFD98A', 16, 'opacity=".6" filter="url(#b4)"') + t(fio4, '#FFF6DE', 5) + embaixo + lata(738, 622, 24) + g('translate(220 51) scale(.8)', emcima) + g('translate(220 51) scale(.8)', lata(1006, 196, 20)), .45);
 }
+
+/* autismo, quinta rodada A: ela vê uma cidade inteira dentro de uma folha */
+{
+  const folha = 'M0 0C-190 -90 -330 -300 -300 -540C-276 -740 -120 -900 0 -1010C120 -900 276 -740 300 -540C330 -300 190 -90 0 0Z', r = sorte(77);
+  let ruas = '', grossas = '', luzes = '';
+  for (let i = 0; i < 11; i++) for (const L of [-1, 1]) {
+    const y = -70 - i * 84, fim = [L * 340, y - 210], p = [[0, y], [L * 110, y - 34], [L * 230, y - 100], fim];
+    grossas += t(`M${p[0]}C${p[1]} ${p[2]} ${p[3]}`, '#FFF3B8', 7);
+    for (let k = 1; k < 9; k++) { const a = bez(p, k / 9), b = [a[0] + L * 8, a[1] - 84 + (k % 2 ? 0 : 6)], m = [misto(a[0], b[0], .5), misto(a[1], b[1], .5)]; ruas += t(`M${a.map(F)}L${b.map(F)}`, '#F3E08A', 2.6);
+      if (k > 1) { const v = bez(p, (k - 1) / 9); ruas += t(`M${m.map(F)}L${F(v[0] + L * 4)} ${F(v[1] - 42)}`, '#F3E08A', 2); }
+      if (r() > .34) for (let n = 0; n < 3; n++) { const x = a[0] - L * (6 + r() * 16), z = a[1] - 14 - r() * 52; luzes += `<rect x="${F(x)}" y="${F(z)}" width="${F(5 + r() * 7)}" height="${F(6 + r() * 9)}" rx="1.5" fill="${r() > .3 ? '#FFE07A' : '#FF9E6B'}"/>`; } }
+  }
+  const T = 'translate(503 437) rotate(66) scale(.98)', quem = t('M-6 -190L-30 -96L-34 -14', '#35507A', 44) + t('M16 -190L40 -98L60 -14', '#48699B', 44) + d('M-58 -14H-14V10H-86C-86 -6 -72 -12 -58 -14Z', '#F2653F', 'transform="matrix(-1 0 0 1 -72 0)"') + d('M36 -14H82C104 -10 116 0 116 10H36Z', '#FF8C64')
+    + d('M-46 -372C-34 -396 40 -396 52 -370L56 -176C30 -160 -26 -160 -48 -176Z', 'url(#ca)') + t('M4 -384V-410', '#B8764E', 32) + c(6, -452, 48, '#C98A5E') + c(54, -448, 9, '#C98A5E') + d('M48 -478C40 -520 -8 -532 -40 -508C-74 -484 -66 -440 -58 -402C-38 -386 -14 -394 -10 -424C-8 -456 12 -476 48 -478Z', '#2B1722') + c(-10, -444, 10, '#B8764E')
+    + t('M8 -350L62 -300L106 -334', '#F9D06A', 34) + c(118, -344, 19, '#D9966E');
+  svg('c5-folha', 1600, 900, rad('fu', 1080, 250, 1250, [0, '#FFE9B0'], [.2, '#F9B27C'], [.48, '#C75F5E'], [.75, '#74304E'], [1, '#341832']) + rad('fo', -10, -560, 640, [0, '#F4E27E'], [.35, '#A9C25E'], [.7, '#4F8A5B'], [1, '#22584F']) + lin('ca', -46, 0, 56, 0, [0, '#B97A2C'], [1, '#F9D06A']) + `<clipPath id="fl"><path d="${folha}"/></clipPath>`,
+    tudo('url(#fu)') + `<rect y="800" width="1600" height="100" fill="#2A132A" opacity=".75"/>` + d('M330 826C500 806 700 806 820 822C1000 846 700 880 420 866C240 856 240 838 330 826Z', '#150818', 'opacity=".55" filter="url(#b10)"')
+    + g(T, d(folha, '#FFE6A0', 'opacity=".6" filter="url(#b40)"') + d(folha, 'url(#fo)') + `<g clip-path="url(#fl)">` + d('M0 0V-1010C-120 -900 -276 -740 -300 -540C-330 -300 -190 -90 0 0Z', '#1C4A45', 'opacity=".28"') + ruas + luzes + grossas + '</g>' + t('M0 150C8 70 0 0 0 -1000', '#FFF3B8', 14)) + g('translate(270 850) scale(1.06)', quem), .45);
+}
+
+/* autismo, quinta rodada B: o barulho do mundo vem como onda, e o fone segura */
+{
+  const fora = [[[1700, 940], [1660, 420], [1420, -60], [900, -40]], [[900, -40], [600, -30], [330, 90], [236, 372]]], dentro = [[[960, 940], [1190, 700], [1180, 380], [850, 300]], [[850, 300], [620, 250], [380, 270], [236, 372]]];
+  const cores = ['#1B2447', '#2F3F73', '#1F4A64', '#5B8CA8', '#76608F', '#F2653F', '#2F3F73', '#7FC0C6', '#1F4A64', '#F7C848', '#3F8092', '#FBE7DC', '#5B8CA8'], n = cores.length, r = sorte(19), N = 260;
+  const em = (c2, s) => (s < .5 ? bez(c2[0], s * 2) : bez(c2[1], s * 2 - 1)), treme = (j, s) => { const forca = Math.sin(Math.min(1, s * 1.02) * Math.PI) * .5 + .28 * (1 - s); return forca * (Math.sin(s * 150 + j * 1.9) * .5 + Math.sin(s * 67 + j * 2.7) * .5) * (.55 + .45 * Math.sin(s * 19 + j)) * 1.1 / n; };
+  const linha = (j) => Array.from({ length: N + 1 }, (_, i) => { const s = i / N, k = j / n + treme(j, s), A = em(fora, s), B = em(dentro, s); return `${F(misto(A[0], B[0], k))} ${F(misto(A[1], B[1], k))}`; });
+  const faixa = (i, j) => 'M' + linha(i).join('L') + 'L' + linha(j).reverse().join('L') + 'Z', inteira = faixa(0, n);
+  const onda = cores.map((k, i) => d(faixa(i, i + 1), k, `stroke="${k}" stroke-width="1.5" stroke-linejoin="round"`)).join('');
+  let gotas = ''; for (let i = 0; i < 54; i++) { const a = r(), x = 236 + (r() - .62) * 230, y = 372 + (a - .35) * 260; gotas += c(F(x), F(y), F(3 + r() * 13), cores[3 + Math.floor(r() * 9)], `opacity="${F(.65 + r() * .35)}"`); }
+  const quem = t('M-8 -150L92 -156L104 -16', '#2B3F63', 46) + t('M6 -142L132 -150L150 -16', '#3D5A8A', 46) + d('M82 -18H126C146 -14 158 -4 158 8H82Z', '#7A2E3A') + d('M128 -18H172C192 -14 204 -4 204 8H128Z', '#A8434A')
+    + d('M-52 -338C-40 -362 28 -362 42 -338L50 -146C24 -122 -40 -122 -62 -146Z', 'url(#ca)') + t('M-4 -350V-378', '#D79A74', 32) + c(0, -420, 50, '#EDB48C') + c(50, -414, 9, '#EDB48C') + d('M44 -444C36 -490 -20 -502 -48 -470C-66 -446 -60 -408 -44 -384C-26 -380 -14 -398 -8 -416C-4 -436 16 -446 44 -444Z', '#7A3B22')
+    + t('M-8 -412C-18 -462 -10 -486 6 -488', '#F7C848', 15) + c(-6, -410, 27, '#F7C848') + c(-6, -410, 15, '#FFE59A') + t('M-6 -316L26 -236L96 -214', '#A9D3B0', 36) + c(112, -212, 18, '#EDB48C') + d('M104 -232L164 -252V-196L104 -176Z', '#F2653F') + d('M164 -252L220 -238V-182L164 -196Z', '#FC8B62');
+  svg('c5-onda', 1600, 900, rad('fu', 560, 560, 1150, [0, '#FFF9E2'], [.25, '#FCE3BE'], [.55, '#F0AF94'], [1, '#9A4C63']) + rad('ca2', 560, 620, 420, [0, '#FFFDF0', .95], [1, '#FFFDF0', 0]) + rad('so', 480, 640, 1250, [0, '#1B1238', 0], [.4, '#1B1238', 0], [1, '#1B1238', .55]) + lin('ca', -60, 0, 50, 0, [0, '#4F7F6B'], [1, '#8FBF9C']),
+    tudo('url(#fu)') + tudo('url(#ca2)') + `<rect y="812" width="1600" height="88" fill="#8A4256"/>` + d(inteira, '#4A1C3A', 'opacity=".4" transform="translate(-22 34)" filter="url(#b40)"') + onda + d(inteira, 'url(#so)') + gotas
+    + `<ellipse cx="620" cy="852" rx="230" ry="15" fill="#3A1430" opacity=".5" filter="url(#b10)"/>` + `<rect x="478" y="706" width="150" height="26" rx="12" fill="#B9764F"/>` + t('M496 734L484 846M610 734L622 846', '#8A5236', 15) + g('translate(552 850)', quem), .45);
+}
+
+/* autismo, quinta rodada C: todas as portas são iguais, e uma tem a forma dela */
+{
+  const ela = (m) => { const k = (x) => m || x; return t('M-8 -218L-52 -112L-116 -20', k('#28364F'), 46) + d('M-140 -36L-94 -6L-104 14L-160 -6Z', k('#7A2E3A')) + t('M10 -218L62 -118L58 -16', k('#3B5480'), 46) + d('M34 -16H82C106 -12 118 -2 118 10H34Z', k('#A8434A'))
+    + d('M-50 -404C-36 -430 40 -430 54 -404L64 -240C74 -190 -74 -190 -62 -240Z', k('url(#ca)')) + t('M4 -416V-446', k('#9A5C3C'), 34) + c(8, -492, 50, k('#B5734A')) + c(58, -486, 9, k('#B5734A')) + [[-46, -520, 46], [-14, -562, 48], [36, -560, 38], [-66, -472, 42], [-46, -430, 36]].map(([x, y, q]) => c(x, y, q, k('#2B1722'))).join('') + c(-6, -486, 10, k('#9A5C3C'))
+    + [[-64, 210, '#3F7F62'], [-30, 250, '#6DA37E'], [4, 270, '#3F7F62'], [36, 236, '#6DA37E'], [68, 190, '#3F7F62']].map(([a, l, f]) => g(`translate(176 -330) rotate(${a})`, t(`M0 0V${-l * .5}`, k('#2F5F4A'), 7) + d(`M0 ${-l * .36}C-52 ${-l * .55} -44 ${-l * .86} 0 ${-l}C44 ${-l * .86} 52 ${-l * .55} 0 ${-l * .36}Z`, k(f)))).join('')
+    + d('M126 -340H226L208 -232H144Z', k('#F2653F')) + d('M118 -354H234V-326H118Z', k('#FF8C64')) + t('M4 -378L50 -290L142 -262', k('#FFD978'), 38) + c(158, -260, 20, k('#B5734A')); };
+  const porta = (x) => `<rect x="${x}" y="214" width="214" height="536" fill="#3A1D36"/><rect x="${x + 14}" y="228" width="186" height="522" fill="#6A3A52"/><rect x="${x + 38}" y="258" width="138" height="200" rx="4" fill="#5A2F48"/><rect x="${x + 38}" y="486" width="138" height="226" rx="4" fill="#5A2F48"/>` + c(x + 178, 494, 9, '#C98A5E');
+  const buraco = ela('#FFF6D2');
+  svg('c5-porta', 1600, 900, rad('fu', 1120, 470, 1150, [0, '#D98A78'], [.3, '#A95468'], [.65, '#6A3150'], [1, '#2E1732']) + rad('ch', 1100, 760, 1100, [0, '#C67A6C'], [.4, '#74384E'], [1, '#26122A']) + lin('ca', -50, 0, 64, 0, [0, '#C98A2E'], [1, '#FFD978']) + rad('ha', 1140, 470, 520, [0, '#FFE9B4', .7], [1, '#FFE9B4', 0]),
+    tudo('url(#fu)') + porta(-60) + porta(210) + porta(480) + porta(1430) + `<rect y="750" width="1600" height="150" fill="url(#ch)"/>` + tudo('url(#ha)') + g('translate(1090 750)', g('scale(1.05)', buraco, 'filter="url(#b40)" opacity=".8"') + g('scale(1.05)', buraco))
+    + g('translate(1090 750) matrix(1 0 .95 -.2 0 0) scale(1.05)', buraco, 'opacity=".55" filter="url(#b10)"')
+    + d('M640 872C500 868 180 860 -40 838V880H640Z', '#170A1C', 'opacity=".55" filter="url(#b10)"') + g('translate(690 868)', ela()), .45);
+}
