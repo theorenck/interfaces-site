@@ -30,11 +30,11 @@ const { pessoa, CABECA, SENT, EMPE, LUANA, EU, CINCO, gr, tra, pt, tr, ci, re, e
   const pose = { cor: LUANA, ...SENT, pf: [50, -58, 50, -6], pt: [40, -58, 36, -6], inc: 3, cab: 4, bf: [12, 36, 56, 32], bt: [16, 34, 60, 30] };
   // quem faz a sombra: a mesma pessoa da mesa, com as cores dela, de pé e curvada
   const curvada = pessoa({ ...EMPE, cor: LUANA, q: -92, pt: [2, -48, -24, -6], pf: [32, -50, 20, -6], inc: 38, cab: 4, bt: [-34, 13, -62, -14], bf: [32, -19, 14, -52] });
-  // o que cada parte dela estica, alarga ou afunila até alcançar a pedra
+  // o que cada parte dela aumenta até alcançar a pedra; o traço não afunila nem abre
+  const largura = opcoes.largura ?? 1, mao = opcoes.mao ?? 1.1;
   const partes = {
-    bracoF: { raiz: [-3, -9], estica: [opcoes.braco ?? 1.95, opcoes.antebraco ?? 2.35], largura: [1.3, 1, .74], dobra: 11, mao: [.9, opcoes.mao ?? 1.2, 0] },
-    bracoT: { raiz: [2, -4], estica: [1.5, 1.7], largura: [1.25, 1, .74], dobra: 12, mao: [.9, opcoes.mao ?? 1.2, 0] },
-    tronco: { ombros: 1.02, quadril: 1, curva: opcoes.costas ?? 5 },
+    bracoF: { raiz: [-3, -7], comprimento: [opcoes.braco ?? 2, opcoes.antebraco ?? 2.45], largura, mao },
+    bracoT: { raiz: [2, -4], comprimento: [1.5, 1.72], largura, mao },
   };
   const luzBaixa = { x: 1330, y: 962, vira: -1, aumenta: 3.1, estica: opcoes.estica ?? 1, inclina: opcoes.inclina ?? 0, borra: opcoes.desfoque ?? 3.6, opaca: .9, alto: 860, cor: '#6A2F35' };
   svg('sombra', 1600, 1120, defsSombra(luzBaixa) + sil('ch', '#3A1A22', 6) + rad('esc', 420, 620, 1350, [0, '#FFF9EC'], [.3, '#FFE2BC'], [.62, '#E39A78'], [1, '#8A4350']) + rad('br', 356, 640, 520, [0, '#FFF3C9', .75], [.35, '#FFD98F', .3], [1, '#F7C848', 0]),

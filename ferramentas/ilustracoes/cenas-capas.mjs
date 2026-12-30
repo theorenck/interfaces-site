@@ -1,6 +1,6 @@
 // Capas do índice do blog, 960 x 600, uma cena com pessoa por artigo. node cenas-capas.mjs <pasta>
 // A capa de mitos-tdah-tea junta as cabeças de TDAH e TEA da matéria.
-import { P, sil, contra, rad, svg, recorte, projeta, mult, tela, vaso, sala, busto, fio } from './luz.mjs';
+import { P, sil, rad, svg, recorte, ilumina, projeta, opcoes, mult, tela, vaso, sala, busto, fio } from './luz.mjs';
 const { pessoa, SENT, EMPE, EU, CTA, BENTO, LAURA, PAR, DOIS, gr, tra, pt, tr, ci, re } = P, W = 960, H = 600;
 const ANA = { pele: '#F0C8A8', pele2: '#D8A57F', cabelo: '#D9A441', corte: 'rabo', roupa: '#C1D3BC', manga: '#ABBEA8', calca: '#3E565A', calca2: '#344A4E', calcado: 'tenis', sapato: '#FC7E5B', sapato2: '#F2653F' };
 // sombra no chão, só dentro da faixa do chão: um contato embaixo dos pés e um rastro para o lado contrário da luz
@@ -9,11 +9,12 @@ const chao = (x, y, r, lado, comp, cor = '#13242A') => `<ellipse cx="${x + lado 
 /* o peso que vai junto para o trabalho */
 {
   const X = 500, Y = 536, E = 1.62, pose = { cor: BENTO, ...EMPE, pt: [-24, -56, -42, -10, 18], pf: [24, -60, 30, -6], q: -108, inc: 24, cab: -8, bf: [4, 38, 22, 72], bt: [-2, 38, -6, 74] };
+  const luz = [900, 110, 320];
   const pedra = tra(384, 206, 1), rocha = pt('M-176 62L-196 -34L-120 -118L22 -136L138 -78L168 14L96 104L-60 122Z', '#243336') + pt('M-120 -118L22 -136L-14 -52L-104 -30Z', '#4A6166') + pt('M22 -136L138 -78L60 -26L-14 -52Z', '#3A5055') + pt('M-196 -34L-120 -118L-104 -30L-150 50Z', '#354A4F');
   svg('ciclo-emocional', W, H, sil('sp', '#2C4540', 5) + rad('esc', 900, 120, 1000, [0, '#FFFBEA'], [.35, '#E6DDBE'], [.7, '#9DB3A6'], [1, '#557A78']) + rad('br', 900, 110, 380, [0, '#FFF1C0', .8], [1, '#F7C848', 0]),
     sala(W, H, 500, '#C1D3BC', '#9DB79A', '#E3ECDF')
-    + projeta('so', gr(`scale(${E})`, pessoa(pose)) + gr(`translate(${384 - X} ${206 - Y})`, rocha), { x: X, y: Y, parede: 500, lado: -1, abre: 1.5, fundo: .62, sobe: .94, inclina: .22, op: .5, cor: '#1F3A3A' }) + chao(X - 4, Y, 70, -1, 30)
-    + gr(`translate(${X} ${Y}) scale(${E})`, (pessoa(pose)) + gr('translate(31 -76)', (re(-26, -8, 52, 36, 6, '#8A5A3C') + re(-26, 4, 52, 4, 0, '#6B4C33') + tr('M-10 -8V-15H10V-8', '#6B4C33', 4) + re(-5, 1, 10, 10, 2, '#F7C848'))))
+    + projeta('so', gr(`scale(${E})`, pessoa(pose)) + gr(`translate(${384 - X} ${206 - Y})`, rocha), luz, { x: X, y: Y, parede: 500, longe: 75, op: .5, cor: '#1F3A3A' }) + chao(X - 4, Y, 70, -1, 30)
+    + gr(`translate(${X} ${Y}) scale(${E})`, ilumina('il', pessoa(pose), luz, { x: X, y: Y, e: E, q: pose.q, inc: pose.inc, escuro: '#23324A' }) + gr('translate(31 -76)', (re(-26, -8, 52, 36, 6, '#8A5A3C') + re(-26, 4, 52, 4, 0, '#6B4C33') + tr('M-10 -8V-15H10V-8', '#6B4C33', 4) + re(-5, 1, 10, 10, 2, '#F7C848'))))
     + gr(pedra, rocha) + mult(W, H, 'esc') + tela(W, H, 'br'));
   recorte('homem-com-pedra-e-pasta', W, H, gr(`translate(${X} ${Y}) scale(${E})`, (pessoa(pose)) + gr('translate(31 -76)', (re(-26, -8, 52, 36, 6, '#8A5A3C') + re(-26, 4, 52, 4, 0, '#6B4C33') + tr('M-10 -8V-15H10V-8', '#6B4C33', 4) + re(-5, 1, 10, 10, 2, '#F7C848')))) + gr(pedra, rocha));
 }
@@ -35,7 +36,7 @@ const chao = (x, y, r, lado, comp, cor = '#13242A') => `<ellipse cx="${x + lado 
   svg('terapia-do-esquema', W, H, sil('sp', '#7A4A1C', 5) + rad('esc', 700, 120, 1000, [0, '#FFFDF2'], [.4, '#F6DDA0'], [.75, '#D9995A'], [1, '#9A5A3C']),
     re(0, 0, W, H, 0, '#F7C848') + re(0, 330, W, 270, 0, '#EDB83A')
     + `<path d="${oito}" fill="none" stroke="#243336" stroke-width="60"/><path d="${oito}" fill="none" stroke="#F7F6EC" stroke-width="4" stroke-dasharray="18 20"/>`
-    + projeta('so', gr(`scale(${E})`, pessoa(pose)), { x: X, y: Y, parede: 330, lado: -1, abre: .85, fundo: .3, op: .5, cor: '#5E3410' }) + gr(`translate(${X} ${Y}) scale(${E})`, (pessoa(pose)))
+    + projeta('so', gr(`scale(${E})`, pessoa(pose)), [700, 120, 320], { x: X, y: Y, parede: 330, longe: 90, op: .5, cor: '#5E3410' }) + gr(`translate(${X} ${Y}) scale(${E})`, ilumina('il', pessoa(pose), [700, 120, 320], { x: X, y: Y, e: E, q: pose.q, inc: pose.inc, escuro: '#4A2A20' }))
     + [[566, 380, .92, .3], [742, 398, .98, .18]].map(([x, y, s, o]) => `<g opacity="${o}" filter="url(#b2)">${gr(`translate(${x} ${y}) scale(${x > 700 ? -s : s} ${s})`, pessoa(pose))}</g>`).join('')
     + mult(W, H, 'esc'));
   recorte('mulher-caminhando', W, H, gr(`translate(${X} ${Y}) scale(${E})`, (pessoa(pose))));
@@ -43,31 +44,33 @@ const chao = (x, y, r, lado, comp, cor = '#13242A') => `<ellipse cx="${x + lado 
 }
 /* a ideia que sai do mapa */
 {
-  const X = 262, Y = 540, E = 1.78, pose = { cor: DOIS, ...EMPE, inc: 2, cab: -10, bf: [14, 34, 46, 16], bt: [18, 32, 52, 10] };
+  const X = 270, Y = 540, E = 1.6, pose = { cor: DOIS, ...EMPE, inc: 2, cab: -10, bf: [14, 34, 46, 16], bt: [18, 32, 52, 10] };
+  // o mapa é a fonte de luz da cena: brilho, volume do rapaz e sombra saem todos deste ponto
+  const luz = [opcoes.luzX ?? 448, opcoes.luzY ?? 262, opcoes.luzZ ?? 110];
   const rota = 'M462 262C500 246 480 226 526 214S600 268 654 220S640 110 722 118S800 190 846 128';
   const mapa = gr('translate(448 272) rotate(-6)', pt('M-88 -46L-30 -62V46L-88 62Z', '#F7F6EC') + pt('M-30 -62L30 -46V62L-30 46Z', '#DDE0CE') + pt('M30 -46L88 -62V46L30 62Z', '#F7F6EC') + pt('M-88 14C-70 0 -50 14 -30 4V46L-88 62Z', '#9DB79A') + pt('M30 -46L88 -62V-20C66 -10 48 -28 30 -14Z', '#F2B79F') + pt('M-30 -20C-8 -14 10 4 30 0V24C8 20 -10 4 -30 6Z', '#8FB6C4'));
-  svg('altas-habilidades', W, H, contra('cv', 1, -.05, 7, '#16242E', .62, '-200" y="-340" width="400" height="420') + sil('sp', '#0C1517', 5) + rad('esc', 450, 262, 760, [0, '#FFF8E6'], [.3, '#C3CDBE'], [.65, '#62808A'], [1, '#2C414C']) + rad('br', 448, 262, 270, [0, '#FFE9A8', .75], [.4, '#F7C848', .22], [1, '#F7C848', 0]),
-    sala(W, H, 506, '#6C8B8E', '#4E6B6E', '#9DB79A') + projeta('so', gr(`scale(${E})`, pessoa(pose)), { x: X, y: Y, parede: 506, lado: -1, abre: 1.9, fundo: .6, sobe: 1.12, inclina: .16, op: .62, cor: '#13242A' }) + chao(X + 4, Y, 50, -1, 20) + mult(W, H, 'esc') + mapa + gr(`translate(${X} ${Y}) scale(${E})`, `<g filter="url(#cv)">${pessoa(pose)}</g>`)
+  svg('altas-habilidades', W, H, sil('sp', '#0C1517', 5) + rad('esc', luz[0], luz[1], 760, [0, '#FFF8E6'], [.3, '#C3CDBE'], [.65, '#62808A'], [1, '#2C414C']) + rad('br', luz[0], luz[1], 270, [0, '#FFE9A8', .75], [.4, '#F7C848', .22], [1, '#F7C848', 0]),
+    sala(W, H, 506, '#6C8B8E', '#4E6B6E', '#9DB79A') + projeta('so', gr(`scale(${E})`, pessoa(pose)), luz, { x: X, y: Y, parede: 506, longe: 46, op: .62, cor: '#13242A' }) + chao(X + 4, Y, 50, -1, 20) + mult(W, H, 'esc') + mapa + gr(`translate(${X} ${Y}) scale(${E})`, ilumina('il', pessoa(pose), luz, { x: X, y: Y, e: E, q: pose.q ?? -112, inc: pose.inc, escuro: '#16242E' }))
     + tela(W, H, 'br')
     + fio(rota, '#FFE08A', 4.5) + [[526, 214, 9], [654, 220, 11], [722, 118, 9]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r * 2.4}" fill="#FFE08A" opacity=".45" filter="url(#b10)"/>${ci(x, y, r, '#F7F6EC')}`).join('')
     + pt('M846 128C818 92 808 78 808 58A38 38 0 0 1 884 58C884 78 874 92 846 128Z', '#FC7E5B') + ci(846, 58, 14, '#F7F6EC') + gr('translate(600 330)', ci(0, 0, 3, '#FFE9A8') + ci(60, -36, 2.4, '#FFE9A8') + ci(210, -100, 3, '#FFE9A8') + ci(-10, -210, 2.6, '#FFE9A8')));
-  recorte('rapaz-com-mapa', W, H, mapa + gr(`translate(${X} ${Y}) scale(${E})`, `<g filter="url(#cv)">${pessoa(pose)}</g>`));
+  recorte('rapaz-com-mapa', W, H, mapa + gr(`translate(${X} ${Y}) scale(${E})`, ilumina('il', pessoa(pose), luz, { x: X, y: Y, e: E, q: pose.q ?? -112, inc: pose.inc, escuro: '#16242E' })));
 }
 /* a hora passa na parede */
 {
   const X = 420, Y = 540, E = 1.75, cel = gr(tra(58, -88, 1, 38), re(-4, -20, 8, 40, 3, '#1E1F22') + re(-5.4, -17, 3, 34, 1.2, '#FFF9EA'));
   const pose = { cor: EU, ...SENT, inc: -13, cab: 38, bf: [22, 33, 46, 1], bt: [18, 34, 43, -3], frente: cel };
   const relogio = `<circle r="172" fill="none" stroke="#000" stroke-width="22"/>` + [...Array(12)].map((_, i) => `<rect x="-5" y="-150" width="10" height="${i % 3 ? 16 : 30}" rx="4" transform="rotate(${i * 30})"/>`).join('') + tr('M0 0V-112', '#000', 13) + tr('M0 0L70 48', '#000', 17) + ci(0, 0, 14, '#000');
-  svg('procrastinar', W, H, sil('sp', '#122024', 4) + rad('esc', 210, 250, 900, [0, '#FFF3D8'], [.28, '#E8B98C'], [.6, '#7F7F84'], [1, '#2C3E48']) + rad('br', 176, 224, 300, [0, '#FFE9A8', .8], [.4, '#F7C848', .25], [1, '#F7C848', 0]) + rad('luzcel', 500, 288, 90, [0, '#FFF4DC', .6], [1, '#FFF4DC', 0]),
+  svg('procrastinar', W, H, sil('sp', '#122024', 4) + rad('esc', 210, 250, 900, [0, '#FFF3D8'], [.28, '#E8B98C'], [.6, '#7F7F84'], [1, '#2C3E48']) + rad('br', 176, 224, 300, [0, '#FFE9A8', .8], [.4, '#F7C848', .25], [1, '#F7C848', 0]) + rad('luzcel', 480, 262, 145, [0, '#FFF4DC', .75], [.5, '#FFE9C4', .28], [1, '#FFF4DC', 0]) + '<filter id="borda" filterUnits="userSpaceOnUse" x="200" y="60" width="360" height="340"><feGaussianBlur stdDeviation="5"/></filter>',
     sala(W, H, 500, '#5B7A7C', '#45595D', '#7F9F8A')
     + `<g filter="url(#sp)" opacity=".62" transform="translate(700 226) skewY(-4) scale(1.12 1)">${relogio}</g>`
-    + projeta('so', gr(`translate(${-X} -546)`, re(268, 318, 380, 170, 34, '#000') + re(248, 392, 52, 132, 24, '#000') + re(618, 392, 52, 132, 24, '#000') + re(300, 516, 16, 30, 4, '#000') + re(600, 516, 16, 30, 4, '#000') + re(282, 424, 352, 98, 20, '#000') + gr(`translate(${X} ${Y}) scale(${E})`, pessoa(pose))), { x: X, y: 546, parede: 500, lado: 1, abre: .8, fundo: .6, sobe: 1.05, inclina: .06, op: .5, cor: '#122024' })
+    + projeta('so', gr(`translate(${-X} -546)`, re(268, 318, 380, 170, 34, '#000') + re(248, 392, 52, 132, 24, '#000') + re(618, 392, 52, 132, 24, '#000') + re(300, 516, 16, 30, 4, '#000') + re(600, 516, 16, 30, 4, '#000') + re(282, 424, 352, 98, 20, '#000') + gr(`translate(${X} ${Y}) scale(${E})`, pessoa(pose))), [176, 224, 260], { x: X, y: 546, parede: 500, longe: 52, op: .5, cor: '#122024' })
     + (re(170, 250, 12, 276, 5, '#243336') + re(128, 520, 96, 13, 6, '#243336') + pt('M126 160H226L254 262H98Z', '#F7C848'))
     + `<ellipse cx="450" cy="548" rx="290" ry="20" fill="#FC7E5B"/><ellipse cx="450" cy="548" rx="252" ry="13" fill="#F6A98D"/>` + chao(470, 547, 200, 1, 130, '#4A1E1A')
     + (re(268, 318, 380, 170, 34, '#6C8B77') + re(300, 516, 16, 26, 4, '#8A5A3C') + re(600, 516, 16, 26, 4, '#8A5A3C') + re(282, 424, 352, 98, 20, '#7F9F8A'))
     + (gr('rotate(12 580 380)', re(536, 336, 86, 86, 18, '#F7C848')))
-    + gr(`translate(${X} ${Y}) scale(${E})`, (pessoa(pose))) + (re(248, 392, 52, 132, 24, '#6C8B77') + re(618, 392, 52, 132, 24, '#6C8B77'))
-    + mult(W, H, 'esc') + tela(W, H, 'br') + tela(W, H, 'luzcel'));
+    + gr(`translate(${X} ${Y}) scale(${E})`, ilumina('il', pessoa(pose), [176, 224, 170], { x: X, y: Y, e: E, q: -58, inc: pose.inc, escuro: '#10181C' })) + (re(248, 392, 52, 132, 24, '#6C8B77') + re(618, 392, 52, 132, 24, '#6C8B77'))
+    + mult(W, H, 'esc') + tela(W, H, 'br') + `<path d="M467 290L490 238L390 96L268 330Z" fill="url(#luzcel)" filter="url(#borda)" style="mix-blend-mode:screen"/>`);
   recorte('homem-sentado-celular', W, H, gr(`translate(${X} ${Y}) scale(${E})`, (pessoa(pose))));
 }
 /* silêncio no meio do barulho */
@@ -87,12 +90,12 @@ const chao = (x, y, r, lado, comp, cor = '#13242A') => `<ellipse cx="${x + lado 
   const fogo = (x, y, r, c, k) => [...Array(k)].map((_, i) => { const a = i / k * 6.283; return `<path d="M${x + Math.cos(a) * r * .35} ${y + Math.sin(a) * r * .35}L${x + Math.cos(a) * r} ${y + Math.sin(a) * r}" stroke="${c}" stroke-width="3.4" stroke-linecap="round"/>`; }).join('');
   const folha = (y, i) => re(150 + (i * 7) % 11, y, 104, 11, 2, i % 3 ? '#93A5B6' : '#7D90A3');
   // a tela só ilumina para onde aponta: a luz abre em fatia, da borda de cima da tela até o tampo da mesa, e atrás dela fica escuro
-  const fatia = 'M308 416L286 322L372 -90H1010V528L622 417Z';
-  svg('burnout', W, H, contra('cv', 1, -.1, 15, '#1C3352', .36, '-200" y="-340" width="400" height="420') + '<filter id="borda" filterUnits="userSpaceOnUse" x="-100" y="-200" width="1200" height="900"><feGaussianBlur stdDeviation="10"/></filter>' + rad('esc', 300, 372, 780, [0, '#FFFFFF'], [.2, '#D3E4EE'], [.5, '#8FAAC0'], [1, '#4A6080']) + rad('br', 300, 372, 400, [0, '#E6F5FF', .8], [.35, '#B4D8F0', .34], [1, '#9CC8E6', 0]) + '<clipPath id="jan"><rect x="620" y="66" width="264" height="236"/></clipPath>',
+  const luz = [300, 372, 200], fatia = 'M308 416L286 322L372 -90H1010V528L622 417Z';
+  svg('burnout', W, H, '<filter id="borda" filterUnits="userSpaceOnUse" x="-100" y="-200" width="1200" height="900"><feGaussianBlur stdDeviation="10"/></filter>' + rad('esc', 300, 372, 780, [0, '#FFFFFF'], [.2, '#D3E4EE'], [.5, '#8FAAC0'], [1, '#4A6080']) + rad('br', 300, 372, 400, [0, '#E6F5FF', .8], [.35, '#B4D8F0', .34], [1, '#9CC8E6', 0]) + '<clipPath id="jan"><rect x="620" y="66" width="264" height="236"/></clipPath>',
     sala(W, H, 508, '#7FA3B8', '#567486', '#A9C3D0') + `<g style="mix-blend-mode:multiply">${re(0, 0, W, H, 0, '#3B4C68')}<path d="${fatia}" fill="url(#esc)" filter="url(#borda)"/></g>`
-    + projeta('so', gr(`translate(${-X} -540)`, re(700, 456, 14, 84, 5, '#000') + re(652, 444, 100, 16, 7, '#000') + re(744, 332, 15, 122, 7, '#000') + gr(`translate(${X} ${Y}) scale(${-E} ${E})`, pessoa(pose))), { x: X, y: 540, parede: 508, lado: 1, abre: 1.1, fundo: .6, sobe: 1.12, inclina: .1, op: .5, cor: '#0E1A2C' })
+    + projeta('so', gr(`translate(${-X} -540)`, re(700, 456, 14, 84, 5, '#000') + re(652, 444, 100, 16, 7, '#000') + re(744, 332, 15, 122, 7, '#000') + gr(`translate(${X} ${Y}) scale(${-E} ${E})`, pessoa(pose))), luz, { x: X, y: 540, parede: 508, longe: 45, op: .5, cor: '#0E1A2C' })
     + re(606, 52, 292, 264, 10, '#4A6178') + `<g clip-path="url(#jan)">${re(620, 66, 264, 236, 0, '#1F2C4A')}${fogo(700, 142, 46, '#F7C848', 12)}${fogo(812, 116, 34, '#FC7E5B', 10)}${fogo(790, 202, 24, '#C1D3BC', 9)}${[[620, 252, 46], [666, 226, 38], [704, 262, 52], [756, 240, 44], [800, 256, 40], [840, 230, 50]].map(([x, y, w]) => re(x, y, w, 90, 0, '#141D33')).join('')}${[[630, 264], [676, 240], [690, 256], [768, 254], [852, 246], [866, 262]].map(([x, y]) => re(x, y, 6, 8, 1, '#F7C848')).join('')}</g>` + re(748, 66, 8, 236, 0, '#4A6178')
-    + `<g style="isolation:isolate">${(re(700, 456, 14, 84, 5, '#344A4E') + re(652, 444, 100, 16, 7, '#344A4E') + re(744, 332, 15, 122, 7, '#344A4E'))}${gr(`translate(${X} ${Y}) scale(${-E} ${E})`, `<g filter="url(#cv)">${pessoa(pose)}</g>`)}${(re(110, 417, 512, 18, 8, '#B98A5E') + re(140, 435, 16, 105, 5, '#8A5A3C') + re(574, 435, 16, 105, 5, '#8A5A3C'))}</g>`
+    + `<g style="isolation:isolate">${(re(700, 456, 14, 84, 5, '#344A4E') + re(652, 444, 100, 16, 7, '#344A4E') + re(744, 332, 15, 122, 7, '#344A4E'))}${gr(`translate(${X} ${Y}) scale(${-E} ${E})`, ilumina('il', pessoa(pose), [luz[0], luz[1], 130], { x: X, y: Y, e: E, vira: -1, q: -58, inc: pose.inc, escuro: '#1C3352', forca: .75, borda: 9 }))}${(re(110, 417, 512, 18, 8, '#B98A5E') + re(140, 435, 16, 105, 5, '#8A5A3C') + re(574, 435, 16, 105, 5, '#8A5A3C'))}</g>`
     + ([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((i) => folha(406 - i * 12, i)).join('')) + gr('translate(0 20)', pt('M296 396L278 306H288L310 396Z', '#6F8799') + pt('M288 308L310 392L312 392L291 307Z', '#EAF6FF') + re(300, 388, 96, 9, 4, '#2C414C')) + `<path d="M-40 436H622L1000 546V640H-40Z" fill="#8492AE" filter="url(#borda)" style="mix-blend-mode:multiply"/><path d="${fatia}" fill="url(#br)" filter="url(#borda)" style="mix-blend-mode:screen"/>`);
   recorte('mulher-exausta-na-mesa', W, H, gr(`translate(${X} ${Y}) scale(${-E} ${E})`, (pessoa(pose))) + (re(110, 417, 512, 18, 8, '#B98A5E') + re(140, 435, 16, 105, 5, '#8A5A3C') + re(574, 435, 16, 105, 5, '#8A5A3C')));
 }
