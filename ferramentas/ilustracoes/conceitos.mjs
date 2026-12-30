@@ -1,31 +1,11 @@
 // Conceitos em desenho livre: primeiro a ideia, sem as regras do personagem. A releitura no nosso estilo vem depois. node conceitos.mjs <pasta>
-import { rad, svg, sil, no } from './luz.mjs';
+import { P, alcanca, rad, svg, sil, no } from './luz.mjs';
+const { pessoa, EMPE, SENT, BENTO } = P;
 const lin = (id, x1, y1, x2, y2, ...p) => `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}">${p.map(([o, c, a = 1]) => `<stop offset="${o}" stop-color="${c}" stop-opacity="${a}"/>`).join('')}</linearGradient>`;
 const d = (p, f, x = '') => `<path d="${p}" fill="${f}" ${x}/>`, t = (p, c, w, x = '') => `<path d="${p}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`;
 const c = (x, y, r, f, z = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${z}/>`, g = (tr, s, x = '') => `<g transform="${tr}" ${x}>${s}</g>`, tudo = (f) => `<rect width="1600" height="900" fill="${f}"/>`;
 const sorte = (s) => () => (s = (s * 16807) % 2147483647) / 2147483647, misto = (a, b, k) => a + (b - a) * k, F = (v) => v.toFixed(1);
 const bez = (p, k) => [0, 1].map((i) => { const u = 1 - k; return u * u * u * p[0][i] + 3 * u * u * k * p[1][i] + 3 * u * k * k * p[2][i] + k * k * k * p[3][i]; });
-
-/* ciclo emocional: a mão gigante que puxa o tapete tem a mesma manga de quem anda nele */
-{
-  const perto = [[-60, 800], [640, 830], [1090, 806], [1322, 322]], longe = [[-60, 676], [560, 690], [900, 640], [1222, 214]];
-  const ponto = (k, l) => { const a = bez(longe, k), b = bez(perto, k); return [misto(a[0], b[0], l), misto(a[1], b[1], l)]; };
-  const faixa = (l0, l1, k0 = 0, k1 = 1) => { const a = [], b = []; for (let i = 0; i <= 40; i++) { const k = misto(k0, k1, i / 40); a.push(ponto(k, l0).map(F).join(' ')); b.unshift(ponto(k, l1).map(F).join(' ')); } return 'M' + a.join('L') + 'L' + b.join('L') + 'Z'; };
-  let losangos = ''; for (let i = 0; i < 19; i++) { const k = .03 + i * .05, m = .021; losangos += d('M' + [ponto(k - m, .5), ponto(k, .24), ponto(k + m, .5), ponto(k, .76)].map((p) => p.map(F).join(' ')).join('L') + 'Z', i % 2 ? '#F7C848' : '#FBE7DC') + d('M' + [ponto(k - m * .45, .5), ponto(k, .38), ponto(k + m * .45, .5), ponto(k, .62)].map((p) => p.map(F).join(' ')).join('L') + 'Z', '#8E2F2A'); }
-  const dedos = d('M722 632C740 618 780 622 812 630C828 634 830 654 814 658C784 662 752 662 726 664Z', 'url(#de)') + d('M712 672C734 658 784 662 818 670C834 674 834 694 818 698C786 702 746 702 712 704Z', 'url(#de)') + d('M708 712C732 700 782 703 814 710C830 714 830 734 814 737C782 741 744 741 712 742Z', 'url(#de)') + d('M714 750C736 740 774 742 802 748C816 752 816 770 802 773C774 777 744 777 722 778Z', 'url(#de)') + t('M722 667C752 665 784 665 806 662M712 707C746 706 784 705 810 702M712 745C744 744 782 744 806 741', '#5A2D2B', 3, 'opacity=".7"');
-  const mao = d('M742 822C700 780 690 720 700 676C708 640 730 622 760 622L806 640V800C790 826 762 830 742 822Z', 'url(#pa)');
-  // quem anda: pequeno, tranquilo, a perna já perdendo o chão
-  const anda = d('M-4 -86L-34 -44L-62 -8L-46 2L-14 -34L8 -62Z', '#20332F') + d('M-6 -88L22 -46L30 -4L48 -6L42 -52L20 -92Z', '#16241F') + d('M-66 -14L-42 0L-52 8L-84 -4Z', '#5A2D22') + d('M28 -8H50L52 2H14Z', '#5A2D22') + d('M-24 -176C-10 -190 18 -188 26 -170L32 -84C10 -76 -10 -78 -20 -84Z', 'url(#az)') + d('M14 -168C30 -150 42 -128 46 -104L32 -98C22 -118 8 -136 2 -156Z', '#3F7391') + d('M28 -104H64V-76H28Z', '#8A4A2C') + d('M-12 -222C-16 -200 -10 -186 4 -184C18 -186 24 -204 20 -220Z', '#D9966E') + d('M-16 -216C-18 -236 2 -246 18 -236C32 -226 30 -202 20 -192C16 -204 8 -212 -2 -214Z', '#2A1D1A');
-  svg('c-tapete', 1600, 900, rad('fu', 1010, 300, 1250, [0, '#E3E8C2'], [.28, '#9DB996'], [.62, '#4B7563'], [1, '#17322D']) + lin('ta', 0, 700, 1240, 420, [0, '#8E2F2A'], [.45, '#D9553B'], [.8, '#FC8B62'], [1, '#E96A48']) + lin('de', 700, 0, 834, 0, [0, '#A8573F'], [.6, '#E9A070'], [1, '#FFD9A8']) + lin('pa', 690, 0, 806, 0, [0, '#7A3F38'], [1, '#C9764F']) + lin('az', -30, 0, 40, 0, [0, '#7FB2CF'], [1, '#3F7391']) + lin('mg', 1200, 420, 1560, 60, [0, '#7FB2CF'], [.4, '#4F86A5'], [1, '#1D3A4B']) + lin('ch', 0, 640, 0, 900, [0, '#2F5548', 0], [1, '#10231F', .9]) + lin('dobra', 800, 780, 1190, 440, [0, '#5E1F1C', 0], [.4, '#5E1F1C', .55], [1, '#5E1F1C', 0]),
-    tudo('url(#fu)') + `<rect y="600" width="1600" height="300" fill="url(#ch)"/>`
-    + d('M300 850C700 880 1000 880 1230 780C1340 730 1290 700 1180 720C960 780 700 800 300 790Z', '#0E211D', 'opacity=".55" filter="url(#b40)"')
-    + g('translate(1296 268) rotate(-38) scale(1.42) translate(-770 -700)', mao)
-    + d(faixa(0, 1), 'url(#ta)') + d(faixa(.05, .1), '#FBE7DC', 'opacity=".85"') + d(faixa(.9, .95), '#FBE7DC', 'opacity=".85"') + losangos
-    + d(faixa(0, 1, .4, 1), 'url(#dobra)') + d(faixa(.985, 1.03), '#6A211F')
-    + g('translate(1296 268) rotate(-38) scale(1.42) translate(-770 -700)', dedos)
-    + d('M1392 330C1360 270 1330 220 1286 176L1500 -60L1700 -60V210C1590 230 1480 270 1392 330Z', 'url(#mg)') + t('M1300 170C1346 214 1382 272 1402 326', '#A9CBDD', 9, 'opacity=".8"') + t('M1420 110C1450 150 1470 200 1480 260M1520 30C1550 80 1570 130 1580 200', '#152C39', 7, 'opacity=".45"')
-    + d('M560 770C640 786 760 782 820 760L770 744Z', '#5E1F1C', 'opacity=".5" filter="url(#b10)"') + g('translate(700 758) rotate(-7)', anda), .45);
-}
 
 /* TDAH: as janelas viram pipas, e todos os fios estão na mesma mão */
 {
@@ -384,3 +364,36 @@ const bez = (p, k) => [0, 1].map((i) => { const u = 1 - k; return u * u * u * p[
     + g('translate(1090 750) matrix(1 0 .95 -.2 0 0) scale(1.05)', buraco, 'opacity=".55" filter="url(#b10)"')
     + d('M640 872C500 868 180 860 -40 838V880H640Z', '#170A1C', 'opacity=".55" filter="url(#b10)"') + g('translate(690 868)', ela()), .45);
 }
+
+/* tapete, rodada livre: alguém tirando o próprio chão */
+{
+  const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)), mix = (a, b, k) => '#' + hex(a).map((v, i) => Math.round(v + (hex(b)[i] - v) * Math.max(0, Math.min(1, k))).toString(16).padStart(2, '0')).join('');
+  const curva = (...cs) => { const r = []; cs.forEach(([p, n]) => { for (let i = r.length ? 1 : 0; i <= n; i++) r.push(bez(p, i / n)); }); return r; };
+  // tecido: a borda da frente (pontos) arrastada por fundo(i); luzDe(i) de 0 a 1; as listras correm no comprimento e os losangos marcam a trama
+  const tecido = (B, fundo, luzDe, escuro = '#5A1F33', passo = 0) => {
+    const em = (i, v) => { const f = fundo(i); return [B[i][0] + f[0] * v, B[i][1] + f[1] * v]; }, S = [0]; B.slice(1).forEach((q, i) => S.push(S[i] + Math.hypot(q[0] - B[i][0], q[1] - B[i][1])));
+    const L = [[0, 1, '#F2653F'], [.07, .15, '#F7C848'], [.2, .23, '#FBE7DC'], [.77, .8, '#FBE7DC'], [.85, .93, '#F7C848']], fatias = [];
+    for (let i = 0; i < B.length - 1; i++) { let s = ''; const k = luzDe(i); for (const [a, z, cor] of L) { const f = mix(escuro, cor, k); s += d('M' + [em(i, a), em(i + 1, a), em(i + 1, z), em(i, z)].map((q) => q.map(F).join(' ')).join('L') + 'Z', f, `stroke="${f}" stroke-width="1.2"`); }
+      fatias.push(s); }
+    const noS = (v, w) => { let i = S.findIndex((q) => q >= v); if (i < 1) i = 1; const k = (v - S[i - 1]) / (S[i] - S[i - 1]), a = em(i - 1, w), z = em(i, w); return [[misto(a[0], z[0], k), misto(a[1], z[1], k)], i]; };
+    if (passo) for (let v = passo * .62, n = 0; v < S.at(-1) - passo * .4; v += passo, n++) { const forma = (m, h, cor) => { const q = [], M = 8; for (const [a, z] of [[[-1, 0], [0, -1]], [[0, -1], [1, 0]], [[1, 0], [0, 1]], [[0, 1], [-1, 0]]]) for (let u = 0; u < M; u++) q.push(noS(v + misto(a[0], z[0], u / M) * m, .5 + misto(a[1], z[1], u / M) * h)[0].map(F).join(' ')); return d('M' + q.join('L') + 'Z', cor); }, i = Math.min(fatias.length - 1, noS(v + passo * .3, .5)[1]), k = luzDe(noS(v, .5)[1] - 1); fatias[i] += forma(passo * .33, .2, mix(escuro, n % 2 ? '#F7C848' : '#FBE7DC', k)) + forma(passo * .15, .09, mix(escuro, '#A93A34', k)); }
+    return { fatias, em, borda: (c2, w) => t('M' + B.map((q) => q.map(F).join(' ')).join('L'), c2, w), franja: (i, dir, n = 11, w = 4) => t(Array.from({ length: n }, (_, k) => { const [x, y] = em(i, (k + .5) / n); return `M${F(x)} ${F(y)}l${dir[0]} ${F(dir[1] + (k % 3) * 2)}`; }).join(''), '#FBE7DC', w) };
+  };
+  const novelo = (x, y, r) => c(x, y, r, 'url(#nv)') + `<g clip-path="url(#cn)">${[-.9, -.6, -.3, 0, .3, .6, .9].map((k) => t(`M${x - r} ${y + k * r}Q${x} ${y + k * r - r * .7} ${x + r} ${y + k * r}`, '#FFB08E', 2.4, 'opacity=".7"')).join('')}${[-.5, -.1, .3, .7].map((k) => t(`M${x + k * r} ${y - r}Q${x + k * r + r * .8} ${y} ${x + k * r} ${y + r}`, '#A93A34', 2.4, 'opacity=".6"')).join('')}</g>`;
+
+  /* o tapete voador. Ele puxa o fio e enrola um novelo, tranquilo, e o tapete vai acabando atrás dele */
+  { const r = sorte(91); let est = ''; for (let i = 0; i < 90; i++) { const x = r() * 1600, y = r() * 560; if (Math.hypot(x - 1090, y - 360) < 330 || (x < 580 && y > 60 && y < 420)) { r(); continue; } est += c(F(x), F(y), F(1 + r() * 2), '#FFF1C8', `opacity="${F(.35 + r() * .6)}"`); }
+    const B = curva([[[948, 640], [980, 648], [1020, 646], [1060, 636]], 14], [[[1060, 636], [1160, 622], [1230, 580], [1300, 610]], 24], [[[1300, 610], [1350, 632], [1392, 610], [1404, 560]], 16]), T = tecido(B, () => [-74, -84], (i) => .95 - .55 * Math.abs((B[Math.min(i + 1, B.length - 1)][1] - B[i][1]) / 9), '#5A1F33', 74), n = B.length - 1;
+    const X = 1112, Y = 584, E = 1.82, p = { q: -26, inc: 6 }, M = [70, -74], pose = { cor: BENTO, ...SENT, ...p, cab: 16, pt: [38, -56, 56, -6], pf: [48, -58, 74, -6], bf: alcanca(10, p, M, 39, 1), bt: alcanca(-8, p, [M[0] - 4, M[1] - 8], 39, 1) }, bola = [X + 92 * E, Y - 92 * E];
+    // as carreiras que já se soltaram: o fio sai em zigue-zague da beira e dá uma volta inteira no céu até o novelo
+    let zig = `M${T.em(0, 0).map(F).join(' ')}`; for (let k = 1; k <= 9; k++) { const [x, y] = T.em(0, k / 9); zig += `Q${F(x - 34)} ${F(y + (k % 2 ? 10 : -4))} ${F(x)} ${F(y)}`; }
+    const fio = `M948 640C740 650 660 700 600 650C530 590 610 520 660 570C720 640 560 760 470 700C400 650 470 590 520 620`, volta = `M874 556C700 560 560 330 760 236C850 190 900 280 840 310C780 336 760 230 860 176C1010 96 1270 150 1310 290C1326 350 1310 390 ${F(bola[0] + 14)} ${F(bola[1] - 22)}`;
+    const nuv = (y, cor, s0, op = 1) => { const q = sorte(s0); let s = ''; for (let x = -60; x < 1700; x += 62) s += c(x, F(y + q() * 40), F(56 + q() * 46), cor); return `<g opacity="${op}">${s}<rect y="${y + 20}" width="1600" height="400" fill="${cor}"/></g>`; };
+    svg('c6-voador', 1600, 900, rad('ce', 1090, 360, 1250, [0, '#4F8C98'], [.3, '#2F6478'], [.62, '#22405E'], [1, '#1B2440']) + rad('lu', 1040, 300, 330, [0, '#FFFBE6'], [.7, '#FFE9AE'], [1, '#F9CF7A']) + rad('ha', 1090, 360, 560, [.4, '#FFE3A0', .55], [1, '#FFE3A0', 0]) + rad('nv', bola[0] - 10, bola[1] - 14, 60, [0, '#FF9A72'], [.6, '#F2653F'], [1, '#A93A34']) + `<clipPath id="cn"><circle cx="${bola[0]}" cy="${bola[1]}" r="37"/></clipPath>`,
+      tudo('url(#ce)') + est + c(1090, 360, 560, 'url(#ha)') + c(1090, 360, 262, 'url(#lu)') + c(1010, 180, 30, '#F3C877', 'opacity=".3"') + c(980, 440, 48, '#F3C877', 'opacity=".28"') + c(1010, 250, 20, '#F3C877', 'opacity=".3"')
+      + nuv(795, '#6B5A8E', 5, .7) + nuv(842, '#B0657F', 17, .75) + nuv(890, '#E58A66', 29, .9)
+      + t(volta, '#F2653F', 5) + t(Array.from({ length: 10 }, (_, k) => { const v = (k + .5) / 10, [x, y] = T.em(0, v), w = 150 + ((k * 53) % 90); return `M${F(x)} ${F(y)}C${F(x - w * .35)} ${F(y - 8)} ${F(x - w * .6)} ${F(y + 26 + (k % 3) * 8)} ${F(x - w)} ${F(y + 6 + (k % 4) * 9)}`; }).join(''), '#FBE7DC', 3, 'opacity=".9"') + T.fatias.join('') + T.borda('#8E2F2A', 8) + t(zig, '#F2653F', 5) + T.franja(n, [6, -22])
+      + d(`M${X - 60} ${Y + 4}H${X + 170}L${X + 150} ${Y + 14}H${X - 40}Z`, '#5A1F33', 'opacity=".45" filter="url(#b4)"') + g(`translate(${X} ${Y}) scale(${E})`, pessoa(pose)) + novelo(bola[0], bola[1], 37), .45); }
+
+}
+/* fim do tapete */

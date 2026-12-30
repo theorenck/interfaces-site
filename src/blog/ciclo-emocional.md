@@ -3,37 +3,30 @@ slug: entenda-o-ciclo-emocional-que-trava-sua-produtividade-o-peso-invisível-qu
 titulo: "Entenda o ciclo emocional que trava sua produtividade: o peso invisível que você carrega para o trabalho todos os dias"
 descricao: Crenças negativas sobre si afetam prazos, foco e rendimento. Entenda o ciclo de atraso, autoexigência e autocrítica e como sair dele.
 data: "2025-05-22"
+mod: "2026-12-30"
 tema: Trabalho
 chamada: "Entenda o ciclo emocional que trava sua produtividade"
 ---
-[[tapete]]
+**Sem querer, às vezes puxamos o nosso próprio tapete. Parece que nenhuma escolha é boa o suficiente. Você é 8 ou 80?**
 
-**Mesmo que a escolha mude, parece que o oposto é sempre demais... Você sabe o que acontece quando crenças negativas sobre si se tornam um padrão?**
+Você escolhe diferente e ainda assim parece errado. Isso pode acontecer quando crenças negativas sobre si viram um padrão.
 
-Não é apenas a sua mente que é afetada — mas também sua organização, sua produtividade, seus prazos, seu foco… e, muitas vezes, o seu rendimento profissional.
+Esse padrão aparece na organização, nos prazos, no foco e, muitas vezes, no rendimento no trabalho.
 
-❌ Procrastinação que vira acúmulo.
+- A tarefa adiada que vira acúmulo
+- O atraso que se repete
+- A cobrança tão alta que trava o começo
+- A crítica dura a tudo o que você faz
+- As boas ideias que ficam no papel
 
-❌ Atrasos constantes.
+Depois o ciclo recomeça. Mesmo quando você faz diferente, fica a sensação de ter escolhido errado.
 
-❌ Autoexigência que paralisa.
+Quem vive isso costuma ouvir que falta disciplina, pulso firme ou calma. Muitas vezes, o que existe ali são questões emocionais profundas.
 
-❌ Autocrítica que corrói.
+Na psicoterapia, dá para entender de onde vem esse padrão, encontrar outras formas de lidar com ele e construir uma relação mais saudável com o trabalho e com você, no seu tempo.
 
-❌ Ideias incríveis que ficam no papel.
+Nem sempre é fácil perceber que estamos puxando o nosso próprio tapete. Quando a saúde mental já pesa no trabalho, vale procurar ajuda.
 
-E o ciclo se repete. Mesmo que a régua pese para o outro lado, fica aquela sensação de "escolha errada".
+A Interfaces oferece psicoterapia para adultos e jovens adultos, presencialmente em Porto Alegre ou online para todo o Brasil.
 
-**Tudo isso pode ser reflexo de questões emocionais profundas — e não de "falta de disciplina", nem de falta de pulso firme, nem de falta de calma...**
-
-Na psicoterapia, é possível compreender de onde vem esse padrão de comportamento, desenvolver novas estratégias de enfrentamento (coping) e construir uma relação mais saudável com o trabalho e com você mesmo(a) na sua rotina, no seu tempo.
-
-Nem sempre é fácil perceber que estamos puxando nosso próprio tapete.
-
-Mas quando a saúde mental impacta diretamente na sua vida profissional, o cuidado precisa deixar de ser uma opção — e virar prioridade.
-
-A Clínica Interfaces oferece psicoterapia com escuta ética, sensível e especializada para adultos e jovens adultos.
-
-📍 E tem atendimento presencial em Porto Alegre ou online para todo o Brasil.
-
-**Dê uma chance para o equilíbrio, a vida não precisa ser 8 ou 80.**
+**A vida não precisa ser 8 ou 80.**

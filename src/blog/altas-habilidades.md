@@ -3,13 +3,13 @@ slug: mil-ideias-na-cabeça-ao-mesmo-tempo-talvez-sua-mente-só-precise-de-outro
 titulo: Mil ideias na cabeça ao mesmo tempo? Se você tem altas habilidades, talvez sua mente só precise de outro mapa.
 descricao: Altas habilidades não é tirar 10 em tudo. Entenda por que uma mente rápida pode parecer desorganizada e o que ajuda.
 data: "2025-05-13"
-mod: "2025-09-09"
+mod: "2026-12-30"
 tema: Altas habilidades
 chamada: "Mil ideias na cabeça ao mesmo tempo?"
 ---
 **Você já se sentiu fora do ritmo, mesmo entendendo tudo mais rápido que os outros? Já teve tantas ideias que parou no meio porque nenhuma parecia suficiente?**
 
-Isso acontece com muitas pessoas que têm um funcionamento mental diferenciado — com mais intensidade, criatividade e velocidade de processamento do que a média.
+Isso acontece com muitas pessoas que têm um funcionamento mental diferenciado, com mais intensidade, criatividade e velocidade de processamento do que a média.
 
 **🧠 Algumas pesquisas chamam isso de altas habilidades, ou superdotação.**
 
@@ -17,7 +17,7 @@ E ao contrário do que muita gente pensa, isso não tem a ver com tirar 10 em tu
 
 Na verdade, o nome importa menos do que a experiência real de quem vive com uma mente que funciona fora do padrão esperado.
 
-E quando o ambiente cobra linearidade, repetição, silêncio... essa mente pode parecer desorganizada — quando na verdade, ela só está seguindo outro mapa.
+E quando o ambiente cobra linearidade, repetição, silêncio... essa mente pode parecer desorganizada, mas só está seguindo outro mapa.
 
 **Muitas pessoas com esse perfil relatam dificuldades em:**
 
@@ -30,10 +30,8 @@ E quando o ambiente cobra linearidade, repetição, silêncio... essa mente pode
 
 Mas quando o mundo tenta te moldar ao que é “convencional”, isso pode se tornar fonte de frustração, ansiedade e sensação de inadequação.
 
-Aqui, entendemos que psicoterapia é um espaço de descoberta e fortalecimento — não para se adaptar, mas para compreender seu funcionamento e transformar sua singularidade em potência.
+Aqui, entendemos que psicoterapia serve para compreender o seu funcionamento e aproveitar o que ele tem de único, sem culpa e sem se cobrar demais.
 
-Sem culpa, sem autoexigência desnecessária.  
-A sua mente não precisa caber num molde.  
-Ela precisa ser compreendida.
+A sua mente não precisa caber num molde.
 
-📍Clínica Interfaces: Atendimentos online e presenciais com ética, ciência e respeito às singularidades.
+📍Clínica Interfaces: Atendimentos online e presenciais em Porto Alegre.

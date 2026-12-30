@@ -2,22 +2,34 @@
 // A capa de mitos-tdah-tea junta as cabeças de TDAH e TEA da matéria.
 import { Q, P, sil, rad, svg, recorte, ilumina, projeta, opcoes, mult, tela, vaso, sala, busto, fio } from './luz.mjs';
 import './quadro.mjs';
-const { pessoa, SENT, EMPE, EU, CTA, BENTO, LAURA, PAR, DOIS, gr, tra, pt, tr, ci, re } = P, W = Q.w || 960, H = Q.h || 600;
+const { pessoa, SENT, EMPE, EU, CTA, BENTO, LAURA, PAR, DOIS, TRES, gr, tra, pt, tr, ci, re } = P, W = Q.w || 960, H = Q.h || 600;
 const ANA = { pele: '#F0C8A8', pele2: '#D8A57F', cabelo: '#D9A441', corte: 'rabo', roupa: '#C1D3BC', manga: '#ABBEA8', calca: '#3E565A', calca2: '#344A4E', calcado: 'tenis', sapato: '#FC7E5B', sapato2: '#F2653F' };
 // sombra no chão, só dentro da faixa do chão: um contato embaixo dos pés e um rastro para o lado contrário da luz
 const chao = (x, y, r, lado, comp, cor = '#13242A') => `<ellipse cx="${x + lado * comp * .5}" cy="${y + 3}" rx="${r + comp * .5}" ry="13" fill="${cor}" opacity=".3" filter="url(#b10)"/><ellipse cx="${x}" cy="${y}" rx="${r}" ry="8" fill="${cor}" opacity=".42" filter="url(#b4)"/>`;
 
 /* o peso que vai junto para o trabalho */
-{
-  const X = 500, Y = 536, E = 1.62, pose = { cor: BENTO, ...EMPE, pt: [-24, -56, -42, -10, 18], pf: [24, -60, 30, -6], q: -108, inc: 24, cab: -8, bf: [4, 38, 22, 72], bt: [-2, 38, -6, 74] };
+// a pedra do meio: a face de apoio cobre as costas do pescoço ao quadril e o peso fica sobre os pés. u corre pelas costas para cima, v sai delas
+const pedraMeio = ({ k, u: U, v: O, r }) => {
+  const a = (51.5 - r) * Math.PI / 180, c = Math.cos(a), z = Math.sin(a);
+  const q = (u, v) => [513 + c * (u * k + U) - z * (v * k + O) - 384, 268 - z * (u * k + U) - c * (v * k + O) - 206].map((n) => n.toFixed(1)).join(' ');
+  const V = { G: [-70, 0], F: [62, 0], E: [100, 88], D: [94, 160], C: [34, 212], B: [-52, 206], A: [-108, 138], H: [-112, 46], I: [48, 122], J: [-16, 142], K: [-76, 112] };
+  const f = (n, c) => pt('M' + [...n].map((x) => q(...V[x])).join('L') + 'Z', c);
+  return f('GFEDCBAH', '#243336') + f('DCJI', '#4A6166') + f('EDI', '#3A5055') + f('CBKJ', '#354A4F');
+};
+const ARTUR = { ...BENTO, cabelo: TRES.cabelo, corte: TRES.corte };
+// AJ: a pedra desce pelas costas (d), abre no pescoço (g, graus) e muda de tamanho (k)
+for (const [QUEM, SUF, AJ = { d: 0, g: 0, k: 1 }] of [[BENTO, ''], [ARTUR, '-artur', { k: 1.2, u: -18, v: 0, r: 8, inc: 32 }], [ARTUR, '-deitada'], [ARTUR, '-espelho'], [ARTUR, '-e1', { d: 18, g: 0, k: 1 }], [ARTUR, '-e2', { d: 34, g: 0, k: 1 }], [ARTUR, '-e3', { d: 8, g: -9, k: 1 }], [ARTUR, '-e4', { d: 22, g: -6, k: 1 }], [ARTUR, '-e5', { d: 10, g: 0, k: .88 }]]) {
+  const X = 500, Y = 536, E = 1.62, pose = { cor: QUEM, ...EMPE, pt: [-24, -56, -42, -10, 18], pf: [24, -60, 30, -6], q: -108, inc: AJ.inc || 24, cab: -8, bf: [4, 38, 22, 72], bt: [-2, 38, -6, 74] };
   const luz = [900, 110, 320];
-  const pedra = tra(384, 206, 1), rocha = pt('M-176 62L-196 -34L-120 -118L22 -136L138 -78L168 14L96 104L-60 122Z', '#243336') + pt('M-120 -118L22 -136L-14 -52L-104 -30Z', '#4A6166') + pt('M22 -136L138 -78L60 -26L-14 -52Z', '#3A5055') + pt('M-196 -34L-120 -118L-104 -30L-150 50Z', '#354A4F');
-  svg('ciclo-emocional', W, H, sil('sp', '#2C4540', 5) + rad('esc', 900, 120, 1000, [0, '#FFFBEA'], [.35, '#E6DDBE'], [.7, '#9DB3A6'], [1, '#557A78']) + rad('br', 900, 110, 380, [0, '#FFF1C0', .8], [1, '#F7C848', 0]),
+  // a escolhida é a do meio (pedraMeio): a deitada puxa o peso para trás dos pés, e em pé ela parece guarda-chuva (3 a 0 no teste com leitores). Nos estudos ela gira 44,7 graus para a esquerda: a face de baixo, a mais comprida, assenta do pescoço ao quadril. Ela também vira sobre o eixo que sai reto das costas, e a mesma face continua apoiada. Depois desce e abre no pescoço, para a cabeça ter silhueta. As faces trocam de claro porque a luz não gira
+  const gira = !['', '-artur', '-deitada'].includes(SUF), [PX, PY] = gira ? [410.6, 213.6] : [384, 206], [c1, c2, c3] = gira ? ['#3A5055', '#2C4045', '#4A6166'] : ['#4A6166', '#3A5055', '#354A4F'];
+  const pedra = tra(PX, PY, 1), rocha = AJ.r !== undefined ? pedraMeio(AJ, QUEM) : gr((gira ? `translate(${(-.625 * AJ.d).toFixed(1)} ${(.78 * AJ.d).toFixed(1)}) translate(43 129) rotate(${AJ.g}) scale(${AJ.k}) translate(-43 -129) ` + 'translate(92.2 67.7) rotate(128.7) scale(-1 1) rotate(-128.7) translate(-92.2 -67.7) ' : '') + (gira ? 'rotate(-44.7)' : ''), pt('M-176 62L-196 -34L-120 -118L22 -136L138 -78L168 14L96 104L-60 122Z', '#243336') + pt('M-120 -118L22 -136L-14 -52L-104 -30Z', c1) + pt('M22 -136L138 -78L60 -26L-14 -52Z', c2) + pt('M-196 -34L-120 -118L-104 -30L-150 50Z', c3));
+  svg('ciclo-emocional' + SUF, W, H, sil('sp', '#2C4540', 5) + rad('esc', 900, 120, 1000, [0, '#FFFBEA'], [.35, '#E6DDBE'], [.7, '#9DB3A6'], [1, '#557A78']) + rad('br', 900, 110, 380, [0, '#FFF1C0', .8], [1, '#F7C848', 0]),
     sala(W, H, 500, '#C1D3BC', '#9DB79A', '#E3ECDF')
-    + projeta('so', gr(`scale(${E})`, pessoa(pose)) + gr(`translate(${384 - X} ${206 - Y})`, rocha), luz, { x: X, y: Y, parede: 500, longe: 75, op: .5, cor: '#1F3A3A' }) + chao(X - 4, Y, 70, -1, 30)
-    + gr(`translate(${X} ${Y}) scale(${E})`, ilumina('il', pessoa(pose), luz, { x: X, y: Y, e: E, q: pose.q, inc: pose.inc, escuro: '#23324A' }) + gr('translate(31 -76)', (re(-26, -8, 52, 36, 6, '#8A5A3C') + re(-26, 4, 52, 4, 0, '#6B4C33') + tr('M-10 -8V-15H10V-8', '#6B4C33', 4) + re(-5, 1, 10, 10, 2, '#F7C848'))))
+    + projeta('so', gr(`scale(${E})`, pessoa(pose)) + gr(`translate(${PX - X} ${PY - Y})`, rocha), luz, { x: X, y: Y, parede: 500, longe: 75, op: .5, cor: '#1F3A3A' }) + chao(X - 4, Y, 70, -1, 30)
+    + gr(`translate(${X} ${Y}) scale(${E})`, ilumina('il', pessoa(pose).replaceAll(TRES.cabelo, BENTO.cabelo), luz, { x: X, y: Y, e: E, q: pose.q, inc: pose.inc, escuro: '#23324A' }) + gr('translate(31 -76)', (re(-26, -8, 52, 36, 6, '#8A5A3C') + re(-26, 4, 52, 4, 0, '#6B4C33') + tr('M-10 -8V-15H10V-8', '#6B4C33', 4) + re(-5, 1, 10, 10, 2, '#F7C848'))))
     + gr(pedra, rocha) + mult(W, H, 'esc') + tela(W, H, 'br'));
-  recorte('homem-com-pedra-e-pasta', W, H, gr(`translate(${X} ${Y}) scale(${E})`, (pessoa(pose)) + gr('translate(31 -76)', (re(-26, -8, 52, 36, 6, '#8A5A3C') + re(-26, 4, 52, 4, 0, '#6B4C33') + tr('M-10 -8V-15H10V-8', '#6B4C33', 4) + re(-5, 1, 10, 10, 2, '#F7C848')))) + gr(pedra, rocha));
+  recorte('homem-com-pedra-e-pasta' + SUF, W, H, gr(`translate(${X} ${Y}) scale(${E})`, (pessoa(pose)) + gr('translate(31 -76)', (re(-26, -8, 52, 36, 6, '#8A5A3C') + re(-26, 4, 52, 4, 0, '#6B4C33') + tr('M-10 -8V-15H10V-8', '#6B4C33', 4) + re(-5, 1, 10, 10, 2, '#F7C848')))) + gr(pedra, rocha));
 }
 /* cem abas abertas */
 {
