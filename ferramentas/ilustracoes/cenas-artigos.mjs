@@ -212,22 +212,23 @@ for (const [QUEM, SUF] of [[BENTO, ''], [{ ...BENTO, cabelo: TRES.cabelo, corte:
 /* fim do abajur */
 /* autismo, releitura: ela corta a etiqueta que sai de dentro da camiseta, na nuca. Quem corta é o braço de trás: ele sobe por trás da cabeça e a mão aparece na nuca. A luminária fica na frente dela; a sombra das duas cai na parede de trás */
 {
-  const E = 4.3, X = 1040, Y = 1300, luz = [1452, 250, 420], p = { q: EMPE.q, inc: 0 }, N = 160, LG = 58, TORCE = 1, f = (v) => v.toFixed(1), CORTE = [816, 520];
+  const E = 4.3, X = 1040, Y = 1300, luz = [1452, 250, 420], p = { q: EMPE.q, inc: 0 }, N = 160, LG = 58, EIXO = [14, 38, 610], f = (v) => v.toFixed(1), CORTE = [816, 520];
   const curva = (cam) => { const r = []; for (const [a, b, c, d] of cam) for (let i = r.length ? 1 : 0; i <= N; i++) { const t = i / N, u = 1 - t; r.push([0, 1].map((k) => u ** 3 * a[k] + 3 * u * u * t * b[k] + 3 * u * t * t * c[k] + t ** 3 * d[k])); } return r; };
   const nor = (L, i) => { const a = L[Math.max(0, i - 1)], b = L[Math.min(L.length - 1, i + 1)], h = Math.hypot(b[0] - a[0], b[1] - a[1]); return [-(b[1] - a[1]) / h, (b[0] - a[0]) / h]; };
   const lado = (L, k) => L.map((q, i) => { const m = nor(L, i); return f(q[0] + m[0] * k) + ' ' + f(q[1] + m[1] * k); }), faixa = (L, a = -LG, b = LG) => 'M' + lado(L, a).join('L') + 'L' + lado(L, b).reverse().join('L') + 'Z';
-  const toco = curva([[[1064, 414], [984, 402], [918, 434], [804, 572]]]), solta = curva([[[822, 566], [704, 470], [650, 236], [520, 236]], [[520, 236], [350, 232], [430, 640], [250, 650]], [[250, 650], [90, 658], [90, 330], [-120, 300]]]);
+  const arco = ([x, y], de, ate, R) => Array.from({ length: N + 1 }, (_, i) => { const a = (v) => v * Math.PI / 180, t = a(de + (ate - de) * i / N); return [x - R * (Math.sin(t) - Math.sin(a(de))), y + R * (Math.cos(a(de)) - Math.cos(t))]; });
+  const toco = arco([1034, 406], EIXO[0], EIXO[1], EIXO[2]), solta = curva([[[824, 556], [706, 458], [650, 236], [520, 236]], [[520, 236], [350, 232], [430, 640], [250, 650]], [[250, 650], [90, 658], [90, 330], [-120, 300]]]);
   // os símbolos de lavagem, com o traço da mesma grossura em todos
   const T = '#8A5A5E', ic = [tr('M-28 -14L-20 20H20L28 -14', T, 7) + tr('M-26 -4Q-17 -12 -9 -4T9 -4T26 -4', T, 7), tr('M0 -24L27 20H-27Z', T, 7), tr('M-23 -23H23V23H-23Z', T, 7) + `<circle r="12" fill="none" stroke="${T}" stroke-width="7"/>`, tr('M-34 -24H34M-34 0H22M-34 24H30', T, 7), `<circle r="21" fill="none" stroke="${T}" stroke-width="7"/>` + tr('M-26 26L26 -26M-26 -26L26 26', T, 7), tr('M-28 20H28L20 -14H-6M-28 20Q-24 -2 0 -2H22', T, 7)];
   const marcas = [40, 92, 142, 196, 250, 304, 358, 412].map((i, j) => { const m = nor(solta, i); return gr(`translate(${solta[i].map(f)}) rotate(${f(Math.atan2(-m[0], m[1]) * 180 / Math.PI + 180)})`, ic[j % 6]); }).join('');
   const borda = (L) => [LG - 11, 11 - LG].map((k) => `<path d="M${lado(L, k).join('L')}" fill="none" stroke="#F2653F" stroke-width="5" stroke-dasharray="17 13"/>`).join('');
-  // a torção é de verdade: a fita tem sempre a mesma largura no espaço. O que muda é o plano dela, que gira de deitado (ang 0, na nuca) até ficar de frente (ang 90).
-  // A câmera está um pouco acima (INC), então a parte deitada ainda mostra a face de cima. As duas bordas saem da mesma conta, uma de cada lado do eixo
-  const INC = Math.sin(16 * Math.PI / 180), ini = Math.round(N * .1), ang = (i) => { const t = Math.max(0, Math.min(1, (i - ini) / (N * TORCE - ini))); return (t * t * (3 - 2 * t)) * Math.PI / 2; };
-  const bordaT = (v, d = 0) => toco.map((q, i) => { const m = nor(toco, i), a = ang(i), k = v * (LG - d); return [q[0] + k * Math.sin(a) * m[0], q[1] + k * (Math.sin(a) * m[1] - Math.cos(a) * INC)]; });
+  // a torção: a fita tem sempre a mesma largura no espaço e o plano dela gira de deitado (ang 0, na nuca, só a espessura) até de frente (ang 90, no corte).
+  // O eixo é um arco de círculo e as duas bordas são a mesma conta, espelhada nele: por isso as curvas saem limpas e simétricas
+  const ang = (i) => { const t = i / N; return t * t * (3 - 2 * t) * Math.PI / 2; };
+  const bordaT = (v, d = 0) => toco.map((q, i) => { const m = nor(toco, i), k = v * Math.hypot(d ? 0 : 3, (LG - d) * Math.sin(ang(i))); return [q[0] + k * m[0], q[1] + k * m[1]]; });
   const ptx = (L) => L.map((q) => q.map(f).join(' ')).join('L'), formaT = 'M' + ptx(bordaT(-1)) + 'L' + ptx(bordaT(1).reverse()) + 'Z';
   const mescla = (a, b, t) => '#' + [1, 3, 5].map((k) => Math.round(parseInt(a.slice(k, k + 2), 16) * (1 - t) + parseInt(b.slice(k, k + 2), 16) * t).toString(16).padStart(2, '0')).join('');
-  const [b0, b1] = [bordaT(-1), bordaT(1)], fitaT = b0.slice(1).map((_, i) => { const c = mescla('#DDA48C', '#FFF6E6', Math.sin(ang(i)) ** 1.4); return `<path d="M${ptx([b0[i], b0[i + 1], b1[i + 1], b1[i]])}Z" fill="${c}" stroke="${c}" stroke-width="2"/>`; }).join('') + [1, -1].map((v) => `<path d="M${ptx(bordaT(v, 11).reverse())}" fill="none" stroke="#F2653F" stroke-width="5" stroke-dasharray="17 13"/>`).join(''), fita = pt(faixa(solta), '#FFF6E6') + borda(solta) + marcas;
+  const [b0, b1] = [bordaT(-1), bordaT(1)], fitaT = b0.slice(1).map((_, i) => { const c = mescla('#DDA48C', '#FFF6E6', Math.sin(ang(i)) ** 1.4); return `<path d="M${ptx([b0[i], b0[i + 1], b1[i + 1], b1[i]])}Z" fill="${c}" stroke="${c}" stroke-width="2"/>`; }).join('') + [1, -1].map((v) => `<path d="M${ptx(bordaT(v, 11).slice(Math.round(N * .4)).reverse())}" fill="none" stroke="#F2653F" stroke-width="5" stroke-dasharray="17 13"/>`).join(''), fita = pt(faixa(solta), '#FFF6E6') + borda(solta) + marcas;
   const mao = [-47, -224], pose = { cor: CTA, ...EMPE, fone: '#76608F', cab: 14, bf: [3, 38, 12, 75], bt: alcanca(-8, p, mao, 39, 1) }, M = [X + mao[0] * E, Y + mao[1] * E];
   const BR = pose.bt, osso = (x, y) => f(X + (x - 8) * E) + ' ' + f(Y + (p.q - 76 + y) * E);
   // a tesoura: as duas lâminas passam por cima e por baixo da etiqueta, bem no corte
