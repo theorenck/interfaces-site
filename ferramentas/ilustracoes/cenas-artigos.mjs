@@ -142,15 +142,17 @@ cena('s-ciclo-emocional', BENTO); cena('s-ciclo-emocional-gui', EU);
   const FRENTE = [1086, 494], TRAS = [992, 452], loc = ([x, y]) => [(X - x) / E, (y - Y) / E - p.q], noChao = ([x, y]) => [(X - x) / E, (y - Y) / E];
   const pose = { cor: PAR, ...SENT, ...p, pf: [50, -58, 50, -6], pt: [40, -58, 36, -6], cab: 16, bf: alcanca(10, p, noChao(FRENTE), 39, 1), bt: alcanca(-8, p, noChao(TRAS), 39, 1) };
   const agulha = (a, b) => { const [x, y] = loc(a), [u, v] = loc(b); return tr(`M${x.toFixed(1)} ${y.toFixed(1)}L${u.toFixed(1)} ${v.toFixed(1)}`, '#FFF1D2', 3.8) + ci(x, y, 4.8, '#F2653F'); };
-  const A1 = [[1180, 464], [910, 556]], A2 = [[944, 366], [1036, 536]], naA1 = (x) => A1[0][1] + (A1[0][0] - x) * (A1[1][1] - A1[0][1]) / (A1[0][0] - A1[1][0]);
+  const A1 = [[1180, 464], [910, 556]], A2 = [[944, 366], [1036, 536]];
+  const altoDaMalha = (i) => { const k = 41.5 - i * 16.6; return [1010.0 + -0.9466 * k + 0.3225 * -8, 521.9 + 0.3225 * k + 0.9466 * -8]; };
   const BRACO = /<circle cx="[-\d.]+" cy="[-\d.]+" r="10" fill="#\w+"><\/circle><path d="[^"]+" fill="none" stroke="#\w+" stroke-width="21"/g;
   const inteira = pessoa(pose), onde = [...inteira.matchAll(BRACO)].map((m) => m.index), corte = onde[1] ?? onde[0];
   const poltronaG = re(-62, -14, 9, 16, 3, '#5E3A28') + re(30, -14, 9, 16, 3, '#5E3A28') + re(-68, -160, 42, 150, 20, '#2C4A52') + re(-60, -54, 100, 44, 14, '#39606A');
-  const nos = [[455, 262, 150, 50, 12, [640, 292, -86, 10]], [478, 236, 150, 44, 47, [640, 244, -86, -6]], [430, 292, 138, 40, 91, [612, 338, -86, 4]]].map(([a, b, r, k, s, l], i) => { const d = no(a, b, r, k, s, l), [x, y, dx, dy] = l, fx = [986, 1002, 970][i]; return `M${fx} ${(naA1(fx) - 5).toFixed(1)}C${fx - 60} ${(naA1(fx) - 70).toFixed(1)} ${x + 150} ${y - dy * 1.5 + 6} ${x} ${y}` + d.slice(d.indexOf('Q')); });
+  const nos = [[455, 262, 150, 50, 12, [640, 292, -86, 10]], [478, 236, 150, 44, 47, [640, 244, -86, -6]], [430, 292, 138, 40, 91, [612, 338, -86, 4]]].map(([a, b, r, k, s, l], i) => { const d = no(a, b, r, k, s, l), [x, y, dx, dy] = l, [fx, fy] = altoDaMalha([1, 2, 0][i]); return `M${fx.toFixed(1)} ${fy.toFixed(1)}C${(fx - 60).toFixed(1)} ${(fy - 65).toFixed(1)} ${x + 150} ${y - dy * 1.5 + 6} ${x} ${y}` + d.slice(d.indexOf('Q')); });
   const linha = (d, c) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`;
-  const ma = `M${1008 + 7} ${(naA1(1008) + 21).toFixed(1)}C1034 634 886 622 886 712C882 800 966 848 1116 850C1306 854 1446 838 1690 852`, LM = 92, faixa = (c, x = '') => `<path d="${ma}" fill="none" stroke="${c}" stroke-width="${LM}" ${x}/>`;
-  // a primeira carreira: malhas abraçando a agulha
-  const malhas = [0, 1, 2, 3, 4, 5].map((i) => { const x = 972 + i * 15.4, y = naA1(x); return tr(`M${(x - 2).toFixed(1)} ${(y - 6).toFixed(1)}l9 27`, CO[[2, 0, 1][i] ?? 0], 9); }).join('');
+  const ma = 'M1015.5 538.0L1020.0 551.3C1052.9 647.8 908 648 908 726C904 814 966 848 1116 850C1306 854 1446 838 1690 852', LM = 92, faixa = (c, x = '') => `<path d="${ma}" fill="none" stroke="${c}" stroke-width="${LM}" ${x}/>`;
+  // a primeira carreira: seis malhas em esquadro com a agulha; a primeira e a última acabam rentes aos lados da manta
+  const [U, N] = [[-0.9466, 0.3225], [0.3225, 0.9466]], meio = [1010.0, 521.9], noFio = (i) => { const k = 41.5 - i * 16.6; return [meio[0] + U[0] * k, meio[1] + U[1] * k]; };
+  const malhas = [0, 1, 2, 3, 4, 5].map((i) => { const [x, y] = noFio(i), p = (s) => (x + N[0] * s).toFixed(1) + ' ' + (y + N[1] * s).toFixed(1); return tr(`M${p(-8)}L${p(23)}`, i < 3 ? CO[[2, 0, 1][i]] : '#F08D6A', 9); }).join('');
   const T = `translate(${X} ${Y}) scale(${-E} ${E})`, corpo = inteira.slice(0, onde[0]) + (onde.length > 1 ? agulha(...A2) : '') + inteira.slice(onde[0]);
   // o braço da frente sai de novo por cima da manta; a agulha dele passa sobre a manga, e a mão fecha por cima
   const bracoF = inteira.slice(corte).match(/^<circle[^>]*><\/circle><path[^>]*><\/path>/)[0];
