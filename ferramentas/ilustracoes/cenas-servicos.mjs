@@ -61,45 +61,45 @@ cenas.psicoterapia = (inteiro, nome) => {
     + mult(F, F, 'esc') + tela(F, F, 'br'), .5);
 };
 
+/* a porta segue a régua da animação de Serviços: a pessoa em pé tem 1,70 m, e a porta, 2,10 por 1,08 m. x = onde começa o vão; e = tamanho das pessoas da cena */
+const portaDe = (x, chao, e) => { const m = 288 * e / 1.86, k = e / 1.86, l = 1.08 * m, h = 2.1 * m; return { l, moldura: [x - 20 * k, chao - h - 20 * k, l + 40 * k, h + 20 * k], d: re(x - 20 * k, chao - h - 20 * k, l + 40 * k, h + 20 * k, 5, '#F7F6EC') + re(x, chao - h, l, h, 0, '#B98A5E') + gr(tra(x + l / 2, chao - 1.5 * m, 2.5 * k), pt(FOLHA, '#F7F6EC')) + ci(x + l - 32 * k, chao - 1.02 * m, 11 * k, '#F7F6EC') }; };
+
 /* Psiquiatria: ele chega, ela acena e o convida a entrar. O enquadramento é o da Avaliação */
 cenas.psiquiatria = (s, nome) => {
-  const R = 900, Y = 986, E = 2.36, PX = 790, PL = 292, PT = 130, luz = DE_CIMA;
+  const R = 900, Y = 982, E = 2.2, porta = portaDe(698, R, E), luz = DE_CIMA;
   const v = sua((s + .35) / .95), f = v * 12.566, a = 1 - sua((v - .84) / .16), oi = sua((s - .05) / .2) * (1 - sua((s - .72) / .2)), on = Math.sin(s * 34), ap = sua((s - .72) / .22);
   const S1 = Math.sin(f) * a, C1 = Math.max(0, Math.cos(f)) * a, C2 = Math.max(0, -Math.cos(f)) * a;
   const ele = { cor: { ...DOIS, roupa: '#7F9F8A', manga: '#6C8B77', calca: '#D9C49A', calca2: '#C6AF82' }, q: -112, cab: 4 * Math.sin(s * 9) * ap, pf: [12 + S1 * 14, -58, 14 + S1 * 28, -6 - C1 * 9], pt: [-10 - S1 * 14, -58, -14 - S1 * 28, -6 - C2 * 9], bf: [6 - S1 * 12, 38, 14 - S1 * 24, 73], bt: [-8 + S1 * 12, 38, -3 + S1 * 24, 73] };
   const ela = { cor: { ...LAURA, roupa: '#FFFFFF', manga: '#ECEADC' }, q: -112, inc: 3 * oi, cab: -3 + 2 * on * oi, pf: [12, -58, 14, -6], pt: [-10, -58, -14, -6], bf: mix(mix([6, 38, 14, 75], [34, 4, 52 + 8 * on, -34], oi), [26, 26, 52, 6], ap), bt: SOLTO };
-  const o1 = { x: mix(70, 344, v), y: Y, e: E }, o2 = { x: 684, y: Y, e: E, vira: -1 }, G = { forca: .36, borda: 9, escuro: '#3A2430' };
-  // porta de verdade: 80 x 210 cm para gente de 1,75 m
-  const porta = re(PX - 22, PT - 22, PL + 44, R - PT + 22, 6, '#F7F6EC') + re(PX, PT, PL, R - PT, 0, '#B98A5E') + gr(`translate(${PX + PL / 2} 372) scale(2.4)`, pt(FOLHA, '#F7F6EC')) + ci(PX + PL - 30, 540, 11, '#F7F6EC');
+  const o1 = { x: mix(62, 318, v), y: Y, e: E }, o2 = { x: 632, y: Y, e: E, vira: -1 }, G = { forca: .36, borda: 9, escuro: '#3A2430' };
   // o vaso é o da Avaliação, com um cacto pequeno
-  const cacto = gr(tra(126, Y + 4, 3), tr('M0 -62H-15Q-20 -62 -20 -67V-76', '#6C8B77', 10) + tr('M0 -54H14Q19 -54 19 -59V-70', '#6C8B77', 10) + re(-12, -100, 24, 66, 12, PAL.SA) + [-5, 0, 5].map((x) => tr(`M${x} ${x ? -88 : -92}V-46`, '#ABBEA8', 1.6)).join('') + ci(-4, -101, 4, PAL.CO) + ci(4, -101, 4, PAL.CO) + ci(0, -104.5, 4.4, PAL.CF) + pt('M-20 -42H20L15 0H-15Z', '#D8A57F'));
+  const cacto = gr(tra(112, Y + 4, 2.8), tr('M0 -62H-15Q-20 -62 -20 -67V-76', '#6C8B77', 10) + tr('M0 -54H14Q19 -54 19 -59V-70', '#6C8B77', 10) + re(-12, -100, 24, 66, 12, PAL.SA) + [-5, 0, 5].map((x) => tr(`M${x} ${x ? -88 : -92}V-46`, '#ABBEA8', 1.6)).join('') + ci(-4, -101, 4, PAL.CO) + ci(4, -101, 4, PAL.CO) + ci(0, -104.5, 4.4, PAL.CF) + pt('M-20 -42H20L15 0H-15Z', '#D8A57F'));
   svg(nome, F, F, RS + CT + suave('#A08C92'),
-    sala(R, '#FBE7DC', '#DC9A82', '#F7F6EC') + `<g filter="url(#rs)" opacity=".16" transform="translate(0 6)">${re(PX - 22, PT - 22, PL + 44, R - PT + 18, 6, '#000')}</g>` + porta
+    sala(R, '#FBE7DC', '#DC9A82', '#F7F6EC') + `<g filter="url(#rs)" opacity=".16" transform="translate(0 6)">${re(...porta.moldura, 5, '#000')}</g>` + porta.d
     + sombra('s1', ele, luz, { ...o1, parede: R, ...LEVE, cor: '#4A2630' }) + sombra('s2', ela, luz, { ...o2, parede: R, ...LEVE, cor: '#4A2630' })
-    + chaoS([126, Y + 2, 150], [o1.x + 6, Y + 4, 180], [674, Y + 4, 160]) + acende('va', cacto, [126, 840], luz, 14, .13, '#3A2430') + gente('g1', ele, luz, { ...o1, ...G }) + gente('g2', ela, luz, { ...o2, ...G })
+    + chaoS([112, Y + 2, 140], [o1.x + 6, Y + 4, 168], [623, Y + 4, 150]) + acende('va', cacto, [112, 840], luz, 14, .13, '#3A2430') + gente('g1', ele, luz, { ...o1, ...G }) + gente('g2', ela, luz, { ...o2, ...G })
     + mult(F, F, 'esc') + tela(F, F, 'br'), .5);
 };
 
 /* Avaliação: a conversa na entrada, com o sol da janela atravessando a parede. Uma pergunta com as mãos, a outra escuta e acena que sim */
 cenas['avaliacao-neuropsicologica'] = (s, nome) => {
   SUAVE = false;
-  const R = 900, Y = 986, E = 2.36, PX = 768, PL = 300, PT = 300, luz = [-60, 120, 420];
+  const R = 900, Y = 982, E = 2.2, porta = portaDe(698, R, E), luz = [-60, 120, 420];
   const ANA = { pele: '#F0C8A8', pele2: '#D8A57F', cabelo: '#D6AE62', corte: 'rabo', roupa: '#3E565A', manga: '#344A4E', calca: '#F3E3BE', calca2: '#D9C49A', calcado: 'tira', sapato: '#243336', sapato2: '#1E1F22' };
   const pe = { q: -112, pf: [12, -58, 14, -6], pt: [-10, -58, -14, -6] };
   const g0 = s * 15, viva = 1 - sua((s - .72) / .2), sim = (1 - Math.cos(lim((s - .5) / .36) * 12.566)) / 2 * 11, fala = sua((s - .03) / .13);
   const lu = { cor: LUANA, ...pe, inc: 2, cab: -3 + 2 * Math.sin(g0) * viva, bf: [24, 26 + 2 * Math.sin(g0) * viva, 50 + 2 * Math.cos(g0) * viva, 2 + 6 * Math.sin(g0) * viva], bt: SOLTO }, an = { cor: ANA, ...pe, inc: 3, cab: 3 + sim, bf: [-14, 34, -40, 52], bt: [24, 30, 46, 20] };
-  const o1 = { x: 356, y: Y, e: E }, o2 = { x: 690, y: Y, e: E, vira: -1 };
-  const porta = re(PX - 22, PT - 22, PL + 44, R - PT + 22, 6, '#F7F6EC') + re(PX, PT, PL, R - PT, 0, '#B98A5E') + gr(`translate(${PX + PL / 2 + 14} 470) scale(2.2)`, pt(FOLHA, '#F7F6EC')) + ci(PX + PL - 28, 640, 10, '#F7F6EC');
+  const o1 = { x: 324, y: Y, e: E }, o2 = { x: 636, y: Y, e: E, vira: -1 };
   // o vão da janela na parede: quatro vidros, inclinados pelo sol
-  const jan = [[0, 0], [1, 0], [0, 1], [1, 1]].map(([i, j]) => { const x = 210 + i * 250, y = 96 + j * 292 + i * 64; return `M${x} ${y}l226 58v264l-226 -58Z`; }).join('');
+  const jan = [[0, 0], [1, 0], [0, 1], [1, 1]].map(([i, j]) => { const x = 184 + i * 250, y = 96 + j * 292 + i * 64; return `M${x} ${y}l226 58v264l-226 -58Z`; }).join('');
   const balao = `M470 206H664A30 30 0 0 1 694 236V276A30 30 0 0 1 664 306H440V236A30 30 0 0 1 470 206Z`;
   svg(nome, F, F, RS + CT + rad('esc', 380, 400, 1050, [0, '#FFF8E8'], [.38, '#F8ECD0'], [.62, '#B9BBA8'], [.84, '#6B827E'], [1, '#314A4C']) + rad('br', 330, 330, 640, [0, '#FFF0BE', .26], [.45, '#F7D98A', .12], [1, '#F7C848', 0]),
-    sala(R, '#C9D9C6', '#7F9F8A', '#E6EFE2') + porta + `<path d="${jan}" fill="#FFF1C4" opacity=".85" filter="url(#b4)"/>`
+    sala(R, '#C9D9C6', '#7F9F8A', '#E6EFE2') + porta.d + `<path d="${jan}" fill="#FFF1C4" opacity=".85" filter="url(#b4)"/>`
     + sombra('s1', lu, luz, { ...o1, parede: R, longe: 70, op: .42 }) + sombra('s2', an, luz, { ...o2, parede: R, longe: 70, op: .42 })
-    + chaoS([130, Y + 2, 150], [366, Y + 4, 170], [690, Y + 4, 170])
-    + acende('va', vaso(126, Y + 4, 3, '#D8A57F'), [126, 780], luz, 18, .45, '#16302C')
+    + chaoS([116, Y + 2, 140], [333, Y + 4, 158], [636, Y + 4, 158])
+    + acende('va', vaso(112, Y + 4, 2.8, '#D8A57F'), [112, 780], luz, 18, .45, '#16302C')
     + gente('g1', lu, luz, { ...o1, forca: .56 }) + gente('g2', an, luz, { ...o2, forca: .56 })
-    + mult(F, F, 'esc') + tela(F, F, 'br') + `<g opacity="${lim(fala * 1.6)}" transform="translate(440 306) scale(${.3 + .7 * fala}) translate(-440 -306)">` + pt(balao, '#FFFBEE') + re(476, 234, 150 * sua((s - .12) / .2), 11, 5.5, '#B9BDAE') + re(476, 266, 98 * sua((s - .3) / .16), 11, 5.5, '#B9BDAE') + '</g>', .55);
+    + mult(F, F, 'esc') + tela(F, F, 'br') + `<g opacity="${lim(fala * 1.6)}" transform="translate(402 342) scale(${.3 + .7 * fala}) translate(-440 -306)">` + pt(balao, '#FFFBEE') + re(476, 234, 150 * sua((s - .12) / .2), 11, 5.5, '#B9BDAE') + re(476, 266, 98 * sua((s - .3) / .16), 11, 5.5, '#B9BDAE') + '</g>', .55);
   SUAVE = true;
 };
 
