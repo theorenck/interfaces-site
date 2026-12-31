@@ -9,6 +9,7 @@ export const PERMANENTES = {
   ...para('/servicos', '/serviços'),
   ...para('/avaliacao-neuropsicologica', '/avaliação-psicológica-e-neuropsicológica'),
   ...para('/psiquiatria', '/atendimento-psiquiátrico'),
+  ...para('/tutoria-tdah', '/tutoria'),
   ...para('/psicoterapia', '/psicoterapia-tcc', '/psicoterapia-presencial', '/psicoterapia-online', '/clínica-online', '/clinica-de-psicologia',
     '/cópia-interfaces-psicoterapia-tcc', '/interfaces-psicoterapia-tcc-google', '/cópia-interfaces-clínica-de-psicol', '/cópia-interfaces-clínica-de-psicol-1', '/lp-backup-v1'),
   ...para('/blog', '/blog/categories/produtividade', '/blog/categories/terapia-do-esquema', '/blog/categories/procrastinação', '/blog/categories/tdah', '/blog/categories/espectro-autista-tea', '/blog/categories/altas-habilidades'),
