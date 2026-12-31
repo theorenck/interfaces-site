@@ -5,7 +5,7 @@
 const GA = 'G-RD2495CHTM', ADS = 'AW-16657376009', META = '726176503072055';
 const SITE = 'https://www.interfacespsi.com.br', CHAVE = 'ifx-aceite';
 const valendo = location.origin === SITE;
-const SERVICOS = { '/': 'inicio', '/servicos': 'servicos', '/centrodetdahadulto': 'tdah-adulto', '/avaliacao-neuropsicologica': 'avaliacao', '/psiquiatria': 'psiquiatria', '/psicoterapia': 'psicoterapia', '/tutoria-tdah': 'tutoria', '/equipe': 'equipe', '/quem-somos': 'quem-somos', '/contato': 'contato' };
+const SERVICOS = { '/': 'inicio', '/servicos': 'servicos', '/centrodetdahadulto': 'tdah-adulto', '/avaliacao-neuropsicologica': 'avaliacao', '/psiquiatria': 'psiquiatria', '/psicoterapia': 'psicoterapia', '/tutoria-tdah': 'tutoria', '/equipe': 'equipe', '/quem-somos': 'quem-somos', '/contato': 'contato', '/avaliacao-tdah-adultos': 'guia-tdah', '/avaliacao-autismo-adultos': 'guia-autismo', '/como-funciona-avaliacao-neuropsicologica': 'guia-etapas', '/psicologo-neuropsicologo-ou-psiquiatra': 'guia-quem-procurar' };
 const pagina = SERVICOS[location.pathname] || (/^\/(blog|post\/)/.test(location.pathname) ? 'blog' : 'outra');
 const le = () => { try { return localStorage.getItem(CHAVE); } catch { return null; } };
 const guarda = (v) => { try { localStorage.setItem(CHAVE, v); } catch { /* navegação privada: pergunta de novo na próxima página */ } };

@@ -30,3 +30,5 @@ Com o apoio certo, é possível desenvolver foco, estrutura e clareza para alcan
 Na Clínica Interfaces, atendemos adultos e jovens adultos que querem viver com mais autonomia.
 
 📍 Online para todo o Brasil ou presencial em Porto Alegre-RS.
+
+Ainda não tem diagnóstico? [Veja como é a avaliação de TDAH em adultos](/avaliacao-tdah-adultos).

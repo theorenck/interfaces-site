@@ -86,6 +86,8 @@ TDAH e TEA têm impacto profundo na vida de quem convive com essas condições e
 
 Na **Clínica Interfaces**, trabalhamos com uma equipe preparada. Nossa proposta é entender a pessoa como um todo, não só os sintomas, e oferecer um acompanhamento baseado em ciência, acolhimento e individualidade.
 
+Ficou na dúvida entre os dois? Veja como se investiga [TDAH](/avaliacao-tdah-adultos) e [autismo](/avaliacao-autismo-adultos) em adultos.
+
 ***Referências:***
 
 *Barlow, D. H. (Org.), & Marques da Rosa, A. C. S. (Trad.). (2022). Manual clínico dos transtornos psicológicos: Tratamento passo a passo (6ª ed.). Artmed.*

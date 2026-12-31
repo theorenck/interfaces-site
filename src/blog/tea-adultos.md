@@ -44,3 +44,5 @@ Na Clínica Interfaces, a psicoterapia é um espaço de escuta, reconhecimento e
 📲 Conheça nosso trabalho com adultos e jovens adultos.
 
 🟠 Atendimentos presenciais em Porto Alegre ou online, com acolhimento e responsabilidade.
+
+Se você se reconheceu aqui, [veja como é a avaliação de autismo em adultos](/avaliacao-autismo-adultos).

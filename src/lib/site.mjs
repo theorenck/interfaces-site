@@ -31,6 +31,18 @@ export const PAGINAS = {
   contato: { rota: '/contato', nome: 'Contato',
     titulo: 'Contato e como chegar | Interfaces, Menino Deus, Porto Alegre',
     descricao: 'Fale com a Interfaces pelo WhatsApp (51) 99211-9358 ou veja como chegar: Av. Getúlio Vargas, 1151, salas 1101 e 1102, Menino Deus, Porto Alegre.' },
+  'avaliacao-tdah-adultos': { rota: '/avaliacao-tdah-adultos', nome: 'Avaliação de TDAH em adultos',
+    titulo: 'Avaliação de TDAH em adultos: como é feita | Interfaces',
+    descricao: 'Como se investiga o TDAH em adultos, o que pode ser confundido com ele e quem faz o diagnóstico. Online ou em Porto Alegre.' },
+  'avaliacao-autismo-adultos': { rota: '/avaliacao-autismo-adultos', nome: 'Avaliação de autismo em adultos',
+    titulo: 'Avaliação de autismo em adultos: como é feita | Interfaces',
+    descricao: 'Como se investiga o autismo (TEA) em adultos, por que o diagnóstico pode demorar e para que serve o laudo. Online ou em Porto Alegre.' },
+  'como-funciona-avaliacao-neuropsicologica': { rota: '/como-funciona-avaliacao-neuropsicologica', nome: 'Como funciona a avaliação',
+    titulo: 'Como funciona a avaliação neuropsicológica, passo a passo | Interfaces',
+    descricao: 'Da primeira conversa ao laudo: o que acontece em cada etapa, como são os testes, quanto tempo leva e como se preparar.' },
+  'psicologo-neuropsicologo-ou-psiquiatra': { rota: '/psicologo-neuropsicologo-ou-psiquiatra', nome: 'Psicólogo, neuropsicólogo ou psiquiatra',
+    titulo: 'Psicólogo, neuropsicólogo ou psiquiatra: quem procurar? | Interfaces',
+    descricao: 'A diferença entre psicólogo, neuropsicólogo e psiquiatra, o que cada um faz e por onde começar em cada situação.' },
 };
 export const CLINICA = {
   '@type': ['MedicalClinic', 'LocalBusiness'], '@id': SITE + '/#clinica',
