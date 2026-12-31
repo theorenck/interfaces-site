@@ -46,7 +46,7 @@ export const CLINICA = {
   sameAs: ['https://www.instagram.com/interfacespsi/', 'https://www.facebook.com/interfacespsi/', 'https://br.linkedin.com/company/interfacespsi'],
 };
 export const apelido = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const limpa = (h) => h.replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<!--.*?-->/g, '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+const limpa = (h) => h.replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<!--.*?-->/g, '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').replace(/ ([,.:;?!])/g, '$1').trim();
 
 export function perguntas(html) {
   // <details> das perguntas frequentes que já estão visíveis na página
