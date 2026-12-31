@@ -11,6 +11,8 @@ const rotas = (s) => s
 export const arrumaScript = rotas;
 export function arruma(h) {
   h = rotas(h).replace(/\s*(<br\s*\/?>)?\s*\[Diretor técnico médico[^\]]*\]/g, '');
+  // conversa do WhatsApp abre em outra aba: a pessoa não perde a página
+  h = h.replace(/<a\b(?=[^>]*href="https:\/\/wa\.me\/)(?![^>]*\btarget=)/g, '<a target="_blank" rel="noopener"');
   return h.replace(/<img\b[^>]*>/g, (t) => {
     const m = t.match(/src="\/img\/([0-9a-f]{32})\.webp"/);
     const logo = LOGOS[t.match(/src="\/img\/(logo-[a-z]+)\.svg"/)?.[1]];
