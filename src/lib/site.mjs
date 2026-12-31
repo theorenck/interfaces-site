@@ -21,7 +21,7 @@ export const PAGINAS = {
     descricao: 'Avaliação, psiquiatra, psicoterapia e tutoria para TDAH em adultos, com uma equipe que trabalha junta. Online para todo o Brasil ou em Porto Alegre.' },
   psiquiatria: { rota: '/psiquiatria', nome: 'Psiquiatria', servico: 'Consulta com psiquiatra',
     titulo: 'Psiquiatra em Porto Alegre e online | Interfaces',
-    descricao: 'Será que é caso de psiquiatra? Entenda como são a avaliação psiquiátrica e o acompanhamento, com ou sem remédio. Atendimento em Porto Alegre e online.' },
+    descricao: 'Será que é caso de psiquiatra? Entenda como são a avaliação psiquiátrica e o acompanhamento, com ou sem medicação. Atendimento em Porto Alegre e online.' },
   equipe: { rota: '/equipe', nome: 'Equipe',
     titulo: 'Equipe de psicólogos, neuropsicólogos e psiquiatra | Interfaces',
     descricao: 'Conheça os psicólogos, neuropsicólogos e a psiquiatra da Interfaces, em Porto Alegre e online: formação, abordagem e como cada um atende.' },
