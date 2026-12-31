@@ -619,8 +619,8 @@ const EA = 0.95;
 function abre(P0, q) {
 const P = P0 <= 4.4 ? P0 : Math.max(4.4, P0 - EA), cv = lim((P0 - 4.4) / EA);
 const F = q.fino, W = q.larg / Math.min(q.alt / 818, q.larg / 1240, 1.0375), D = F ? 1040 : Math.max(1590, W + 180), xM0 = D + 1010, xG = xM0 - CH * 1.27, xB = xM0 + CH * 1.27, cA = camAna(q, xM0);
-let c, planta = true; const v3 = U(P, 3.7, 4.36);
-if (F) { const g = altGotas(q), a = semPorta(q, emPe(q, 929, 440, 312, q.th[0] + 8, 26)), b = semPorta(q, emPe(q, 929, 440, 352, q.th[1] + g, 24)), p = emPe(q, 1078, 610, 226, 40, 60, 0.12), d = emPe(q, xM0, 580, 196, q.th[2] + 8, 26); planta = [a, b].every((f) => { const e = f[0] - f[3] / f[1]; return e < 628 || e > 752; }) && q.alt >= 600; c = vai(vai(vai(vai(a, b, U(P, 0.42, 0.62)), p, U(P, 2.06, 2.34)), d, v3), cA, U(P, 5.4, 5.72)); }
+let c, planta = true, vaso = [690, 1.32]; const v3 = U(P, 3.7, 4.36);
+if (F) { const g = altGotas(q), a = semPorta(q, emPe(q, 929, 440, 312, q.th[0] + 8, 26)), b = semPorta(q, emPe(q, 929, 440, 352, q.th[1] + g, 24)), p = emPe(q, 1078, 610, 226, 40, 60, 0.12), d = emPe(q, xM0, 580, 196, q.th[2] + 8, 26); const e0 = Math.max(...[a, b].map((f) => f[0] - f[3] / f[1])); /* o vaso cabe inteiro entre a beira da tela e a Luana */ if (e0 > 628) vaso = [Math.min(e0 + 54, 730), 1]; planta = q.alt >= 600; c = vai(vai(vai(vai(a, b, U(P, 0.42, 0.62)), p, U(P, 2.06, 2.34)), d, v3), cA, U(P, 5.4, 5.72)); }
 else c = vai(larga(q, 1000), cA, v3);
 /* Luana: pergunta com um balão, acompanha as gotas, aprova e entra atrás da Ana */
 const S = 1.2, fl = 1 - U(P, 0.2, 0.32), bl = 1 - U(P, 0.18, 0.3), g0 = P * 26, alto = U(P, 0.7, 0.84) * (1 - U(P, 1.86, 1.98));
@@ -640,7 +640,7 @@ const poe = (cor, x, zz, o) => { const e = entra(x) * (P > 3.2 ? 1 : 0), s = mix
 /* a Ana já está diante da porta: o passo para dentro começa com o primeiro passo dela */
 const eA = P > 3.2 ? U(xa, 1236, 1282) : 0, anaD = xa > 1466 ? '' : gr('translate(' + n(xa - 30 * eA * (1 - and2)) + ' ' + n(mix(700, 649, eA)) + ') scale(' + Math.round(mix(S, 1.12, eA) * z * 1000) / 1000 + ' ' + n(mix(S, 1.12, eA) * 100) / 100 + ')', pessoa({ cor: ANA, esp: z < 0, ...an }));
 const luD = poe(LUANA, xl, 1, lu), dA = eA >= 1, dL = entra(xl) >= 1;
-let m = parede('#E6EFE2', '#C0D2BC', '#F7F6EC') + (!planta ? '' : vasoChao(690, 700, 1.32, '#D8A57F')) + portaAbre(abrindo, (dA ? anaD : '') + (dL ? luD : ''));
+let m = parede('#E6EFE2', '#C0D2BC', '#F7F6EC') + (!planta ? '' : vasoChao(vaso[0], 700, vaso[1], '#D8A57F')) + portaAbre(abrindo, (dA ? anaD : '') + (dL ? luD : ''));
 if (P > 3.6) m += (F ? '' : gr('translate(' + (xB + 70) + ' 318) scale(1.1)', quadroPaisagem)) + (F || q.semArmario ? '' : vasoChao(xM0 - 397 / ZA, 662, 0.95, '#D8A57F'));
 m += (dL ? '' : luD) + (dA ? '' : anaD) + balA(889, 366, 120, 50, -1, '#FFFFFF', '#CDD0C0', [76, 50], bl);
 /* anamnese: o Gui conta com as duas mãos; o Bento escuta e só depois anota */
