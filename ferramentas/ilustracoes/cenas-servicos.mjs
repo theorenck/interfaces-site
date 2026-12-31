@@ -70,7 +70,7 @@ cenas.psiquiatria = (s, nome) => {
   const v = sua((s + .35) / .95), f = v * 12.566, a = 1 - sua((v - .84) / .16), oi = sua((s - .05) / .2) * (1 - sua((s - .72) / .2)), on = Math.sin(s * 34), ap = sua((s - .72) / .22);
   const S1 = Math.sin(f) * a, C1 = Math.max(0, Math.cos(f)) * a, C2 = Math.max(0, -Math.cos(f)) * a;
   const ele = { cor: { ...DOIS, roupa: '#7F9F8A', manga: '#6C8B77', calca: '#D9C49A', calca2: '#C6AF82' }, q: -112, cab: 4 * Math.sin(s * 9) * ap, pf: [12 + S1 * 14, -58, 14 + S1 * 28, -6 - C1 * 9], pt: [-10 - S1 * 14, -58, -14 - S1 * 28, -6 - C2 * 9], bf: [6 - S1 * 12, 38, 14 - S1 * 24, 73], bt: [-8 + S1 * 12, 38, -3 + S1 * 24, 73] };
-  const ela = { cor: { ...LAURA, roupa: '#FFFFFF', manga: '#ECEADC' }, q: -112, inc: 3 * oi, cab: -3 + 2 * on * oi, pf: [12, -58, 14, -6], pt: [-10, -58, -14, -6], bf: mix(mix([6, 38, 14, 75], [34, 4, 52 + 8 * on, -34], oi), [26, 26, 52, 6], ap), bt: SOLTO };
+  const ela = { cor: LAURA, q: -112, inc: 3 * oi, cab: -3 + 2 * on * oi, pf: [12, -58, 14, -6], pt: [-10, -58, -14, -6], bf: mix(mix([6, 38, 14, 75], [34, 4, 52 + 8 * on, -34], oi), [26, 26, 52, 6], ap), bt: SOLTO };
   const o1 = { x: mix(62, 318, v), y: Y, e: E }, o2 = { x: 632, y: Y, e: E, vira: -1 }, G = { forca: .36, borda: 9, escuro: '#3A2430' };
   // o vaso é o da Avaliação, com um cacto pequeno
   const cacto = gr(tra(112, Y + 4, 2.8), tr('M0 -62H-15Q-20 -62 -20 -67V-76', '#6C8B77', 10) + tr('M0 -54H14Q19 -54 19 -59V-70', '#6C8B77', 10) + re(-12, -100, 24, 66, 12, PAL.SA) + [-5, 0, 5].map((x) => tr(`M${x} ${x ? -88 : -92}V-46`, '#ABBEA8', 1.6)).join('') + ci(-4, -101, 4, PAL.CO) + ci(4, -101, 4, PAL.CO) + ci(0, -104.5, 4.4, PAL.CF) + pt('M-20 -42H20L15 0H-15Z', '#D8A57F'));
