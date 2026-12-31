@@ -23,7 +23,7 @@ const { post, outros } = Astro.props, d = post.data, rota = '/post/' + encodeURI
 const dia = (x) => new Date(x + 'T12:00Z').toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
 const minutos = (p) => Math.max(1, Math.round(p.body.split(/\s+/).length / 200));
 const capa = capaDe(post.id), escura = capa.cor === '#243336';
-const partilha = existsSync(`public/blog/${post.id}.jpg`) ? versao(`/blog/${post.id}.jpg`) : '/img/compartilhar.jpg';
+const partilha = existsSync(`public/blog/${post.id}.jpg`) ? versao(`/blog/${post.id}.jpg`) : '/img/compartilhar-logo.jpg';
 // título longo com dois-pontos ou pergunta: a primeira parte é o título, o resto vira a linha de apoio
 const corte = d.titulo.length > 70 && d.titulo.match(/^(.{12,}?(?::|\?))\s+(.+)$/);
 const nome = corte ? corte[1].replace(/:$/, '') : d.titulo, apoio = corte ? corte[2].charAt(0).toUpperCase() + corte[2].slice(1) : '';

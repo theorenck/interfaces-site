@@ -36,7 +36,7 @@ export const CLINICA = {
   '@type': ['MedicalClinic', 'LocalBusiness'], '@id': SITE + '/#clinica',
   name: 'Interfaces Clínica de Psicologia', alternateName: 'Interfaces', url: SITE + '/',
   description: 'Clínica multidisciplinar de saúde mental, com psicoterapia, avaliação neuropsicológica e psiquiatria.',
-  logo: SITE + '/img/logo-interfaces.svg', image: SITE + '/img/compartilhar.jpg',
+  logo: SITE + '/img/logo-interfaces.svg', image: SITE + '/img/compartilhar-logo.jpg',
   telephone: '+55 51 99211-9358', foundingDate: '2021', medicalSpecialty: 'https://schema.org/Psychiatric',
   address: { '@type': 'PostalAddress', streetAddress: 'Av. Getúlio Vargas, 1151, salas 1101 e 1102, Menino Deus', addressLocality: 'Porto Alegre', addressRegion: 'RS', postalCode: '90150-005', addressCountry: 'BR' },
   areaServed: [{ '@type': 'City', name: 'Porto Alegre' }, { '@type': 'Country', name: 'Brasil' }],
