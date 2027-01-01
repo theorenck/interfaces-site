@@ -28,7 +28,7 @@ const recorte = (z, cx, base) => [(x) => (x - cx) * z + F / 2, (y) => (y - 656) 
 const portaDe = (x, chao, e) => { const m = 288 * e / 1.86, k = e / 1.86, l = 1.08 * m, h = 2.1 * m; return { l, moldura: [x - 20 * k, chao - h - 20 * k, l + 40 * k, h + 20 * k], d: re(x - 20 * k, chao - h - 20 * k, l + 40 * k, h + 20 * k, 5, '#F7F6EC') + re(x, chao - h, l, h, 0, '#B98A5E') + gr(tra(x + l / 2, chao - 1.5 * m, 2.5 * k), pt(FOLHA, '#F7F6EC')) + ci(x + l - 32 * k, chao - 1.02 * m, 11 * k, '#F7F6EC') }; };
 
 
-const RX = ['#76608F', '#634E7C'], AM = ['#F7C848', '#E2AE2C'], AZ = ['#5B8CA8', '#4C7A95'], VD = ['#7F9F8A', '#6C8B77'], G = { forca: .36, borda: 9 };
+const RX = ['#76608F', '#634E7C'], AM = ['#FFC938', '#E2AE2C'], AZ = ['#5B8CA8', '#4C7A95'], VD = ['#7F9F8A', '#6C8B77'], G = { forca: .36, borda: 9 };
 const prancha = gr(tra(52, -44, 1, 10), re(-25, -33, 50, 66, 5, '#8A5A3C') + re(-20, -26, 40, 54, 2, PAL.BR) + re(-10, -38, 20, 9, 3, PAL.PE) + [1, .8, .94, .6].map((l, i) => re(-14, -17 + i * 9, 28 * l, 3.6, 1.8, '#CDD0C0')).join(''));
 const JADE = { ...P.EU, roupa: '#5B8CA8', manga: '#4C7A95' };
 
@@ -58,7 +58,7 @@ cenas.tdah = (nome) => {
 /* Autismo: a história inteira na parede, da infância até hoje, e alguém que olha junto */
 cenas.autismo = (nome) => {
   const R = 900, Y = 982, E = 2.2, luz = DE_CIMA, D3 = P.CTA, pe = { q: -112, pf: [12, -58, 14, -6], pt: [-10, -58, -14, -6] };
-  const ela = { cor: { ...D3, roupa: '#F7C848', manga: '#E2AE2C' }, ...pe, inc: 0, cab: -8, bf: [28, 10, 56, -34], bt: SOLTO }, ele = { cor: BENTO, ...pe, inc: 1, cab: -5, bf: [12, 38, 29, 52], bt: [20, 34, 60, 30], frente: prancha };
+  const ela = { cor: { ...D3, roupa: '#FFC938', manga: '#E2AE2C' }, ...pe, inc: 0, cab: -8, bf: [28, 10, 56, -34], bt: SOLTO }, ele = { cor: BENTO, ...pe, inc: 1, cab: -5, bf: [12, 38, 29, 52], bt: [20, 34, 60, 30], frente: prancha };
   const o1 = { x: 262, y: Y, e: E }, o2 = { x: 790, y: Y, e: E, vira: -1 }, g = { ...G, escuro: '#2C2440' };
   const q = (x, y, w, h, m, f, d, r = 0) => rente(gr(`translate(${x} ${y}) rotate(${r})`, re(-w / 2, -h / 2, w, h, 12, m) + re(-w / 2 + 13, -h / 2 + 13, w - 26, h - 26, 5, f) + d), 0, 10, .26);
   const mini = (id, w, h, s, dx, cor) => `<clipPath id="${id}"><rect x="${-w / 2 + 13}" y="${-h / 2 + 13}" width="${w - 26}" height="${h - 26}" rx="5"/></clipPath><g clip-path="url(#${id})">${gr(`translate(${dx} ${h / 2 + 128 * s}) scale(${s})`, pessoa({ cor }))}</g>`;
@@ -75,13 +75,13 @@ cenas.autismo = (nome) => {
 /* Como funciona: a mesa, os cubos e, na parede, as etapas acendendo até o laudo */
 cenas.etapas = (nome) => {
   const B = 2.3, X = 560, Y = 982, R = 860, D = 290, luz = DE_CIMA;
-  const c1 = { cor: LUANA, ...SENT, inc: 4, cab: 8, bf: [30, 22, 66, 18], bt: [26, 28, 56, 24] }, c2 = { cor: { ...P.EU, roupa: '#FC7E5B', manga: '#F2653F' }, ...SENT, inc: 3, cab: 5, bf: [26, 26, 58, 22], bt: [22, 30, 50, 26] };
+  const c1 = { cor: LUANA, ...SENT, inc: 4, cab: 8, bf: [30, 22, 66, 18], bt: [26, 28, 56, 24] }, c2 = { cor: { ...P.EU, roupa: '#FF7F59', manga: '#F2653F' }, ...SENT, inc: 3, cab: 5, bf: [26, 26, 58, 22], bt: [22, 30, 50, 26] };
   const o1 = { x: X - D, y: Y, e: B }, o2 = { x: X + D, y: Y, e: B, vira: -1 }, g = { ...G, escuro: '#16303A' };
   const cad = (l) => gr(`translate(${X + l * D} ${Y}) scale(${-l * B} ${B})`, re(-34, -50, 8, 50, 3, '#8A5A3C') + re(22, -50, 8, 50, 3, '#8A5A3C') + re(-40, -58, 76, 12, 6, '#B98A5E') + re(-42, -140, 11, 88, 5.5, '#B98A5E'));
   const T = Y - 92 * B, mesa = re(X - 210, T, 420, 24, 12, '#B98A5E') + re(X - 172, T + 20, 22, Y - T - 20, 8, '#8A5A3C') + re(X + 150, T + 20, 22, Y - T - 20, 8, '#8A5A3C');
   const cu = (x, y, c) => re(x, y, 44, 44, 6, c), cor2 = (x, y, a, b) => re(x, y, 44, 44, 6, a) + pt(`M${x + 5} ${y + 44}H${x + 38}Q${x + 44} ${y + 44} ${x + 44} ${y + 38}V${y + 5}Z`, b);
   const cubos = cu(X - 68, T - 44, PAL.CF) + cor2(X - 22, T - 44, PAL.BR, PAL.CF) + cu(X + 24, T - 44, PAL.BR) + cor2(X - 45, T - 90, PAL.CF, PAL.BR) + cu(X + 1, T - 90, PAL.CF);
-  const E5 = [[170, 392, '#FC7E5B'], [350, 268, '#F7C848'], [560, 214, '#7F9F8A'], [770, 268, '#76608F']], lx = 950, ly = 372;
+  const E5 = [[170, 392, '#FF7F59'], [350, 268, '#FFC938'], [560, 214, '#7F9F8A'], [770, 268, '#76608F']], lx = 950, ly = 372;
   const ic = [re(-24, -15, 48, 30, 10, PAL.BR) + pt('M-12 12L-16 26L2 13Z', PAL.BR), re(-20, -20, 18, 18, 4, PAL.PE) + re(3, -20, 18, 18, 4, PAL.PE) + re(-20, 3, 18, 18, 4, PAL.PE) + tr('M7 12L11 17L20 6', PAL.PE, 5), tr('M-20 -12H20M-20 1H14M-20 14H18', PAL.BR, 6), tr('M-18 14L-4 0L6 8L20 -12', PAL.BR, 6)];
   const passo = E5.map(([x, y, c], i) => rente(gr(tra(x, y, 2.5), pt(FOLHA, c)) + gr(`translate(${x} ${y})`, ic[i]), 0, 8, .24)).join('');
   const laudo = rente(gr(`translate(${lx} ${ly}) rotate(5)`, re(-56, -72, 112, 144, 10, PAL.BR) + ci(-28, -42, 12, PAL.CO) + re(-6, -47, 44, 9, 4.5, '#B9BDAE') + [0, 1, 2, 3].map((i) => re(-38, -14 + i * 19, [76, 64, 72, 44][i], 8, 4, '#D1DDDF')).join('')), 0, 10, .28);
@@ -89,7 +89,7 @@ cenas.etapas = (nome) => {
   svg(nome, F, F, RS + CT + suave('#7E93A2'),
     sala(R, '#BCD3DC', '#6F97A8', '#DFEAF1') + tri + passo + laudo
     + sombra('s1', c1, luz, { ...o1, parede: R, ...LEVE, cor: '#0F1E2B' }) + sombra('s2', c2, luz, { ...o2, parede: R, ...LEVE, cor: '#0F1E2B' })
-    + el(X, Y + 14, 470, 34, '#F7C848') + el(X, Y + 14, 424, 25, '#FBE3A0') + chaoS([X - D, Y + 8, 220], [X + D, Y + 8, 220], [X, Y + 8, 380, 12])
+    + el(X, Y + 14, 470, 34, '#FFC938') + el(X, Y + 14, 424, 25, '#FBE3A0') + chaoS([X - D, Y + 8, 220], [X + D, Y + 8, 220], [X, Y + 8, 380, 12])
     + acende('c1', cad(-1), [X - D, 800], luz, 10, .24, '#16303A') + acende('c2', cad(1), [X + D, 800], luz, 10, .24, '#16303A')
     + gente('g2', c2, luz, { ...o2, ...g }) + gente('g1', c1, luz, { ...o1, ...g }) + acende('ms', mesa + cubos, [X, T], luz, 10, .2, '#4A2A20')
     + mult(F, F, 'esc') + tela(F, F, 'br'), .5);
@@ -101,8 +101,8 @@ cenas.portas = (nome) => {
   const R = 790, Y = 1054, E = 2.2, luz = DE_CIMA, m = 198, W = 1.08 * m, H = 2.1 * m;
   const pes = { cor: { ...DOIS, roupa: '#5B8CA8', manga: '#4C7A95', calca: '#D9C49A', calca2: '#C6AF82' }, q: -112, cab: -6, inc: 0, pf: [12, -58, 14, -6], pt: [-10, -58, -14, -6], bf: [22, 30, 16, -14], bt: SOLTO };
   const o = { x: 168, y: Y, e: E }, g = { ...G, escuro: '#3A3020' };
-  const ic = [re(-30, -24, 46, 32, 11, '#FC7E5B') + pt('M-20 4L-24 19L-6 6Z', '#FC7E5B') + re(-6, -6, 40, 28, 10, '#243336') + pt('M22 18L28 32L10 20Z', '#243336'),
-    re(-28, -28, 25, 25, 5, '#76608F') + re(3, -28, 25, 25, 5, '#F7C848') + re(-28, 3, 25, 25, 5, '#F7C848') + re(3, 3, 25, 25, 5, '#76608F'),
+  const ic = [re(-30, -24, 46, 32, 11, '#FF7F59') + pt('M-20 4L-24 19L-6 6Z', '#FF7F59') + re(-6, -6, 40, 28, 10, '#243336') + pt('M22 18L28 32L10 20Z', '#243336'),
+    re(-28, -28, 25, 25, 5, '#76608F') + re(3, -28, 25, 25, 5, '#FFC938') + re(-28, 3, 25, 25, 5, '#FFC938') + re(3, 3, 25, 25, 5, '#76608F'),
     pt('M0 28C-34 6 -34 -22 -15 -24C-6 -24 0 -17 0 -12C0 -17 6 -24 15 -24C34 -22 34 6 0 28Z', '#BC3F3B') + tr('M-20 1H-8L-3 -9L4 10L9 1H20', PAL.BR, 4)];
   const quadro = gr('translate(690 210)', re(-150, -8, 300, 16, 8, '#FFFFFF', ' opacity="0"'));
   const porta = (x, c, i) => rente(re(x - 14, R - H - 14, W + 28, H + 14, 5, '#F7F6EC'), 0, 6, .2) + re(x, R - H, W, H, 0, c) + gr(tra(x + W / 2, R - 1.5 * m, 2.7), pt(FOLHA, '#F7F6EC')) + gr(tra(x + W / 2, R - 1.5 * m, .95), ic[i]) + ci(x + W - 22, R - 1.02 * m, 8, '#F7F6EC');

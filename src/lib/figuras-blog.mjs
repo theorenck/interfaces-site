@@ -1,7 +1,7 @@
 // Figuras de dentro dos artigos. No texto, entram com [[nome]]. As palavras são as das artes antigas; o desenho é o nosso.
 // As ilustrações saem de ferramentas/ilustracoes/cenas-explica.mjs.
 import { versao } from './capas-blog.mjs';
-const A = '#F7C848', img = (n, alt, h = 720) => `<img src="${versao(`/blog/artigos/${n}.webp`)}" alt="${alt}" width="960" height="${h}" loading="lazy">`;
+const A = '#FFC938', img = (n, alt, h = 720) => `<img src="${versao(`/blog/artigos/${n}.webp`)}" alt="${alt}" width="960" height="${h}" loading="lazy">`;
 const passos = [
   ['a tarefa parece <b>enorme</b>', img('ciclo-1', 'Um homem olha para cima, na sombra de uma pilha de pastas que passa do teto')],
   ['vem a sensação de <b>bloqueio</b>', img('ciclo-2', 'Ele encosta a mão em um muro de tijolos. A mesa e a luz ficam do outro lado')],

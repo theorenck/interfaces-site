@@ -10,7 +10,7 @@ const css = moldura.css + `
 .ler h2{margin:48px 0 0;font-weight:500;font-size:clamp(24px,2.4cqw,30px);line-height:1.28;text-wrap:balance}
 .ler p,.ler ul{margin:22px 0 0}.ler li{margin:8px 0 0}.ler strong{font-weight:600}
 .ler img{display:block;width:100%;max-width:440px;height:auto;margin:32px 0 0;border-radius:14px}
-.ler .cta{display:inline-flex;align-items:center;min-height:54px;margin-top:40px;padding:0 28px;border-radius:27px;background:#F7C848;color:#243336;font-weight:600;text-decoration:none}.ler .cta:hover{background:#243336;color:#F7F6EC}` + extra;
+.ler .cta{display:inline-flex;align-items:center;min-height:54px;margin-top:40px;padding:0 28px;border-radius:27px;background:#FFC938;color:#243336;font-weight:600;text-decoration:none}.ler .cta:hover{background:#243336;color:#F7F6EC}` + extra;
 // no blog e nos artigos, o menu marca "Blog"
 const topo = rota === '/blog' || rota.startsWith('/post/') ? moldura.topo.replace(/(<a class="lk" href="\/blog") style="[^"]*"/, `$1${rota === '/blog' ? ' aria-current="page"' : ''} style="text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 7px"`) : moldura.topo;
 ---

@@ -4,9 +4,9 @@ const { pessoa, SENT, EMPE, EU, gr, tra, pt, tr, ci, re } = P, W = 800, H = 600;
 
 /* ciclo da procrastinação 1: a tarefa parece enorme. A pilha passa do teto e a sombra dela cobre o Gui */
 {
-  const E = .98, X = 176, Y = 520, luz = [700, 60, 260], pilha = [['#F2653F', '#C94E30', 494, 250, 0], ['#F7F6EC', '#CFCDBE', 390, 270, 22], ['#7F9F8A', '#5F7F6E', 286, 256, -14], ['#F7C848', '#D9A02E', 182, 274, 16], ['#5B8CA8', '#417591', 78, 252, -6], ['#FC7E5B', '#D65C45', -26, 268, 14]];
+  const E = .98, X = 176, Y = 520, luz = [700, 60, 260], pilha = [['#F2653F', '#C94E30', 494, 250, 0], ['#F7F6EC', '#CFCDBE', 390, 270, 22], ['#7F9F8A', '#5F7F6E', 286, 256, -14], ['#FFC938', '#D9A02E', 182, 274, 16], ['#5B8CA8', '#417591', 78, 252, -6], ['#FF7F59', '#D65C45', -26, 268, 14]];
   const p = { q: -112, inc: -4 }, ela = gr(`scale(${E})`, pessoa({ cor: EU, ...EMPE, ...p, cab: -26 }));
-  svg('e-ciclo-1', W, H, sil('sp', '#0B1518', 9) + rad('esc', luz[0], luz[1], 900, [0, '#FFFFFF'], [.35, '#E3D9C6'], [.7, '#8C9C9C'], [1, '#43595E']) + rad('br', luz[0], luz[1], 420, [0, '#FFE9B8', .7], [.5, '#F7C848', .18], [1, '#F7C848', 0]),
+  svg('e-ciclo-1', W, H, sil('sp', '#0B1518', 9) + rad('esc', luz[0], luz[1], 900, [0, '#FFFFFF'], [.35, '#E3D9C6'], [.7, '#8C9C9C'], [1, '#43595E']) + rad('br', luz[0], luz[1], 420, [0, '#FFE9B8', .7], [.5, '#FFC938', .18], [1, '#FFC938', 0]),
     sala(W, H, 470, '#7FA09A', '#55777A', '#A9C3B8') + mult(W, H, 'esc') + tela(W, H, 'br')
     + `<g filter="url(#sp)" opacity=".62"><path d="M640 545L340 536L-60 552V640H300Z"/></g>`
     + pilha.map(([c, s, y, w, d]) => re(498 + d - w / 2, y - 52, w, 102, 14, s) + re(498 + d - w / 2, y - 52, w - 46, 102, 14, c) + re(498 + d - w / 2 + 26, y - 14, w - 118, 14, 7, s)).join('')
@@ -17,11 +17,11 @@ const { pessoa, SENT, EMPE, EU, gr, tra, pt, tr, ci, re } = P, W = 800, H = 600;
 {
   const E = 1.5, X = 236, Y = 540, luz = [640, 214], p = { q: -108, inc: 9 };
   // muro visto de perfil: só aparece a espessura dele, sem face lateral. Fiada sim, fiada não: um tijolo atravessado, depois duas cabeças de tijolo
-  const T = ['#FC7E5B', '#F2653F', '#F77350'], LM = 112, HF = 34, RT = 5; // o rejunte recua o raio do tijolo em todos os lados: quem desenha a borda do muro são os tijolos
+  const T = ['#FF7F59', '#F2653F', '#F77350'], LM = 112, HF = 34, RT = 5; // o rejunte recua o raio do tijolo em todos os lados: quem desenha a borda do muro são os tijolos
   let muro = re(358 + RT, 68 + RT, LM - 4 - 2 * RT, 14 * HF - 4 - 2 * RT, 0, '#B9442D');
   for (let i = 0; i < 14; i++) { const y = 68 + i * HF, h = HF - 4, c = (n) => T[(i * 2 + n) % 3]; muro += i % 2 ? re(358, y, LM / 2 - 4, h, RT, c(0)) + re(358 + LM / 2, y, LM / 2 - 4, h, RT, c(1)) : re(358, y, LM - 4, h, RT, c(0)); }
   const ela = gr(`scale(${E})`, pende(pessoa({ cor: EU, ...EMPE, ...p, cab: 8, pt: [-14, -56, -26, -6], pf: [12, -58, 8, -6], bf: alcanca(10, p, [68, -168], 39, 1), bt: [-2, 38, 4, 74] }), 24));
-  svg('e-ciclo-2', W, H, sil('sp', '#0B1518', 8) + rad('esc', luz[0], luz[1], 800, [0, '#FFFFFF'], [.35, '#E3D9C6'], [.7, '#8C9C9C'], [1, '#43595E']) + rad('br', luz[0], luz[1], 260, [0, '#FFF1C4', .9], [.45, '#F7C848', .3], [1, '#F7C848', 0]),
+  svg('e-ciclo-2', W, H, sil('sp', '#0B1518', 8) + rad('esc', luz[0], luz[1], 800, [0, '#FFFFFF'], [.35, '#E3D9C6'], [.7, '#8C9C9C'], [1, '#43595E']) + rad('br', luz[0], luz[1], 260, [0, '#FFF1C4', .9], [.45, '#FFC938', .3], [1, '#FFC938', 0]),
     sala(W, H, 480, '#7FA09A', '#55777A', '#A9C3B8')
     + re(536, 398, 230, 14, 6, '#B98A5E') + re(556, 410, 14, 130, 5, '#8A5A3C') + re(734, 410, 14, 130, 5, '#8A5A3C') + re(584, 384, 96, 14, 4, '#F7F6EC') + re(592, 372, 84, 12, 4, '#C1D3BC')
     + muro + mult(W, H, 'esc') + tela(W, H, 'br') + pt('M604 190H676L700 254H580Z', '#FFE28A') + re(636, 252, 8, 0, 0, '#243336') + tr('M640 -10V190', '#243336', 6)
@@ -34,7 +34,7 @@ const { pessoa, SENT, EMPE, EU, gr, tra, pt, tr, ci, re } = P, W = 800, H = 600;
   const E = 1.6, X = 360, Y = 526, luz = [130, 90, 230], p = { q: -92, inc: 60 };
   const pedra = gr('translate(2 -180) scale(1.28)', pt('M-52 24L-58 -14L-30 -46L16 -50L52 -22L56 18L20 40L-24 42Z', '#F2653F') + pt('M-58 -14L-30 -46L16 -50L-8 -14Z', '#FF9A7A') + pt('M16 -50L52 -22L56 18L22 2L-8 -14Z', '#D9573A') + pt('M56 18L20 40L-24 42L22 2Z', '#B5432C'));
   const quem = pedra + pende(pessoa({ cor: EU, ...EMPE, ...p, cab: 6, pt: [-2, -50, -26, -6], pf: [28, -56, 16, -6], bf: alcanca(10, p, [74, -50], 39, -1), bt: alcanca(-8, p, [60, -48], 39, -1) }), 34), ela = gr(`scale(${E})`, quem);
-  svg('e-ciclo-3', W, H, sil('sp', '#0B1518', 8) + rad('esc', luz[0], luz[1], 860, [0, '#FFFFFF'], [.35, '#E3D9C6'], [.7, '#8C9C9C'], [1, '#43595E']) + rad('br', luz[0], luz[1], 360, [0, '#FFE9B8', .7], [.5, '#F7C848', .18], [1, '#F7C848', 0]),
+  svg('e-ciclo-3', W, H, sil('sp', '#0B1518', 8) + rad('esc', luz[0], luz[1], 860, [0, '#FFFFFF'], [.35, '#E3D9C6'], [.7, '#8C9C9C'], [1, '#43595E']) + rad('br', luz[0], luz[1], 360, [0, '#FFE9B8', .7], [.5, '#FFC938', .18], [1, '#FFC938', 0]),
     sala(W, H, 480, '#7FA09A', '#55777A', '#A9C3B8') + projeta('so', ela, luz, { x: X, y: Y, parede: 480, longe: 130, op: .5, cor: '#14272B', borra: 5 })
     + mult(W, H, 'esc') + tela(W, H, 'br') + gr(`translate(${X} ${Y})`, ela));
 }
@@ -44,8 +44,8 @@ const { pessoa, SENT, EMPE, EU, gr, tra, pt, tr, ci, re } = P, W = 800, H = 600;
   const E = 1.2, R = 214, cx = 400, cy = 300, g = Math.PI / 180, no = (a, r = R) => `${(cx + r * Math.cos(a * g)).toFixed(1)} ${(cy + r * Math.sin(a * g)).toFixed(1)}`;
   const arco = (a, b, c) => `<path d="M${no(a)}A${R} ${R} 0 0 1 ${no(b)}" fill="none" stroke="${c}" stroke-width="40"/>`, ponta = (a, c) => pt(`M${no(a, R - 46)}L${no(a, R + 46)}L${no(a + 20)}Z`, c);
   const p = { q: -108, inc: 8 }, ela = gr(`scale(${E})`, pende(pessoa({ cor: EU, ...EMPE, ...p, cab: 8, pt: [-22, -58, -44, -14, 24], pf: [26, -60, 32, -8], bf: [-8, 38, 8, 74], bt: [12, 36, 34, 66] }), 14));
-  const roda = arco(20, 178, '#F2653F') + ponta(178, '#F2653F') + arco(200, 358, '#F7C848') + ponta(358, '#F7C848');
-  svg('e-ciclo-4', W, H, sil('sp', '#0B1518', 8) + rad('esc', cx, 220, 620, [0, '#FFFFFF'], [.35, '#E3D9C6'], [.7, '#8C9C9C'], [1, '#43595E']) + rad('br', cx, 230, 230, [0, '#FFF1C4', .55], [1, '#F7C848', 0]),
+  const roda = arco(20, 178, '#F2653F') + ponta(178, '#F2653F') + arco(200, 358, '#FFC938') + ponta(358, '#FFC938');
+  svg('e-ciclo-4', W, H, sil('sp', '#0B1518', 8) + rad('esc', cx, 220, 620, [0, '#FFFFFF'], [.35, '#E3D9C6'], [.7, '#8C9C9C'], [1, '#43595E']) + rad('br', cx, 230, 230, [0, '#FFF1C4', .55], [1, '#FFC938', 0]),
     sala(W, H, 480, '#7FA09A', '#55777A', '#A9C3B8') + mult(W, H, 'esc') + tela(W, H, 'br')
     + `<g filter="url(#sp)" opacity=".5"><ellipse cx="${cx}" cy="540" rx="190" ry="13"/></g>` + `<g filter="url(#sp)" opacity=".28" transform="translate(26 14)">${roda}</g>` + roda
     + gr(`translate(${cx - 4} ${cy + R - 21})`, ela));

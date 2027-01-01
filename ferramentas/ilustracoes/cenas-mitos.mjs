@@ -30,7 +30,7 @@ const { pessoa, CABECA, SENT, EMPE, LUANA, EU, CINCO, gr, tra, pt, tr, ci, re, e
 /* mito 1: ela trabalha tranquila e a sombra dela ergue uma pedra. O processo está em SOMBRA.md */
 {
   const pose = { cor: LUANA, ...SENT, pf: [50, -58, 50, -6], pt: [40, -58, 36, -6], inc: 3, cab: 4, bf: [12, 36, 56, 32], bt: [16, 34, 60, 30] };
-  const luzes = sil('ch', '#3A1A22', 6) + rad('esc', 420, 620, 1350, [0, '#FFF9EC'], [.3, '#FFE2BC'], [.62, '#E39A78'], [1, '#8A4350']) + rad('br', 356, 640, 520, [0, '#FFF3C9', .75], [.35, '#FFD98F', .3], [1, '#F7C848', 0]);
+  const luzes = sil('ch', '#3A1A22', 6) + rad('esc', 420, 620, 1350, [0, '#FFF9EC'], [.3, '#FFE2BC'], [.62, '#E39A78'], [1, '#8A4350']) + rad('br', 356, 640, 520, [0, '#FFF3C9', .75], [.35, '#FFD98F', .3], [1, '#FFC938', 0]);
   const sentada = (re(-26, -50, 52, 9, 4, '#8A5A3C') + re(-30, -128, 9, 84, 4.5, '#8A5A3C') + re(-22, -44, 6, 44, 3, '#7A4A30') + re(16, -44, 6, 44, 3, '#7A4A30') + pessoa(pose));
   const LW = Q.w || 1600, LH = Q.h || 1120; // quadro mais largo, quando a cena divide o espaço com um título
   const cena = (sombra, rodape) => sala(LW, LH, rodape, '#F8D9B4', '#C97F5E', '#FBE7DC')
@@ -38,7 +38,7 @@ const { pessoa, CABECA, SENT, EMPE, LUANA, EU, CINCO, gr, tra, pt, tr, ci, re, e
     + `<g filter="url(#ch)" opacity=".45"><ellipse cx="560" cy="1040" rx="360" ry="20"/></g>`
     + gr('translate(640 1036) scale(-2.75 2.75)', sentada)
     + (re(110, 776, 470, 24, 12, '#B98A5E') + re(150, 800, 20, 236, 6, '#8A5A3C') + re(520, 800, 20, 236, 6, '#8A5A3C')
-      + re(164, 752, 104, 13, 3, '#FC7E5B') + re(170, 764, 98, 13, 3, '#F7F6EC') + re(172, 740, 88, 13, 3, '#7F9F8A')
+      + re(164, 752, 104, 13, 3, '#FF7F59') + re(170, 764, 98, 13, 3, '#F7F6EC') + re(172, 740, 88, 13, 3, '#7F9F8A')
       + tr('M214 738V548L268 486', '#243336', 11) + pt('M246 452L322 510L286 556L206 500Z', '#243336') + re(330, 764, 112, 11, 4, '#243336') + pt('M334 768L302 660H314L346 766Z', '#3E565A'))
     + `<ellipse cx="304" cy="536" rx="30" ry="13" transform="rotate(-50 304 536)" fill="#FFF6DE"/>`
     + mult(LW, LH, 'esc') + tela(LW, LH, 'br');
@@ -67,7 +67,7 @@ const { pessoa, CABECA, SENT, EMPE, LUANA, EU, CINCO, gr, tra, pt, tr, ci, re, e
   const vazia = re(0, 0, 1600, 1120, 0, '#F3C9A0') + re(0, RODAPE, 1600, 400, 0, '#D08E6C') + re(0, RODAPE - 10, 1600, 12, 0, '#FBE7DC');
   const naParede = (id, cor) => projeta(id, gr('scale(-2.75 2.75)', levanta), L9, { x: 640, y: 1036, parede: 964, longe, op: 1, cor, borra: 0, vista: VISTA });
   const raio = (x, y) => { const fx = naVista(L9[0] + (x - L9[0]) * K9, 0), fy = naVista(L9[1] + (y - L9[1]) * K9, 1); return `<path d="M${L9[0]} ${L9[1]}L${fx.toFixed(1)} ${fy.toFixed(1)}" stroke="#FFF6DE" stroke-width="6" stroke-dasharray="4 16" stroke-linecap="round" fill="none"/>`; };
-  const etapas = [vazia + gr(T, sentada), vazia + gr(T, levanta) + `<path d="M${cx.toFixed(1)} ${cy.toFixed(1)}L${px.toFixed(1)} ${py.toFixed(1)}" stroke="#F7C848" stroke-width="7" stroke-dasharray="2 18" stroke-linecap="round" fill="none"/>` + ci(cx, cy, 17, '#F7C848') + ci(px, py, 17, '#F7C848'),
+  const etapas = [vazia + gr(T, sentada), vazia + gr(T, levanta) + `<path d="M${cx.toFixed(1)} ${cy.toFixed(1)}L${px.toFixed(1)} ${py.toFixed(1)}" stroke="#FFC938" stroke-width="7" stroke-dasharray="2 18" stroke-linecap="round" fill="none"/>` + ci(cx, cy, 17, '#FFC938') + ci(px, py, 17, '#FFC938'),
     vazia + naParede('ec') + raio(...noQuadro(66, -100)) + raio(cx, cy) + ci(L9[0], L9[1], 22, '#FFF6DE') + gr(T, sentada), vazia + naParede('eu', '#6A2F35') + gr(T, sentada), cena(erguida, RODAPE)];
   svg('sombra-passos', 1728, 281, luzes, etapas.map((c, i) => `<svg x="${i * 350.5}" y="0" width="326" height="281" viewBox="180 0 1300 1120">${c}</svg>`).join(''), 0);
 }
@@ -75,11 +75,11 @@ const { pessoa, CABECA, SENT, EMPE, LUANA, EU, CINCO, gr, tra, pt, tr, ci, re, e
 {
   const D = { ...EU, cabelo: '#4A2A20' }, d = no(446, 236, 76, 32, 91, [372, 250, 82, -20]), linha = 'M-20 118C50 90 80 194 160 172C240 150 290 270 372 250' + d.slice(d.indexOf('Q'));
   svg('tdah', 800, 800, sil('sp', '#7A2A1C', 12) + rad('esc', 200, 200, 950, [0, '#FFFFFF'], [.45, '#F3C9B4'], [1, '#9A4A48']),
-    re(0, 0, 800, 800, 0, '#FC7E5B') + `<g filter="url(#sp)" opacity=".5" transform="translate(54 34)">${busto(D, 415, 405, 6.7, -1)}</g>` + busto(D, 415, 405, 6.7, -1) + mult(800, 800, 'esc') + fio(linha, '#FFE9A8', 5.5));
+    re(0, 0, 800, 800, 0, '#FF7F59') + `<g filter="url(#sp)" opacity=".5" transform="translate(54 34)">${busto(D, 415, 405, 6.7, -1)}</g>` + busto(D, 415, 405, 6.7, -1) + mult(800, 800, 'esc') + fio(linha, '#FFE9A8', 5.5));
   svg('tea', 800, 800, sil('sp', '#2F4A3E', 12) + rad('esc', 620, 180, 950, [0, '#FFFFFF'], [.45, '#C9DACB'], [1, '#4E6B70']),
-    re(0, 0, 800, 800, 0, '#ABBEA8') + `<g filter="url(#sp)" opacity=".5" transform="translate(-54 34)">${busto(CINCO, 385, 405, 6.7, 1)}</g>` + busto(CINCO, 385, 405, 6.7, 1) + mult(800, 800, 'esc') + `<circle cx="440" cy="196" r="28" fill="#F7C848" opacity=".7" filter="url(#b10)"/>` + pontos(400, 216, 92, 20, '#F7F6EC', [440, 196]) + '<circle cx="440" cy="196" r="9.5" fill="#F7C848"/>');
+    re(0, 0, 800, 800, 0, '#ABBEA8') + `<g filter="url(#sp)" opacity=".5" transform="translate(-54 34)">${busto(CINCO, 385, 405, 6.7, 1)}</g>` + busto(CINCO, 385, 405, 6.7, 1) + mult(800, 800, 'esc') + `<circle cx="440" cy="196" r="28" fill="#FFC938" opacity=".7" filter="url(#b10)"/>` + pontos(400, 216, 92, 20, '#F7F6EC', [440, 196]) + '<circle cx="440" cy="196" r="9.5" fill="#FFC938"/>');
   recorte('busto-tdah', 800, 800, busto(D, 415, 405, 6.7, -1) + fio(d.replace(/^M[^Q]*Q\S+ (\S+) ([^Q]+)/, 'M$1 $2'), '#FFE9A8', 5.5));
-  recorte('busto-tea', 800, 800, busto(CINCO, 385, 405, 6.7, 1) + pontos(400, 216, 92, 20, '#F7F6EC', [440, 196]) + '<circle cx="440" cy="196" r="9.5" fill="#F7C848"/>');
+  recorte('busto-tea', 800, 800, busto(CINCO, 385, 405, 6.7, 1) + pontos(400, 216, 92, 20, '#F7F6EC', [440, 196]) + '<circle cx="440" cy="196" r="9.5" fill="#FFC938"/>');
 }
 /* as duas coisas na mesma pessoa, com o mesmo peso */
 {
@@ -100,7 +100,7 @@ const { pessoa, CABECA, SENT, EMPE, LUANA, EU, CINCO, gr, tra, pt, tr, ci, re, e
     + `<g clip-path="url(#vao)"><rect x="${x1}" y="${y1}" width="${x2 - x1}" height="${y2 - y1}" fill="url(#v)"/><rect x="${x1}" y="684" width="${x2 - x1}" height="40" fill="#E58A66"/>`
     + `<g opacity=".92">${gr('translate(1016 706) scale(1.5)', poltrona('#E8704E', '#D65E3E', 0) + poltrona('#E8704E', '#D65E3E', 1))}${vaso(1132, 704, 1.5, '#C9724F')}</g><rect x="${x1}" y="${y1}" width="${x2 - x1}" height="${y2 - y1}" fill="#FFD9A0" opacity=".26"/></g>`
     + `<path d="M${x1} ${y2}H${x2}L1010 900H430Z" fill="url(#f)"/>`
-    + pt(`M${x2} ${y1}L1312 140V778L${x2} ${y2}Z`, 'url(#fo)') + pt(`M${x2} ${y1}L${x2 + 7} ${y1 - 2.3}V${y2 + 2.6}L${x2} ${y2}Z`, '#FFE3B0') + pt('M1206 322C1206 288 1226 262 1248 258C1270 256 1282 280 1282 318V382L1242 375C1220 371 1206 352 1206 322Z', '#E9D9C2') + ci(1290, 470, 9, '#F7C848')
+    + pt(`M${x2} ${y1}L1312 140V778L${x2} ${y2}Z`, 'url(#fo)') + pt(`M${x2} ${y1}L${x2 + 7} ${y1 - 2.3}V${y2 + 2.6}L${x2} ${y2}Z`, '#FFE3B0') + pt('M1206 322C1206 288 1226 262 1248 258C1270 256 1282 280 1282 318V382L1242 375C1220 371 1206 352 1206 322Z', '#E9D9C2') + ci(1290, 470, 9, '#FFC938')
     + `<g filter="url(#sp)" opacity=".7" transform="translate(${X} ${Y - 4}) skewX(-58) scale(1 -.4)">${gr(`scale(${E})`, pessoa(pose))}</g>`
     + gr(`translate(${X} ${Y}) scale(${E})`, `<g filter="url(#cv)">${pessoa(pose)}</g>`));
   recorte('mulher-em-pe', 1600, 900, gr(`translate(${X} ${Y}) scale(${E})`, (pessoa(pose))));

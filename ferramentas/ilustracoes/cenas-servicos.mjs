@@ -30,7 +30,7 @@ const lampada = (v) => { const m = sua(v / .26), c = sua((v - .18) / .2), e = su
   return (m < 1 ? `<rect x="-46" y="-33" width="92" height="66" rx="7" fill="none" stroke="#5E7A69" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 11" opacity="${1 - m}"/>` : '')
     + (m > 0 ? `<g opacity="${m}">${rente(re(-46, -33, 92, 66, 7, '#B98A5E') + re(-38, -25, 76, 50, 3, '#CFE0E6') + re(-38, -25, 76, 50, 3, '#FBF1D2', ` opacity="${l}"`), 0, 3.3, .26)}</g>` : '')
     + gr('translate(0 4.5) scale(.84)', (c > 0 && e < 1 ? `<path d="${VIDRO}" fill="none" stroke="#5B8CA8" stroke-width="2" stroke-linecap="round" stroke-dasharray="3.4 4.4" opacity="${c * (1 - e)}"/>` : '')
-      + (e > 0 ? `<clipPath id="vis"><rect x="-20" y="${topo}" width="40" height="50"/></clipPath><g clip-path="url(#vis)">${re(-6.5, 10, 13, 4.4, 2, '#3E565A') + re(-5.5, 15.4, 11, 3.8, 1.9, '#3E565A') + pt(VIDRO, '#F7F6EC') + pt(VIDRO, '#F7C848', ` opacity="${l}"`)}</g>` : '')
+      + (e > 0 ? `<clipPath id="vis"><rect x="-20" y="${topo}" width="40" height="50"/></clipPath><g clip-path="url(#vis)">${re(-6.5, 10, 13, 4.4, 2, '#3E565A') + re(-5.5, 15.4, 11, 3.8, 1.9, '#3E565A') + pt(VIDRO, '#F7F6EC') + pt(VIDRO, '#FFC938', ` opacity="${l}"`)}</g>` : '')
       + (br > 0 ? [-78, -39, 0, 39, 78].map((a) => gr(`translate(0 -8) rotate(${a})`, tr(`M0 -18.5V${-18.5 - 5 * br * (a ? 1 : .55)}`, '#E2AE2C', 3))).join('') : '')); };
 
 /* Psicoterapia: ela conta, e cada coisa que conta vira um quadro na parede; a psicoterapeuta acena que sim e, no lugar que faltava, uma lâmpada se acende */
@@ -49,7 +49,7 @@ cenas.psicoterapia = (inteiro, nome) => {
   const sim = (1 - Math.cos(lim((s - .7) / .27) * 12.566)) * 1.6;
   const prancha = gr(tra(52, -44, 1, 10), re(-25, -33, 50, 66, 5, '#8A5A3C') + re(-20, -26, 40, 54, 2, PAL.BR) + re(-10, -38, 20, 9, 3, PAL.PE) + [1, .8, .94, .6].map((l, i) => re(-14, -17 + i * 9, 28 * l, 3.6, 1.8, '#CDD0C0')).join(''));
   const c2 = { cor: CTA, ...base, cab: mix(1, -4, sua(s)) + sim, bf: [12, 38, 29, 52], bt: [20, 34, 60, 30], frente: prancha };
-  const polt = (l, c, f) => gr(`translate(${X + l * D} ${Y + 8 * B}) scale(${-l * B} ${B})`, poltrona(...c, f)), RX = ['#76608F', '#634E7C'], AM = ['#F7C848', '#E2AE2C'];
+  const polt = (l, c, f) => gr(`translate(${X + l * D} ${Y + 8 * B}) scale(${-l * B} ${B})`, poltrona(...c, f)), RX = ['#76608F', '#634E7C'], AM = ['#FFC938', '#E2AE2C'];
   const mesa = gr(`translate(${X} ${Y + 8 * B}) scale(${B})`, re(-26, -58, 52, 8, 4, '#8A5A3C') + re(-4, -52, 8, 50, 3, '#8A5A3C') + re(-16, -6, 32, 6, 3, '#8A5A3C') + re(-17, -78, 15, 20, 4, PAL.BR) + pt('M12 -58C2 -70 4 -86 10 -92C16 -84 20 -70 14 -58Z', PAL.SA) + pt('M12 -62C16 -74 24 -80 30 -80C28 -70 22 -62 14 -58Z', '#6C8B77') + re(4, -66, 18, 10, 3, PAL.CF));
   const pa = (id, g, x) => acende(id, g, [x, 760], luz, 16, .24, '#1C2A38'), o1 = { x: X - D, y: Y, e: B }, o2 = { x: X + D, y: Y, e: B, vira: -1 }, G = { forca: .36, borda: 9 };
   svg(nome, F, F, RS + CT + suave() + rad('cl', px(1248), py(132), 300, [0, '#FFE39A', .75], [.35, '#FFE7A8', .42], [.7, '#FFEFC4', .12], [1, '#FFF3D0', 0]),
@@ -93,7 +93,7 @@ cenas['avaliacao-neuropsicologica'] = (s, nome) => {
   // o vão da janela na parede: quatro vidros, inclinados pelo sol
   const jan = [[0, 0], [1, 0], [0, 1], [1, 1]].map(([i, j]) => { const x = 184 + i * 250, y = 96 + j * 292 + i * 64; return `M${x} ${y}l226 58v264l-226 -58Z`; }).join('');
   const balao = `M470 206H664A30 30 0 0 1 694 236V276A30 30 0 0 1 664 306H440V236A30 30 0 0 1 470 206Z`;
-  svg(nome, F, F, RS + CT + rad('esc', 380, 400, 1050, [0, '#FFF8E8'], [.38, '#F8ECD0'], [.62, '#B9BBA8'], [.84, '#6B827E'], [1, '#314A4C']) + rad('br', 330, 330, 640, [0, '#FFF0BE', .26], [.45, '#F7D98A', .12], [1, '#F7C848', 0]),
+  svg(nome, F, F, RS + CT + rad('esc', 380, 400, 1050, [0, '#FFF8E8'], [.38, '#F8ECD0'], [.62, '#B9BBA8'], [.84, '#6B827E'], [1, '#314A4C']) + rad('br', 330, 330, 640, [0, '#FFF0BE', .26], [.45, '#F7D98A', .12], [1, '#FFC938', 0]),
     sala(R, '#C9D9C6', '#7F9F8A', '#E6EFE2') + porta.d + `<path d="${jan}" fill="#FFF1C4" opacity=".85" filter="url(#b4)"/>`
     + sombra('s1', lu, luz, { ...o1, parede: R, longe: 70, op: .42 }) + sombra('s2', an, luz, { ...o2, parede: R, longe: 70, op: .42 })
     + chaoS([116, Y + 2, 140], [333, Y + 4, 158], [636, Y + 4, 158])
