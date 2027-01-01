@@ -145,7 +145,7 @@ summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:n
 <h2 id="qual" style="margin: 0 0 6px; font-weight: 500; font-size: clamp(22px, 2cqw, 27px); line-height: 1.3">Alguma destas frases parece sua?</h2>
 <div class="voz" style="background: #D1DECC"><p class="q">Não ando bem e não sei dizer por quê.</p><p class="r">Acolhimento em <a class="serv" href="#psicoterapia">psicoterapia</a></p></div>
 <div class="voz" style="background: #D1DDDF"><p class="q">Já fiz terapia e não funcionou.</p><p class="r">A gente pode pensar junto em <a class="serv" href="#contato">outro caminho</a></p></div>
-<div class="voz" style="background: #F9D7C8"><p class="q">Começo mil coisas e não termino nenhuma.</p><p class="r">O <a class="serv" href="#cta">CTA</a> foi pensado para isso</p></div>
+<div class="voz" style="background: #FBD5C5"><p class="q">Começo mil coisas e não termino nenhuma.</p><p class="r">O <a class="serv" href="#cta">CTA</a> foi pensado para isso</p></div>
 <div class="voz" style="background: #E2DBE8"><p class="q">Meu médico pediu uma avaliação.</p><p class="r">Conheça nossa <a class="serv" href="#avaliacao">avaliação neuropsicológica</a></p></div>
 <div class="voz" style="background: #F8E4A9"><p class="q">Minha terapeuta sugeriu que eu fosse a um psiquiatra.</p><p class="r">Veja como funciona o nosso serviço de <a class="serv" href="#psiquiatria">psiquiatria</a></p></div>
 </div>
@@ -362,7 +362,7 @@ g += gr('scale(1.3)', cadeira(-128, 1, PAL.PE) + cadeira(128, -1, PAL.PE) + pess
 return g;
 }
 function cenaPsiq(s) {
-const dia = sua(s), ang = mix(-0.95, 0.95, s), corCeu = (() => { const h = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)); return 'rgb(' + mix(h('#F9D7C8'), h('#CFE0E6'), sua(s / 0.6)).map(Math.round).join(',') + ')'; })();
+const dia = sua(s), ang = mix(-0.95, 0.95, s), corCeu = (() => { const h = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)); return 'rgb(' + mix(h('#FBD5C5'), h('#CFE0E6'), sua(s / 0.6)).map(Math.round).join(',') + ')'; })();
 let g = sala('#FBE7DC', '#F0C8A8', '#F7F6EC');
 g += re(-118, -466, 236, 190, 14, PAL.BR) + re(-106, -454, 212, 166, 6, corCeu) + '<g clip-path="inset(0)">' + ci(Math.sin(ang) * 92, -330 - Math.cos(ang) * 86, 17, PAL.AM) + '</g>' + pt('M-106 -318Q-50 -350 6 -322T106 -330V-294A6 6 0 0 1 100 -288H-100A6 6 0 0 1 -106 -294Z', '#6C8B77') + re(-4, -454, 8, 166, 0, PAL.BR) + re(-130, -280, 260, 12, 6, PAL.BR);
 const cr = mix(0.32, 1, sua(s / 0.9)), folha = (r, h, c, i) => { const v = sua((s - i * 0.13) / 0.4); return v <= 0 ? '' : gr('rotate(' + r + ') scale(' + n(v * 100) / 100 + ')', pt('M0 0C-' + n(h * 0.28) + ' -' + n(h * 0.34) + ' -' + n(h * 0.2) + ' -' + n(h * 0.8) + ' 0 -' + h + 'C' + n(h * 0.2) + ' -' + n(h * 0.8) + ' ' + n(h * 0.28) + ' -' + n(h * 0.34) + ' 0 0Z', c)); };
@@ -559,7 +559,7 @@ RAIA.splice(5, 0, ['Emoções', '#BC3F3B', 6], ['Personalidade', PAL.PM, 7]);
 const COR = 'M0 22C-30 2 -24 -20 -11 -20C-4 -20 0 -14 0 -10C0 -14 4 -20 11 -20C24 -20 30 2 0 22Z';
 const simboloJ = (k) => k === 6 ? gr('scale(1.1)', pt(COR, PAL.OV)) : k === 7 ? gr('scale(-1 1)', pt('M-15 25V15.5A23 23 0 1 1 19.5 -11.7L26.3 6.2Q27.4 9 24.4 9H18.8V15.8Q18.8 20 14.6 20H8.5V25A3 3 0 0 1 5.5 28H-12A3 3 0 0 1 -15 25Z', PAL.OV)) : simbolo(k);
 const NOMES = RAIA.map((r) => r[0]), DIST = 1000, FIM = RAIA.length + 1;
-const FUNDO = ['#F7F6EC', '#FBE7DC', '#E3E9E9', '#E6EFE2', '#ECE6F0', '#FBF1D2', '#FBE7DC', '#ECEADC', '#DFEAF1', '#F7F6EC'];
+const FUNDO = ['#F7F6EC', '#FBE7DC', '#E3E9E9', '#E6EFE2', '#ECE6F1', '#FBF1D2', '#FBE7DC', '#ECEADC', '#DFEAF1', '#F7F6EC'];
 const DUR = [1.35, 1, 1, 1, 1, 1, 1, 1.6, 1.05, 1.35];
 /* cérebro da jornada: a = quanto corre (0 a 1), ph = fase, up = braços para cima (0 a 1), ap = braço apontando (0 a 1) */
 /* Brian: corpo, tênis e mãos iguais em todas as cenas */

@@ -368,7 +368,7 @@ const ARTE = [
 () => gr('translate(0 5) scale(1.2)', xicara(PAL.SA, '#ABBEA8'))
 ];
 /* moldura igual nos quatro; a coral marca o quadro que mudou */
-const MOLD = [['#3E565A', PAL.AM], ['#3E565A', '#4C7A95'], ['#3E565A', '#FBD3C2'], ['#3E565A', PAL.CO], [PAL.CO, '#FBF1D2']];
+const MOLD = [['#3E565A', PAL.AM], ['#3E565A', '#4C7A95'], ['#3E565A', '#FBD5C5'], ['#3E565A', PAL.CO], [PAL.CO, '#FBF1D2']];
 const quadro = (k, w) => re(-56, -43, 112, 86, 8, MOLD[k][0]) + re(-47, -34, 94, 68, 3, MOLD[k][1]) + ARTE[k](w);
 const NOME = ['O que acontece', 'O que você pensa', 'O que você sente', 'O que você faz', 'Outro jeito'];
 const nome = (k, x, y, tam, o) => o <= 0 ? '' : '<text x="' + n(x) + '" y="' + n(y) + '" text-anchor="middle" font-family="\'Exo 2\', sans-serif" font-size="' + tam + '" font-weight="600" fill="' + PAL.PE + '"' + (o < 1 ? ' opacity="' + n(o * 10) / 10 + '"' : '') + '>' + NOME[k] + '</text>';
